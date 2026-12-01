@@ -1,0 +1,16 @@
+# Core (local analysis, baselines, proposal builder)
+numpy
+pandas
+scikit-learn
+matplotlib
+lxml
+pillow
+# Modelling (pre-installed on Kaggle; install locally only if you train there)
+torch
+transformers
+datasets
+accelerate
+peft
+bitsandbytes
+trl
+sentence-transformers

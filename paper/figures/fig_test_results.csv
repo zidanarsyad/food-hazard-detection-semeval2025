@@ -1,0 +1,11 @@
+system,ST1,ST2,source
+Best submitted (Anastasia / SRCB),0.8223,0.5473,published
+Ours: D2-final (4 members + Stage C),0.7822985286453561,0.5047043202220975,ours
+D2 without Stage C,0.7822985286453561,0.4828125620368263,ours
+D2 with equal weights,0.7605974903739512,0.4736904482718372,ours
+E0 + Stage B data (TF-IDF + SVM),0.755120513085388,0.48621381483274273,ours
+E0 TF-IDF + SVM,0.7332787393505673,0.42606230764629377,ours
+"A2 DeBERTa-v3-large, focal",0.7423724474607769,0.37536497871354035,ours
+"A1 DeBERTa-v3-large, logit-adj.",0.7094577474458299,0.39842202766522616,ours
+Official baseline: BERT,0.667,0.165,published
+Official baseline: TF-IDF + LR,0.498,0.183,published

@@ -1,0 +1,46 @@
+{
+ "_about": "Numbers quoted in paper/main.tex that our code does not compute from dev: published scores of the task and the test-side product statistics of CLAUDE.md. Every other dataset number comes from results/data_stats.json (scripts/paper_stats.py); run scores come from experiments/LOG.md and results/*/oof_scores.json.",
+ "published_test_scores": {
+  "_source": "Randl et al. (2025), SemEval-2025 Task 9 overview, ACL Anthology 2025.semeval-1.325, Tables 2 (ST1) and 3 (ST2); checked against the published PDF on 2026-11-29. Same values as CLAUDE.md key numbers.",
+  "baseline_tfidf_lr": {"ST1": 0.498, "ST2": 0.183},
+  "baseline_bert": {"ST1": 0.667, "ST2": 0.165},
+  "best_submitted_ST1": {"team": "Anastasia", "ST1": 0.8223},
+  "best_submitted_ST2": {"team": "SRCB", "ST2": 0.5473},
+  "participants_approx": 260,
+  "system_papers": 27,
+  "systems_treating_subtasks_separately": 21
+ },
+ "leaderboard_systems_with_papers": {
+  "_source": "Randl et al. (2025), Table 2 (ST1, 27 systems) and Table 3 (ST2, 26 systems), transcribed from the published PDF on 2026-12-01 (rank, team, official test score).",
+  "ST1": [
+   [1, "Anastasia", 0.8223], [2, "MyMy", 0.8112], [3, "SRCB", 0.8039], [4, "PATeam", 0.8017], [5, "HU", 0.7882],
+   [6, "BitsAndBites", 0.7873], [7, "CSECU-Learners", 0.7863], [8, "ABCD", 0.7860], [9, "MINDS", 0.7857],
+   [10, "Zuifeng", 0.7835], [11, "Fossils", 0.7815], [12, "PuerAI", 0.7729], [13, "Ustnlp16", 0.7654],
+   [14, "FuocChu_VIP123", 0.7646], [15, "BrightCookies", 0.7610], [16, "farrel_dr", 0.7587],
+   [17, "OPI-DRO-HEL", 0.7381], [18, "madhans476", 0.7362], [19, "Anaselka", 0.6858], [20, "Somi", 0.6614],
+   [21, "TechSSN3", 0.6442], [22, "UniBuc", 0.6355], [23, "CICL", 0.6079], [24, "VerbaNexAI", 0.5165],
+   [25, "JU-NLP", 0.4566], [26, "Habib University", 0.4482], [27, "Howard University-AI4PC", 0.1426]
+  ],
+  "ST2": [
+   [1, "SRCB", 0.5473], [2, "MyMy", 0.5278], [3, "PATeam", 0.5266], [4, "HU", 0.5099], [5, "MINDS", 0.4862],
+   [6, "Fossils", 0.4848], [7, "CSECU-Learners", 0.4797], [8, "PuerAI", 0.4783], [9, "Zuifeng", 0.4712],
+   [10, "ABCD", 0.4576], [11, "BrightCookies", 0.4529], [12, "Ustnlp16", 0.4512], [13, "BitsAndBites", 0.4456],
+   [14, "UniBuc", 0.3453], [15, "OPI-DRO-HEL", 0.3295], [16, "VerbaNexAI", 0.3223], [17, "CICL", 0.3169],
+   [18, "Somi", 0.3048], [19, "TechSSN3", 0.2712], [20, "Howard University-AI4PC", 0.1380],
+   [21, "Anastasia", 0.1281], [22, "farrel_dr", 0.1249], [23, "madhans476", 0.0486],
+   [24, "Habib University", 0.0315], [25, "JU-NLP", 0.0126], [26, "Anaselka", 0.0049]
+  ],
+  "D2-final_would_rank": {
+   "_how": "number of systems with a higher score, plus one (results/test_scores.json: ST1 0.7823, ST2 0.5047)",
+   "ST1": "11 of 28 (between Zuifeng 0.7835 and Fossils 0.7815)",
+   "ST2": "5 of 27 (between HU 0.5099 and MINDS 0.4862)"
+  }
+ },
+ "test_products_unseen_in_dev": {
+  "_source": "CLAUDE.md key numbers (proposal EDA of 27 Nov 2026, before the test labels were sealed for development); not recomputed, test labels stay sealed.",
+  "classes": 74,
+  "reports": 76,
+  "share_of_test_reports": 0.076,
+  "test_reports": 997
+ }
+}

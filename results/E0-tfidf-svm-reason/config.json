@@ -1,0 +1,90 @@
+{
+ "run": "E0-tfidf-svm-reason",
+ "stage": "E0",
+ "model": "TF-IDF + LinearSVC",
+ "features": {
+  "word": "1-2-grams, min_df 2, 30k, sublinear TF",
+  "char_wb": "3-5-grams, min_df 3, 30k, sublinear TF",
+  "strip_accents": "unicode",
+  "fitted_on": "training folds only"
+ },
+ "classifier": {
+  "type": "LinearSVC",
+  "C": 0.5,
+  "class_weight": "balanced",
+  "loss": "squared_hinge",
+  "multi_class": "one-vs-rest",
+  "threads": 4
+ },
+ "loss": "squared hinge (LinearSVC)",
+ "lr": null,
+ "epochs": null,
+ "seed": null,
+ "input": "reason",
+ "max_len": "clean title x2 + fhd.preprocess reason context, 512 words",
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "folds_file": "data/folds.csv",
+ "labels": [
+  "hazard-category",
+  "product-category",
+  "hazard",
+  "product"
+ ],
+ "probabilities": "softmax(decision_score / T), one T per label fitted on OOF NLL; classes absent from a training fold get ~0",
+ "temperatures": {
+  "hazard-category": 0.26109725248577886,
+  "product-category": 0.1927196784355967,
+  "hazard": 0.1107743750273579,
+  "product": 0.060116001685602265
+ },
+ "test_files": {
+  "test_<label>.npy": "model fitted on all dev (5,647 reports)",
+  "test_foldmean_<label>.npy": "mean of the 5 fold models"
+ },
+ "n_features_per_fold": [
+  60000,
+  60000,
+  60000,
+  60000,
+  60000
+ ],
+ "seconds": 1304,
+ "timings_s": {
+  "fold0_hazard-category": 3.4,
+  "fold0_product-category": 7.0,
+  "fold0_hazard": 24.0,
+  "fold0_product": 153.4,
+  "fold1_hazard-category": 2.5,
+  "fold1_product-category": 5.2,
+  "fold1_hazard": 22.6,
+  "fold1_product": 148.0,
+  "fold2_hazard-category": 2.7,
+  "fold2_product-category": 5.1,
+  "fold2_hazard": 19.7,
+  "fold2_product": 121.6,
+  "fold3_hazard-category": 2.4,
+  "fold3_product-category": 4.7,
+  "fold3_hazard": 15.6,
+  "fold3_product": 123.7,
+  "fold4_hazard-category": 2.5,
+  "fold4_product-category": 4.9,
+  "fold4_hazard": 17.7,
+  "fold4_product": 123.7,
+  "full_hazard-category": 3.0,
+  "full_product-category": 5.7,
+  "full_hazard": 22.2,
+  "full_product": 163.1
+ },
+ "versions": {
+  "python": "3.12.10",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5"
+ },
+ "date": "2026-11-27"
+}

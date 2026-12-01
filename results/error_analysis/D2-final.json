@@ -1,0 +1,768 @@
+{
+ "run": "D2-final",
+ "run_dir": "results/final_config.json (+ outputs/C1-qwen7b-qlora/llm_fold4.csv)",
+ "n_reports": 5647,
+ "group_bounds": {
+  "tail": "1-9",
+  "medium": "10-49",
+  "head": "50+"
+ },
+ "note": "dev only (OOF of the frozen configuration; Stage C answers exist for fold 4 only); test labels stay sealed after the single test evaluation",
+ "scores": {
+  "oof_without_stage_c": {
+   "ST1": 0.7816765727802675,
+   "ST1_hazard_f1": 0.8417754066621749,
+   "ST1_product_f1": 0.7215777388983601,
+   "ST2": 0.4138779295388796,
+   "ST2_hazard_f1": 0.5974646995947859,
+   "ST2_product_f1": 0.23029115948297335
+  },
+  "fold4_without_stage_c": {
+   "ST1": 0.805098835213675,
+   "ST2": 0.44279662814283266
+  },
+  "fold4_with_stage_c": {
+   "ST1": 0.805098835213675,
+   "ST2": 0.4962477428463211
+  }
+ },
+ "per_label": {
+  "hazard-category": {
+   "classes": 10,
+   "macro_f1": 0.8417754066621749,
+   "accuracy": 0.9534265981937312
+  },
+  "product-category": {
+   "classes": 22,
+   "macro_f1": 0.7016927918655508,
+   "accuracy": 0.8239773330972198
+  },
+  "hazard": {
+   "classes": 128,
+   "macro_f1": 0.5974646995947859,
+   "accuracy": 0.8459358951655747
+  },
+  "product": {
+   "classes": 1068,
+   "macro_f1": 0.21931332621753843,
+   "accuracy": 0.4857446431733664
+  }
+ },
+ "frequency_groups": [
+  {
+   "label": "hazard-category",
+   "group": "tail",
+   "classes": 1,
+   "dev_reports": 3,
+   "macro_f1": 0.8,
+   "share_of_deficit": 0.1264026001147496
+  },
+  {
+   "label": "hazard-category",
+   "group": "medium",
+   "classes": 1,
+   "dev_reports": 26,
+   "macro_f1": 0.5777777777777777,
+   "share_of_deficit": 0.2668499335755826
+  },
+  {
+   "label": "hazard-category",
+   "group": "head",
+   "classes": 8,
+   "dev_reports": 5618,
+   "macro_f1": 0.8799970361054963,
+   "share_of_deficit": 0.6067474663096677
+  },
+  {
+   "label": "product-category",
+   "group": "tail",
+   "classes": 5,
+   "dev_reports": 35,
+   "macro_f1": 0.3749494949494949,
+   "share_of_deficit": 0.4762101923531054
+  },
+  {
+   "label": "product-category",
+   "group": "medium",
+   "classes": 2,
+   "dev_reports": 44,
+   "macro_f1": 0.8570048309178744,
+   "share_of_deficit": 0.043577763028068664
+  },
+  {
+   "label": "product-category",
+   "group": "head",
+   "classes": 15,
+   "dev_reports": 5568,
+   "macro_f1": 0.7898989522972595,
+   "share_of_deficit": 0.4802120446188261
+  },
+  {
+   "label": "hazard",
+   "group": "tail",
+   "classes": 64,
+   "dev_reports": 315,
+   "macro_f1": 0.46623226792627326,
+   "share_of_deficit": 0.6630073580334521
+  },
+  {
+   "label": "hazard",
+   "group": "medium",
+   "classes": 47,
+   "dev_reports": 1092,
+   "macro_f1": 0.6788468209685136,
+   "share_of_deficit": 0.29295178039519904
+  },
+  {
+   "label": "hazard",
+   "group": "head",
+   "classes": 17,
+   "dev_reports": 4240,
+   "macro_f1": 0.8665185773724088,
+   "share_of_deficit": 0.044040861571347796
+  },
+  {
+   "label": "product",
+   "group": "tail",
+   "classes": 941,
+   "dev_reports": 2288,
+   "macro_f1": 0.1758120537076088,
+   "share_of_deficit": 0.9301818546853861
+  },
+  {
+   "label": "product",
+   "group": "medium",
+   "classes": 115,
+   "dev_reports": 2304,
+   "macro_f1": 0.5275368592923518,
+   "share_of_deficit": 0.06516550335230585
+  },
+  {
+   "label": "product",
+   "group": "head",
+   "classes": 12,
+   "dev_reports": 1055,
+   "macro_f1": 0.676729253570895,
+   "share_of_deficit": 0.004652641962308226
+  }
+ ],
+ "members_frequency_groups": {
+  "E0": [
+   {
+    "label": "hazard",
+    "group": "tail",
+    "classes": 64,
+    "dev_reports": 315,
+    "macro_f1": 0.4060486066343565,
+    "share_of_deficit": 0.6639540237213596
+   },
+   {
+    "label": "hazard",
+    "group": "medium",
+    "classes": 47,
+    "dev_reports": 1092,
+    "macro_f1": 0.6457040994144998,
+    "share_of_deficit": 0.29085136943223217
+   },
+   {
+    "label": "hazard",
+    "group": "head",
+    "classes": 17,
+    "dev_reports": 4240,
+    "macro_f1": 0.8477944237455648,
+    "share_of_deficit": 0.0451946068464078
+   },
+   {
+    "label": "product",
+    "group": "tail",
+    "classes": 941,
+    "dev_reports": 2288,
+    "macro_f1": 0.1346153837581957,
+    "share_of_deficit": 0.9290775065502377
+   },
+   {
+    "label": "product",
+    "group": "medium",
+    "classes": 115,
+    "dev_reports": 2304,
+    "macro_f1": 0.5046794481507263,
+    "share_of_deficit": 0.06498862376054508
+   },
+   {
+    "label": "product",
+    "group": "head",
+    "classes": 12,
+    "dev_reports": 1055,
+    "macro_f1": 0.5665853300111722,
+    "share_of_deficit": 0.005933869689217403
+   }
+  ],
+  "E0aug": [
+   {
+    "label": "hazard",
+    "group": "tail",
+    "classes": 64,
+    "dev_reports": 315,
+    "macro_f1": 0.4601342169136034,
+    "share_of_deficit": 0.649720215453222
+   },
+   {
+    "label": "hazard",
+    "group": "medium",
+    "classes": 47,
+    "dev_reports": 1092,
+    "macro_f1": 0.6578232182277359,
+    "share_of_deficit": 0.3024189480584633
+   },
+   {
+    "label": "hazard",
+    "group": "head",
+    "classes": 17,
+    "dev_reports": 4240,
+    "macro_f1": 0.850283122711048,
+    "share_of_deficit": 0.0478608364883138
+   },
+   {
+    "label": "product",
+    "group": "tail",
+    "classes": 941,
+    "dev_reports": 2288,
+    "macro_f1": 0.18149140566340785,
+    "share_of_deficit": 0.9269254954374849
+   },
+   {
+    "label": "product",
+    "group": "medium",
+    "classes": 115,
+    "dev_reports": 2304,
+    "macro_f1": 0.5096356493768155,
+    "share_of_deficit": 0.06786544331581416
+   },
+   {
+    "label": "product",
+    "group": "head",
+    "classes": 12,
+    "dev_reports": 1055,
+    "macro_f1": 0.6392999045350652,
+    "share_of_deficit": 0.005209061246700896
+   }
+  ],
+  "A1": [
+   {
+    "label": "hazard",
+    "group": "tail",
+    "classes": 64,
+    "dev_reports": 315,
+    "macro_f1": 0.34496144959755154,
+    "share_of_deficit": 0.6647475105606935
+   },
+   {
+    "label": "hazard",
+    "group": "medium",
+    "classes": 47,
+    "dev_reports": 1092,
+    "macro_f1": 0.6048237285119052,
+    "share_of_deficit": 0.29450902163314713
+   },
+   {
+    "label": "hazard",
+    "group": "head",
+    "classes": 17,
+    "dev_reports": 4240,
+    "macro_f1": 0.8488531212199135,
+    "share_of_deficit": 0.0407434678061592
+   },
+   {
+    "label": "product",
+    "group": "tail",
+    "classes": 941,
+    "dev_reports": 2288,
+    "macro_f1": 0.10672284001296349,
+    "share_of_deficit": 0.9274923483073505
+   },
+   {
+    "label": "product",
+    "group": "medium",
+    "classes": 115,
+    "dev_reports": 2304,
+    "macro_f1": 0.4648979996090552,
+    "share_of_deficit": 0.06789986286041694
+   },
+   {
+    "label": "product",
+    "group": "head",
+    "classes": 12,
+    "dev_reports": 1055,
+    "macro_f1": 0.6520019266506918,
+    "share_of_deficit": 0.0046077888322328476
+   }
+  ],
+  "A2": [
+   {
+    "label": "hazard",
+    "group": "tail",
+    "classes": 64,
+    "dev_reports": 315,
+    "macro_f1": 0.3272365859222477,
+    "share_of_deficit": 0.6373286604092256
+   },
+   {
+    "label": "hazard",
+    "group": "medium",
+    "classes": 47,
+    "dev_reports": 1092,
+    "macro_f1": 0.5572769051004179,
+    "share_of_deficit": 0.3080003038055938
+   },
+   {
+    "label": "hazard",
+    "group": "head",
+    "classes": 17,
+    "dev_reports": 4240,
+    "macro_f1": 0.7827362498824517,
+    "share_of_deficit": 0.05467103578518071
+   },
+   {
+    "label": "product",
+    "group": "tail",
+    "classes": 941,
+    "dev_reports": 2288,
+    "macro_f1": 0.08568083480949895,
+    "share_of_deficit": 0.9165636322559123
+   },
+   {
+    "label": "product",
+    "group": "medium",
+    "classes": 115,
+    "dev_reports": 2304,
+    "macro_f1": 0.36899809900574065,
+    "share_of_deficit": 0.0773043054469595
+   },
+   {
+    "label": "product",
+    "group": "head",
+    "classes": 12,
+    "dev_reports": 1055,
+    "macro_f1": 0.520321627435991,
+    "share_of_deficit": 0.00613206229712826
+   }
+  ],
+  "D2-final": [
+   {
+    "label": "hazard",
+    "group": "tail",
+    "classes": 64,
+    "dev_reports": 315,
+    "macro_f1": 0.46623226792627326,
+    "share_of_deficit": 0.6630073580334521
+   },
+   {
+    "label": "hazard",
+    "group": "medium",
+    "classes": 47,
+    "dev_reports": 1092,
+    "macro_f1": 0.6788468209685136,
+    "share_of_deficit": 0.29295178039519904
+   },
+   {
+    "label": "hazard",
+    "group": "head",
+    "classes": 17,
+    "dev_reports": 4240,
+    "macro_f1": 0.8665185773724088,
+    "share_of_deficit": 0.044040861571347796
+   },
+   {
+    "label": "product",
+    "group": "tail",
+    "classes": 941,
+    "dev_reports": 2288,
+    "macro_f1": 0.1758120537076088,
+    "share_of_deficit": 0.9301818546853861
+   },
+   {
+    "label": "product",
+    "group": "medium",
+    "classes": 115,
+    "dev_reports": 2304,
+    "macro_f1": 0.5275368592923518,
+    "share_of_deficit": 0.06516550335230585
+   },
+   {
+    "label": "product",
+    "group": "head",
+    "classes": 12,
+    "dev_reports": 1055,
+    "macro_f1": 0.676729253570895,
+    "share_of_deficit": 0.004652641962308226
+   }
+  ]
+ },
+ "top_hazard_category_confusions": [
+  {
+   "true": "fraud",
+   "predicted": "allergens",
+   "reports": 80,
+   "share_of_true": 0.1941747572815534
+  },
+  {
+   "true": "allergens",
+   "predicted": "fraud",
+   "reports": 21,
+   "share_of_true": 0.010189228529839884
+  },
+  {
+   "true": "fraud",
+   "predicted": "other hazard",
+   "reports": 19,
+   "share_of_true": 0.04611650485436893
+  },
+  {
+   "true": "other hazard",
+   "predicted": "fraud",
+   "reports": 12,
+   "share_of_true": 0.08108108108108109
+  },
+  {
+   "true": "biological",
+   "predicted": "chemical",
+   "reports": 11,
+   "share_of_true": 0.005684754521963824
+  },
+  {
+   "true": "biological",
+   "predicted": "other hazard",
+   "reports": 8,
+   "share_of_true": 0.004134366925064599
+  },
+  {
+   "true": "foreign bodies",
+   "predicted": "other hazard",
+   "reports": 7,
+   "share_of_true": 0.011217948717948718
+  },
+  {
+   "true": "other hazard",
+   "predicted": "chemical",
+   "reports": 7,
+   "share_of_true": 0.0472972972972973
+  },
+  {
+   "true": "food additives and flavourings",
+   "predicted": "chemical",
+   "reports": 6,
+   "share_of_true": 0.23076923076923078
+  },
+  {
+   "true": "fraud",
+   "predicted": "chemical",
+   "reports": 6,
+   "share_of_true": 0.014563106796116505
+  }
+ ],
+ "hazard_category_confusion_matrix": {
+  "classes": [
+   "allergens",
+   "biological",
+   "chemical",
+   "food additives and flavourings",
+   "foreign bodies",
+   "fraud",
+   "migration",
+   "organoleptic aspects",
+   "other hazard",
+   "packaging defect"
+  ],
+  "columns": [
+   "allergens",
+   "biological",
+   "chemical",
+   "food additives and flavourings",
+   "foreign bodies",
+   "fraud",
+   "migration",
+   "organoleptic aspects",
+   "other hazard",
+   "packaging defect"
+  ],
+  "counts": [
+   [
+    2038,
+    0,
+    1,
+    0,
+    0,
+    21,
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    4,
+    1905,
+    11,
+    0,
+    1,
+    1,
+    0,
+    3,
+    8,
+    2
+   ],
+   [
+    0,
+    1,
+    305,
+    0,
+    2,
+    3,
+    0,
+    2,
+    2,
+    0
+   ],
+   [
+    0,
+    0,
+    6,
+    13,
+    0,
+    5,
+    0,
+    0,
+    2,
+    0
+   ],
+   [
+    0,
+    1,
+    1,
+    0,
+    614,
+    0,
+    0,
+    0,
+    7,
+    1
+   ],
+   [
+    80,
+    4,
+    6,
+    1,
+    1,
+    301,
+    0,
+    0,
+    19,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    5,
+    4,
+    0,
+    1,
+    0,
+    0,
+    50,
+    1,
+    0
+   ],
+   [
+    1,
+    4,
+    7,
+    4,
+    5,
+    12,
+    0,
+    3,
+    109,
+    3
+   ],
+   [
+    2,
+    4,
+    1,
+    1,
+    3,
+    0,
+    0,
+    2,
+    2,
+    47
+   ]
+  ]
+ },
+ "stage_c_fold4": {
+  "fold4_reports": 1129,
+  "llm_answers": 564,
+  "hazard": {
+   "changed": 61,
+   "wrong_to_right": 27,
+   "right_to_wrong": 9,
+   "wrong_to_wrong": 25,
+   "wrong_to_right_by_group": {
+    "tail": 4,
+    "medium": 12,
+    "head": 11
+   },
+   "accuracy_fold4_before": 0.858281665190434,
+   "accuracy_fold4_after": 0.8742249778565102
+  },
+  "product": {
+   "changed": 266,
+   "wrong_to_right": 103,
+   "right_to_wrong": 25,
+   "wrong_to_wrong": 138,
+   "wrong_to_right_by_group": {
+    "tail": 27,
+    "medium": 50,
+    "head": 26
+   },
+   "accuracy_fold4_before": 0.4924712134632418,
+   "accuracy_fold4_after": 0.5615589016829052
+  }
+ },
+ "examples": [
+  {
+   "case": "Stage C fixes a tail product",
+   "split": "train",
+   "idx": 42,
+   "fold": 4,
+   "title": "Tarac Australia-Beenleigh Dark Rum",
+   "true": {
+    "hazard-category": "foreign bodies",
+    "product-category": "alcoholic beverages",
+    "hazard": "glass fragment",
+    "product": "rum"
+   },
+   "ensemble": {
+    "hazard-category": "foreign bodies",
+    "product-category": "alcoholic beverages",
+    "hazard": "glass fragment",
+    "product": "whisky"
+   },
+   "final": {
+    "hazard-category": "foreign bodies",
+    "product-category": "alcoholic beverages",
+    "hazard": "glass fragment",
+    "product": "rum"
+   }
+  },
+  {
+   "case": "Stage C fixes the hazard",
+   "split": "train",
+   "idx": 76,
+   "fold": 4,
+   "title": "Valcorp Fine Foods-Gee Vee mild chillies in brine",
+   "true": {
+    "hazard-category": "biological",
+    "product-category": "fruits and vegetables",
+    "hazard": "yeasts",
+    "product": "chillies"
+   },
+   "ensemble": {
+    "hazard-category": "biological",
+    "product-category": "meat, egg and dairy products",
+    "hazard": "other not classified biological hazards",
+    "product": "canned crab meat in brine"
+   },
+   "final": {
+    "hazard-category": "biological",
+    "product-category": "meat, egg and dairy products",
+    "hazard": "yeasts",
+    "product": "chilli peppers"
+   }
+  },
+  {
+   "case": "Stage C fixes hazard and product",
+   "split": "train",
+   "idx": 457,
+   "fold": 4,
+   "title": "2010 - harry london candies, inc. announces a voluntary and limited recall of harry london chocolate pecan caramel stars due to an undeclared allergen",
+   "true": {
+    "hazard-category": "allergens",
+    "product-category": "confectionery",
+    "hazard": "cereals containing gluten and products thereof",
+    "product": "candies"
+   },
+   "ensemble": {
+    "hazard-category": "allergens",
+    "product-category": "cocoa and cocoa preparations, coffee and tea",
+    "hazard": "pecan nut",
+    "product": "chocolate chips"
+   },
+   "final": {
+    "hazard-category": "allergens",
+    "product-category": "cocoa and cocoa preparations, coffee and tea",
+    "hazard": "cereals containing gluten and products thereof",
+    "product": "candies"
+   }
+  },
+  {
+   "case": "Stage C breaks a correct product",
+   "split": "train",
+   "idx": 291,
+   "fold": 4,
+   "title": "Nestlé-Kit Kat Caramel & Kit Kat Cookie Dough",
+   "true": {
+    "hazard-category": "foreign bodies",
+    "product-category": "cereals and bakery products",
+    "hazard": "plastic fragment",
+    "product": "cookies"
+   },
+   "ensemble": {
+    "hazard-category": "foreign bodies",
+    "product-category": "cereals and bakery products",
+    "hazard": "plastic fragment",
+    "product": "cookies"
+   },
+   "final": {
+    "hazard-category": "foreign bodies",
+    "product-category": "cereals and bakery products",
+    "hazard": "plastic fragment",
+    "product": "biscuits"
+   }
+  },
+  {
+   "case": "hazard-category confusion fraud -> allergens",
+   "split": "train",
+   "idx": 120,
+   "fold": 4,
+   "title": "Bi-Lo-Apricot and Raisin Cake",
+   "true": {
+    "hazard-category": "fraud",
+    "product-category": "cereals and bakery products",
+    "hazard": "mislabelled",
+    "product": "cakes"
+   },
+   "ensemble": {
+    "hazard-category": "allergens",
+    "product-category": "cereals and bakery products",
+    "hazard": "walnut",
+    "product": "cakes"
+   },
+   "final": {
+    "hazard-category": "allergens",
+    "product-category": "cereals and bakery products",
+    "hazard": "walnut",
+    "product": "cakes"
+   }
+  }
+ ]
+}

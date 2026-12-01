@@ -1,0 +1,341 @@
+{
+ "run": "A1-debv3l-la-e10",
+ "run_dir": "outputs/A1-debv3l-la-e10",
+ "n_reports": 5647,
+ "group_bounds": {
+  "tail": "1-9",
+  "medium": "10-49",
+  "head": "50+"
+ },
+ "scores": {
+  "ST1": 0.6707567380271355,
+  "ST1_hazard_f1": 0.7266165777339235,
+  "ST1_product_f1": 0.6148968983203476,
+  "ST2": 0.33034834558937975,
+  "ST2_hazard_f1": 0.4936916901060909,
+  "ST2_product_f1": 0.16700500107266866
+ },
+ "per_label": {
+  "hazard-category": {
+   "classes": 10,
+   "macro_f1": 0.7266165777,
+   "accuracy": 0.9300513547
+  },
+  "product-category": {
+   "classes": 22,
+   "macro_f1": 0.6069458595,
+   "accuracy": 0.7942270232
+  },
+  "hazard": {
+   "classes": 128,
+   "macro_f1": 0.4936916901,
+   "accuracy": 0.7936957677
+  },
+  "product": {
+   "classes": 1068,
+   "macro_f1": 0.1561626951,
+   "accuracy": 0.3894103064
+  }
+ },
+ "frequency_groups": [
+  {
+   "label": "hazard-category",
+   "group": "head",
+   "classes": 8,
+   "dev_reports": 5618,
+   "macro_f1": 0.8279135793,
+   "share_of_deficit": 0.5035752915
+  },
+  {
+   "label": "hazard-category",
+   "group": "medium",
+   "classes": 1,
+   "dev_reports": 26,
+   "macro_f1": 0.5,
+   "share_of_deficit": 0.1828933137
+  },
+  {
+   "label": "hazard-category",
+   "group": "tail",
+   "classes": 1,
+   "dev_reports": 3,
+   "macro_f1": 0.1428571429,
+   "share_of_deficit": 0.3135313949
+  },
+  {
+   "label": "product-category",
+   "group": "head",
+   "classes": 15,
+   "dev_reports": 5568,
+   "macro_f1": 0.7611843601,
+   "share_of_deficit": 0.4142656917
+  },
+  {
+   "label": "product-category",
+   "group": "medium",
+   "classes": 2,
+   "dev_reports": 44,
+   "macro_f1": 0.5652173913,
+   "share_of_deficit": 0.1005604257
+  },
+  {
+   "label": "product-category",
+   "group": "tail",
+   "classes": 5,
+   "dev_reports": 35,
+   "macro_f1": 0.1609217449,
+   "share_of_deficit": 0.4851738826
+  },
+  {
+   "label": "hazard",
+   "group": "head",
+   "classes": 17,
+   "dev_reports": 4240,
+   "macro_f1": 0.8427502945,
+   "share_of_deficit": 0.0412490297
+  },
+  {
+   "label": "hazard",
+   "group": "medium",
+   "classes": 47,
+   "dev_reports": 1092,
+   "macro_f1": 0.5964356149,
+   "share_of_deficit": 0.2926750258
+  },
+  {
+   "label": "hazard",
+   "group": "tail",
+   "classes": 64,
+   "dev_reports": 315,
+   "macro_f1": 0.3255204285,
+   "share_of_deficit": 0.6660759446
+  },
+  {
+   "label": "product",
+   "group": "head",
+   "classes": 12,
+   "dev_reports": 1055,
+   "macro_f1": 0.6388013969,
+   "share_of_deficit": 0.0048094713
+  },
+  {
+   "label": "product",
+   "group": "medium",
+   "classes": 115,
+   "dev_reports": 2304,
+   "macro_f1": 0.468482527,
+   "share_of_deficit": 0.0678243144
+  },
+  {
+   "label": "product",
+   "group": "tail",
+   "classes": 941,
+   "dev_reports": 2288,
+   "macro_f1": 0.1118391615,
+   "share_of_deficit": 0.9273662143
+  }
+ ],
+ "top_hazard_category_confusions": [
+  {
+   "true": "allergens",
+   "predicted": "fraud",
+   "reports": 73,
+   "share_of_true": 0.0354196992
+  },
+  {
+   "true": "fraud",
+   "predicted": "allergens",
+   "reports": 71,
+   "share_of_true": 0.1723300971
+  },
+  {
+   "true": "fraud",
+   "predicted": "other hazard",
+   "reports": 19,
+   "share_of_true": 0.0461165049
+  },
+  {
+   "true": "biological",
+   "predicted": "other hazard",
+   "reports": 16,
+   "share_of_true": 0.0082687339
+  },
+  {
+   "true": "allergens",
+   "predicted": "packaging defect",
+   "reports": 15,
+   "share_of_true": 0.0072780204
+  },
+  {
+   "true": "other hazard",
+   "predicted": "fraud",
+   "reports": 13,
+   "share_of_true": 0.0878378378
+  },
+  {
+   "true": "biological",
+   "predicted": "chemical",
+   "reports": 11,
+   "share_of_true": 0.0056847545
+  },
+  {
+   "true": "allergens",
+   "predicted": "migration",
+   "reports": 9,
+   "share_of_true": 0.0043668122
+  },
+  {
+   "true": "chemical",
+   "predicted": "migration",
+   "reports": 8,
+   "share_of_true": 0.0253968254
+  },
+  {
+   "true": "allergens",
+   "predicted": "other hazard",
+   "reports": 7,
+   "share_of_true": 0.0033964095
+  }
+ ],
+ "calibration": {
+  "hazard-category": {
+   "ece": 0.0248305786,
+   "mean_confidence": 0.950966239,
+   "accuracy": 0.9300513547,
+   "delta_30pct": 0.9809570312,
+   "delta_40pct": 0.9916992188,
+   "accuracy_below_delta_40pct": 0.8544111256
+  },
+  "product-category": {
+   "ece": 0.1066461734,
+   "mean_confidence": 0.9008731842,
+   "accuracy": 0.7942270232,
+   "delta_30pct": 0.9282226562,
+   "delta_40pct": 0.970703125,
+   "accuracy_below_delta_40pct": 0.6048565121
+  },
+  "hazard": {
+   "ece": 0.0588070897,
+   "mean_confidence": 0.8525029421,
+   "accuracy": 0.7936957677,
+   "delta_30pct": 0.8369140625,
+   "delta_40pct": 0.9213867188,
+   "accuracy_below_delta_40pct": 0.5696594427
+  },
+  "product": {
+   "ece": 0.2147283426,
+   "mean_confidence": 0.6041386127,
+   "accuracy": 0.3894103064,
+   "delta_30pct": 0.3957031369,
+   "delta_40pct": 0.4910644591,
+   "accuracy_below_delta_40pct": 0.1301460823
+  }
+ },
+ "examples": [
+  {
+   "case": "confusion allergens -> fraud",
+   "split": "train",
+   "idx": 412,
+   "fold": 4,
+   "title": "Haigh's Chocolate and Almond Cookies",
+   "true": {
+    "hazard-category": "allergens",
+    "product-category": "cereals and bakery products",
+    "hazard": "allergens",
+    "product": "biscuits"
+   },
+   "pred": {
+    "hazard-category": "fraud",
+    "product-category": "cereals and bakery products",
+    "hazard": "labelling/misdescription",
+    "product": "biscuits"
+   },
+   "top3_hazard": "labelling/misdescription 0.99; molluscs and products thereof 0.00; hazelnut 0.00",
+   "top3_product": "biscuits 0.65; muesli 0.20; rice cakes 0.03"
+  },
+  {
+   "case": "tail hazard, correct",
+   "split": "train",
+   "idx": 2337,
+   "fold": 2,
+   "title": "Allan Reeder recalls Cocovite Liquid Whole Egg due to Fipronil",
+   "true": {
+    "hazard-category": "chemical",
+    "product-category": "meat, egg and dairy products",
+    "hazard": "phenylpyrazole",
+    "product": "eggs"
+   },
+   "pred": {
+    "hazard-category": "chemical",
+    "product-category": "food contact materials",
+    "hazard": "phenylpyrazole",
+    "product": "eggs"
+   },
+   "top3_hazard": "phenylpyrazole 1.00; contaminant 0.00; other 0.00",
+   "top3_product": "eggs 0.90; Groupers (generic) 0.04; salted anchovies 0.02"
+  },
+  {
+   "case": "tail hazard predicted as a head hazard",
+   "split": "train",
+   "idx": 3757,
+   "fold": 2,
+   "title": "In Association with ADM Milling Co, King Arthur Flour, Inc. Expands Recall of Unbleached All-Purpose Flour (5 Lb & 25 Lb)",
+   "true": {
+    "hazard-category": "biological",
+    "product-category": "cereals and bakery products",
+    "hazard": "pathogenic bacteria",
+    "product": "flour"
+   },
+   "pred": {
+    "hazard-category": "biological",
+    "product-category": "cereals and bakery products",
+    "hazard": "escherichia coli",
+    "product": "flour"
+   },
+   "top3_hazard": "escherichia coli 1.00; metal fragment 0.00; pseudomonas spp. 0.00",
+   "top3_product": "flour 0.98; wheat 0.01; cereals 0.00"
+  },
+  {
+   "case": "right hazard, wrong product",
+   "split": "train",
+   "idx": 56,
+   "fold": 1,
+   "title": "Green's-Pastry Mix",
+   "true": {
+    "hazard-category": "foreign bodies",
+    "product-category": "prepared dishes and snacks",
+    "hazard": "metal fragment",
+    "product": "pastry"
+   },
+   "pred": {
+    "hazard-category": "foreign bodies",
+    "product-category": "cereals and bakery products",
+    "hazard": "metal fragment",
+    "product": "focaccia"
+   },
+   "top3_hazard": "metal fragment 1.00; stones 0.00; insects 0.00",
+   "top3_product": "focaccia 0.67; biscuits 0.18; pastry products 0.03"
+  },
+  {
+   "case": "least confident hazard",
+   "split": "train",
+   "idx": 1573,
+   "fold": 0,
+   "title": "Dark couverture chocolate 58 percent",
+   "true": {
+    "hazard-category": "allergens",
+    "product-category": "cocoa and cocoa preparations, coffee and tea",
+    "hazard": "milk and products thereof",
+    "product": "dark chocolates"
+   },
+   "pred": {
+    "hazard-category": "allergens",
+    "product-category": "cocoa and cocoa preparations, coffee and tea",
+    "hazard": "false marketing claims",
+    "product": "dark chocolates"
+   },
+   "top3_hazard": "false marketing claims 0.12; milk and products thereof 0.10; soybeans and products thereof 0.10",
+   "top3_product": "dark chocolates 0.60; drinking chocolate powder 0.15; chocolate 0.12"
+  }
+ ]
+}

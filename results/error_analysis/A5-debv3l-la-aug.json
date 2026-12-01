@@ -1,0 +1,341 @@
+{
+ "run": "A5-debv3l-la-aug",
+ "run_dir": "outputs/A5-debv3l-la-aug",
+ "n_reports": 5647,
+ "group_bounds": {
+  "tail": "1-9",
+  "medium": "10-49",
+  "head": "50+"
+ },
+ "scores": {
+  "ST1": 0.6954894461586428,
+  "ST1_hazard_f1": 0.7295420211456294,
+  "ST1_product_f1": 0.6614368711716563,
+  "ST2": 0.3650865532275985,
+  "ST2_hazard_f1": 0.5326997857399645,
+  "ST2_product_f1": 0.19747332071523246
+ },
+ "per_label": {
+  "hazard-category": {
+   "classes": 10,
+   "macro_f1": 0.7295420211,
+   "accuracy": 0.937311847
+  },
+  "product-category": {
+   "classes": 22,
+   "macro_f1": 0.6508089588,
+   "accuracy": 0.8129980521
+  },
+  "hazard": {
+   "classes": 128,
+   "macro_f1": 0.5326997857,
+   "accuracy": 0.8043208783
+  },
+  "product": {
+   "classes": 1068,
+   "macro_f1": 0.1863628894,
+   "accuracy": 0.4296086418
+  }
+ },
+ "frequency_groups": [
+  {
+   "label": "hazard-category",
+   "group": "head",
+   "classes": 8,
+   "dev_reports": 5618,
+   "macro_f1": 0.8519854415,
+   "share_of_deficit": 0.4378190184
+  },
+  {
+   "label": "hazard-category",
+   "group": "medium",
+   "classes": 1,
+   "dev_reports": 26,
+   "macro_f1": 0.3714285714,
+   "share_of_deficit": 0.2324100148
+  },
+  {
+   "label": "hazard-category",
+   "group": "tail",
+   "classes": 1,
+   "dev_reports": 3,
+   "macro_f1": 0.1081081081,
+   "share_of_deficit": 0.3297709669
+  },
+  {
+   "label": "product-category",
+   "group": "head",
+   "classes": 15,
+   "dev_reports": 5568,
+   "macro_f1": 0.7839653556,
+   "share_of_deficit": 0.4218216708
+  },
+  {
+   "label": "product-category",
+   "group": "medium",
+   "classes": 2,
+   "dev_reports": 44,
+   "macro_f1": 0.6729559748,
+   "share_of_deficit": 0.0851432927
+  },
+  {
+   "label": "product-category",
+   "group": "tail",
+   "classes": 5,
+   "dev_reports": 35,
+   "macro_f1": 0.2424809619,
+   "share_of_deficit": 0.4930350365
+  },
+  {
+   "label": "hazard",
+   "group": "head",
+   "classes": 17,
+   "dev_reports": 4240,
+   "macro_f1": 0.8454988248,
+   "share_of_deficit": 0.0439111447
+  },
+  {
+   "label": "hazard",
+   "group": "medium",
+   "classes": 47,
+   "dev_reports": 1092,
+   "macro_f1": 0.620342216,
+   "share_of_deficit": 0.2983212683
+  },
+  {
+   "label": "hazard",
+   "group": "tail",
+   "classes": 64,
+   "dev_reports": 315,
+   "macro_f1": 0.3852501313,
+   "share_of_deficit": 0.657767587
+  },
+  {
+   "label": "product",
+   "group": "head",
+   "classes": 12,
+   "dev_reports": 1055,
+   "macro_f1": 0.6496171283,
+   "share_of_deficit": 0.0048386266
+  },
+  {
+   "label": "product",
+   "group": "medium",
+   "classes": 115,
+   "dev_reports": 2304,
+   "macro_f1": 0.4819491771,
+   "share_of_deficit": 0.0685595892
+  },
+  {
+   "label": "product",
+   "group": "tail",
+   "classes": 941,
+   "dev_reports": 2288,
+   "macro_f1": 0.1443315675,
+   "share_of_deficit": 0.9266017842
+  }
+ ],
+ "top_hazard_category_confusions": [
+  {
+   "true": "fraud",
+   "predicted": "allergens",
+   "reports": 66,
+   "share_of_true": 0.1601941748
+  },
+  {
+   "true": "allergens",
+   "predicted": "fraud",
+   "reports": 60,
+   "share_of_true": 0.0291120815
+  },
+  {
+   "true": "fraud",
+   "predicted": "other hazard",
+   "reports": 16,
+   "share_of_true": 0.0388349515
+  },
+  {
+   "true": "biological",
+   "predicted": "other hazard",
+   "reports": 14,
+   "share_of_true": 0.0072351421
+  },
+  {
+   "true": "chemical",
+   "predicted": "migration",
+   "reports": 12,
+   "share_of_true": 0.0380952381
+  },
+  {
+   "true": "other hazard",
+   "predicted": "fraud",
+   "reports": 12,
+   "share_of_true": 0.0810810811
+  },
+  {
+   "true": "biological",
+   "predicted": "chemical",
+   "reports": 11,
+   "share_of_true": 0.0056847545
+  },
+  {
+   "true": "allergens",
+   "predicted": "food additives and flavourings",
+   "reports": 9,
+   "share_of_true": 0.0043668122
+  },
+  {
+   "true": "other hazard",
+   "predicted": "food additives and flavourings",
+   "reports": 9,
+   "share_of_true": 0.0608108108
+  },
+  {
+   "true": "allergens",
+   "predicted": "packaging defect",
+   "reports": 8,
+   "share_of_true": 0.0038816109
+  }
+ ],
+ "calibration": {
+  "hazard-category": {
+   "ece": 0.0193049998,
+   "mean_confidence": 0.9534544349,
+   "accuracy": 0.937311847,
+   "delta_30pct": 0.9794921875,
+   "delta_40pct": 0.990234375,
+   "accuracy_below_delta_40pct": 0.8685813751
+  },
+  "product-category": {
+   "ece": 0.1103568075,
+   "mean_confidence": 0.9233548045,
+   "accuracy": 0.8129980521,
+   "delta_30pct": 0.9614257812,
+   "delta_40pct": 0.9848632812,
+   "accuracy_below_delta_40pct": 0.6483274648
+  },
+  "hazard": {
+   "ece": 0.0590634946,
+   "mean_confidence": 0.8624417186,
+   "accuracy": 0.8043208783,
+   "delta_30pct": 0.8587890863,
+   "delta_40pct": 0.9360351562,
+   "accuracy_below_delta_40pct": 0.5984077842
+  },
+  "product": {
+   "ece": 0.2242067228,
+   "mean_confidence": 0.6538153291,
+   "accuracy": 0.4296086418,
+   "delta_30pct": 0.4588378966,
+   "delta_40pct": 0.5576171875,
+   "accuracy_below_delta_40pct": 0.163202123
+  }
+ },
+ "examples": [
+  {
+   "case": "confusion fraud -> allergens",
+   "split": "train",
+   "idx": 1848,
+   "fold": 2,
+   "title": "Lindsay & Edmunds - Lindsay & Edmunds dark chocolate Belgian hot chocolate stirrers",
+   "true": {
+    "hazard-category": "fraud",
+    "product-category": "cocoa and cocoa preparations, coffee and tea",
+    "hazard": "dairy products",
+    "product": "dark chocolates"
+   },
+   "pred": {
+    "hazard-category": "allergens",
+    "product-category": "cocoa and cocoa preparations, coffee and tea",
+    "hazard": "milk and products thereof",
+    "product": "chocolate drink powder"
+   },
+   "top3_hazard": "milk and products thereof 1.00; labelling/misdescription 0.00; hazelnut 0.00",
+   "top3_product": "chocolate drink powder 0.58; dark chocolates 0.15; chocolate 0.08"
+  },
+  {
+   "case": "tail hazard, correct",
+   "split": "train",
+   "idx": 3793,
+   "fold": 0,
+   "title": "Certain President's Choice brand Powdered Infant Formula",
+   "true": {
+    "hazard-category": "biological",
+    "product-category": "meat, egg and dairy products",
+    "hazard": "cronobacter spp",
+    "product": "infant formula"
+   },
+   "pred": {
+    "hazard-category": "biological",
+    "product-category": "meat, egg and dairy products",
+    "hazard": "cronobacter spp",
+    "product": "infant formula"
+   },
+   "top3_hazard": "cronobacter spp 1.00; virus 0.00; false marketing claims 0.00",
+   "top3_product": "infant formula 1.00; non-alcoholic beverages 0.00; milk proteins 0.00"
+  },
+  {
+   "case": "tail hazard predicted as a head hazard",
+   "split": "train",
+   "idx": 3757,
+   "fold": 2,
+   "title": "In Association with ADM Milling Co, King Arthur Flour, Inc. Expands Recall of Unbleached All-Purpose Flour (5 Lb & 25 Lb)",
+   "true": {
+    "hazard-category": "biological",
+    "product-category": "cereals and bakery products",
+    "hazard": "pathogenic bacteria",
+    "product": "flour"
+   },
+   "pred": {
+    "hazard-category": "biological",
+    "product-category": "cereals and bakery products",
+    "hazard": "escherichia coli",
+    "product": "flour"
+   },
+   "top3_hazard": "escherichia coli 1.00; pseudomonas spp. 0.00; other not classified biological hazards 0.00",
+   "top3_product": "flour 0.96; wheat 0.02; cereals 0.01"
+  },
+  {
+   "case": "right hazard, wrong product",
+   "split": "train",
+   "idx": 39,
+   "fold": 1,
+   "title": "Alba Gelati",
+   "true": {
+    "hazard-category": "biological",
+    "product-category": "ices and desserts",
+    "hazard": "salmonella",
+    "product": "ice cream"
+   },
+   "pred": {
+    "hazard-category": "biological",
+    "product-category": "ices and desserts",
+    "hazard": "salmonella",
+    "product": "confectionery"
+   },
+   "top3_hazard": "salmonella 1.00; other not classified biological hazards 0.00; taste disturbance 0.00",
+   "top3_product": "confectionery 0.45; custard 0.10; frozen pie 0.04"
+  },
+  {
+   "case": "least confident hazard",
+   "split": "train",
+   "idx": 2656,
+   "fold": 0,
+   "title": "Lidl Recalls Grafschafter Butter Baguettes as Allergens are Not Labelled in English",
+   "true": {
+    "hazard-category": "allergens",
+    "product-category": "cereals and bakery products",
+    "hazard": "cereals containing gluten and products thereof",
+    "product": "baguettes"
+   },
+   "pred": {
+    "hazard-category": "allergens",
+    "product-category": "cereals and bakery products",
+    "hazard": "incorrect use by dates",
+    "product": "buns"
+   },
+   "top3_hazard": "incorrect use by dates 0.12; incorrect labeling 0.10; product category/characteristics 0.09",
+   "top3_product": "buns 0.33; croissants 0.23; stuffed pastry 0.12"
+  }
+ ]
+}

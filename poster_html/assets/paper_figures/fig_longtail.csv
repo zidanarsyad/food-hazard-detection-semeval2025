@@ -1,0 +1,1229 @@
+label,class,dev_reports,tail (<10)
+hazard-category,allergens,2061,
+hazard-category,biological,1935,
+hazard-category,foreign bodies,624,
+hazard-category,fraud,412,
+hazard-category,chemical,315,
+hazard-category,other hazard,148,
+hazard-category,packaging defect,62,
+hazard-category,organoleptic aspects,61,
+hazard-category,food additives and flavourings,26,
+hazard-category,migration,3,tail
+product-category,"meat, egg and dairy products",1580,
+product-category,cereals and bakery products,746,
+product-category,fruits and vegetables,587,
+product-category,prepared dishes and snacks,525,
+product-category,"soups, broths, sauces and condiments",300,
+product-category,seafood,295,
+product-category,"nuts, nut products and seeds",295,
+product-category,ices and desserts,246,
+product-category,"cocoa and cocoa preparations, coffee and tea",225,
+product-category,confectionery,196,
+product-category,non-alcoholic beverages,153,
+product-category,"dietetic foods, food supplements, fortified foods",145,
+product-category,herbs and spices,144,
+product-category,alcoholic beverages,66,
+product-category,other food product / mixed,65,
+product-category,fats and oils,23,
+product-category,pet feed,21,
+product-category,food additives and flavourings,8,tail
+product-category,honey and royal jelly,8,tail
+product-category,food contact materials,7,tail
+product-category,feed materials,7,tail
+product-category,sugars and syrups,5,tail
+hazard,listeria monocytogenes,739,
+hazard,salmonella,690,
+hazard,milk and products thereof,653,
+hazard,escherichia coli,264,
+hazard,peanuts and products thereof,235,
+hazard,eggs and products thereof,231,
+hazard,cereals containing gluten and products thereof,230,
+hazard,plastic fragment,229,
+hazard,soybeans and products thereof,189,
+hazard,metal fragment,172,
+hazard,other,113,
+hazard,inspection issues,112,
+hazard,sulphur dioxide and sulphites,104,
+hazard,glass fragment,96,
+hazard,almond,73,
+hazard,unauthorised substance ethylene oxide,57,
+hazard,mustard and products thereof,53,
+hazard,sesame seeds and products thereof,44,
+hazard,fish and products thereof,44,
+hazard,clostridium botulinum,43,
+hazard,processing,43,
+hazard,incorrect labeling,42,
+hazard,labelling/misdescription,41,
+hazard,other not classified,38,
+hazard,walnut,36,
+hazard,spoilage,34,
+hazard,heavy metals,33,
+hazard,cashew,32,
+hazard,nuts,32,
+hazard,foreign bodies,31,
+hazard,moulds,31,
+hazard,rubber fragments,31,
+hazard,incorrect use by dates,26,
+hazard,misdescription,25,
+hazard,other not classified chemical hazards,25,
+hazard,packaging defect,25,
+hazard,bulging packaging,24,
+hazard,insects,24,
+hazard,toxin,23,
+hazard,norovirus,22,
+hazard,insufficient labelling/documentation,21,
+hazard,sulphur dioxide,20,
+hazard,microbiological contamination,19,
+hazard,crustaceans and products thereof,19,
+hazard,pecan nut,19,
+hazard,hazelnut,18,
+hazard,undeclared additive,18,
+hazard,bacillus spp.,16,
+hazard,misbranding,15,
+hazard,improper conditions,15,
+hazard,allergens,14,
+hazard,other not classified biological hazards,14,
+hazard,poor or insufficient controls,13,
+hazard,bone fragment,13,
+hazard,e 425 - konjac unauthorised,13,
+hazard,chemical compound (unauthorised),12,
+hazard,Aflatoxin,11,
+hazard,patulin,11,
+hazard,cyclospora,11,
+hazard,enteroviruses,11,
+hazard,sulphates/sulphites,10,
+hazard,specified risk material (srm),10,
+hazard,staphylococcus,10,
+hazard,high content of cyanide,10,
+hazard,chemical compound (high content),9,tail
+hazard,other not classified hazards for foreign bodies,9,tail
+hazard,pistachio nut,9,tail
+hazard,stones,8,tail
+hazard,pathogenic bacteria,8,tail
+hazard,"antibiotics, vet drugs",8,tail
+hazard,coliforms,8,tail
+hazard,celery and products thereof,8,tail
+hazard,too high content of tetrahydrocannabinol (THC),8,tail
+hazard,cronobacter spp,8,tail
+hazard,unauthorised import,8,tail
+hazard,cereals,8,tail
+hazard,undeclared constituent,8,tail
+hazard,damaged packaging,8,tail
+hazard,unauthorised placing on the market,7,tail
+hazard,bad smell / off odor,7,tail
+hazard,poor hygienic state,7,tail
+hazard,taste disturbance,7,tail
+hazard,mislabelled,6,tail
+hazard,chemical,6,tail
+hazard,listeria spp,6,tail
+hazard,pseudomonas spp.,6,tail
+hazard,brazil nut,5,tail
+hazard,improper packaging,5,tail
+hazard,yeasts,5,tail
+hazard,abnormal smell,5,tail
+hazard,pieces of wood,5,tail
+hazard,unauthorised colour sudan 4,5,tail
+hazard,polycyclic aromatic hydrocarbons,5,tail
+hazard,non compliance with HACCP,4,tail
+hazard,unauthorised substance sildenafil,4,tail
+hazard,novel food,4,tail
+hazard,pahs,4,tail
+hazard,product category/characteristics,4,tail
+hazard,high content of vitamins,4,tail
+hazard,molluscs and products thereof,4,tail
+hazard,virus,4,tail
+hazard,sulfamethazine unauthorised,3,tail
+hazard,vibrio spp,3,tail
+hazard,other not classified allergen hazards,3,tail
+hazard,dairy products,3,tail
+hazard,dioxins,3,tail
+hazard,chlorine,3,tail
+hazard,alkaloids,3,tail
+hazard,other misbranding issues,3,tail
+hazard,tampering,3,tail
+hazard,staphylococcal enterotoxin,3,tail
+hazard,paralytic shellfish poisoning (psp) toxins,3,tail
+hazard,alcohol content,3,tail
+hazard,ochratoxin,3,tail
+hazard,nitrogen,3,tail
+hazard,false marketing claims,3,tail
+hazard,high content of copper,3,tail
+hazard,contaminant,3,tail
+hazard,phenylpyrazole,3,tail
+hazard,altered organoleptic characteristics,3,tail
+hazard,too high content of fluorinated organic chemicals,3,tail
+hazard,compositional deviation,3,tail
+hazard,unfit for human consumption,3,tail
+hazard,haloxyfop,3,tail
+hazard,amygdalin,3,tail
+hazard,unauthorised operator,3,tail
+hazard,coconut,3,tail
+hazard,organochlorine,3,tail
+product,ice cream,205,
+product,chicken based products,153,
+product,cakes,101,
+product,cookies,87,
+product,ready to eat - cook meals,84,
+product,cheese,81,
+product,salads,61,
+product,ground beef,60,
+product,salmon,58,
+product,biscuits,56,
+product,peanuts,56,
+product,soup,53,
+product,sandwiches,47,
+product,thermal processed pork meat,44,
+product,sausage,42,
+product,milk,40,
+product,other not classified meat products,40,
+product,Fishes not identified,39,
+product,candies,38,
+product,pistachio nuts,37,
+product,ham,35,
+product,chocolate bars,35,
+product,chicken breast,34,
+product,dark chocolates,34,
+product,yoghurt,33,
+product,bread,33,
+product,chocolate products,32,
+product,corn,31,
+product,chicken preparations,30,
+product,flour,30,
+product,potato chips,29,
+product,dietary supplement,29,
+product,sauce,29,
+product,chicken,28,
+product,beef,28,
+product,beer,28,
+product,eggs,27,
+product,sunflower seed,27,
+product,pork sausage,27,
+product,beef products,27,
+product,onions,27,
+product,turkey and turkey preparations,27,
+product,desserts,26,
+product,dried beef meat,26,
+product,jellies,26,
+product,tahini,25,
+product,fresh mushrooms,25,
+product,coconuts,25,
+product,other dairy products,24,
+product,raw beef meat,23,
+product,thermal processed beef meat,23,
+product,crackers,22,
+product,cooked chicken,22,
+product,pasta,22,
+product,pastry products,22,
+product,pet feed,21,
+product,precooked cooked beef meat products,21,
+product,other types of meat,21,
+product,sauces,20,
+product,shrimps,20,
+product,chocolate,19,
+product,baby food,19,
+product,oysters,19,
+product,salami,18,
+product,food supplement,18,
+product,dumplings,18,
+product,bakery products,18,
+product,snacks (various),18,
+product,spring rolls,17,
+product,noodles,17,
+product,pizza,17,
+product,breakfast cereals,17,
+product,pig meat - pork,17,
+product,snack mix,17,
+product,bars,16,
+product,wraps,16,
+product,dried apricots,16,
+product,blue cheese,15,
+product,wine,15,
+product,tuna,15,
+product,seasoning,15,
+product,milk chocolates,15,
+product,infant formula,15,
+product,curry,14,
+product,prepared dish,14,
+product,frozen pizza,14,
+product,protein bar,14,
+product,prepared salads,14,
+product,frozen beef patties,14,
+product,cereal bars,14,
+product,muesli,14,
+product,jam,14,
+product,potato salad,13,
+product,basil pesto sauce,13,
+product,coconut juice,13,
+product,dip-sauce,13,
+product,Catfishes (freshwater),13,
+product,cheddar cheese,12,
+product,pasta products,12,
+product,macadamia nuts,12,
+product,dates,12,
+product,pancakes,12,
+product,sausage products,12,
+product,chorizo,11,
+product,sesame seeds,11,
+product,potatoes,11,
+product,Not classified pork meat,11,
+product,alfalfa sprouts,11,
+product,apple juice,11,
+product,bottled water,11,
+product,muffins,11,
+product,chocolate eggs,11,
+product,almonds,11,
+product,pâté,11,
+product,rice crackers,11,
+product,buns,11,
+product,Precooked cooked pork meat products,10,
+product,feta cheese,10,
+product,mashed chickpeas (hummus),10,
+product,prepared dishes and snacks,10,
+product,dried plums,10,
+product,granola,10,
+product,lasagne,10,
+product,ravioli,10,
+product,broccoli,10,
+product,milk chocolate covered raisins,10,
+product,chocolates,10,
+product,prawns,9,tail
+product,bread and products therefor,9,tail
+product,cow milk cheese,9,tail
+product,mitragyna speciosa (kratom),9,tail
+product,apricot kernels,9,tail
+product,baby spinach,9,tail
+product,sprouts,9,tail
+product,pasta salad,9,tail
+product,herring,9,tail
+product,smoked sausage,9,tail
+product,confectionery,9,tail
+product,oats,9,tail
+product,protein powder,9,tail
+product,cider,9,tail
+product,chicken products - frozen,9,tail
+product,chilli sauce,8,tail
+product,almond products,8,tail
+product,tofu,8,tail
+product,meat and meat products (other than poultry),8,tail
+product,kale,8,tail
+product,frozen peas,8,tail
+product,pork preparation,8,tail
+product,dried mushrooms,8,tail
+product,mayonnaise,8,tail
+product,coriander,8,tail
+product,rice snack,8,tail
+product,raw milk,8,tail
+product,cashew,8,tail
+product,veal,8,tail
+product,fish products,8,tail
+product,cereal,8,tail
+product,mushrooms,8,tail
+product,halloumi cheese,8,tail
+product,dressing,8,tail
+product,raspberries,8,tail
+product,fruits and vegetables,8,tail
+product,minced pork,8,tail
+product,hot dogs,7,tail
+product,sliced ham,7,tail
+product,brie cheese,7,tail
+product,chocolate chips,7,tail
+product,sport drink,7,tail
+product,frozen pork preparations,7,tail
+product,lettuce,7,tail
+product,chilled salads,7,tail
+product,butter,7,tail
+product,lamb,7,tail
+product,halva,7,tail
+product,pastry,7,tail
+product,tea,7,tail
+product,cream cheese,7,tail
+product,walnuts,7,tail
+product,mango,7,tail
+product,sesame paste,7,tail
+product,fruit juice,7,tail
+product,peaches,7,tail
+product,instant noodles,7,tail
+product,coffee beans,7,tail
+product,sesame,7,tail
+product,tortilla chips,7,tail
+product,coconut milk,7,tail
+product,dark chocolate coated almonds,7,tail
+product,brazil nuts,7,tail
+product,fresh vegetables,7,tail
+product,baking mix,7,tail
+product,waffles,7,tail
+product,chia seeds,7,tail
+product,palm oil,7,tail
+product,golden raisins/sultanas,6,tail
+product,carbonated beverage,6,tail
+product,plastics,6,tail
+product,donuts,6,tail
+product,feed materials,6,tail
+product,nuts,6,tail
+product,cauliflower,6,tail
+product,cupcakes,6,tail
+product,algae,6,tail
+product,cheese products,6,tail
+product,brownies,6,tail
+product,frozen fish fillets,6,tail
+product,frozen beef products,6,tail
+product,duck,6,tail
+product,olives,6,tail
+product,pasteurized milk,6,tail
+product,crabs,6,tail
+product,milk powder,6,tail
+product,grated coconut,6,tail
+product,sweets,6,tail
+product,burrito (ready to eat),6,tail
+product,crisps,6,tail
+product,chicken noodle soup,6,tail
+product,cheese spread,6,tail
+product,chilli powder,6,tail
+product,honey,6,tail
+product,ginger powder,6,tail
+product,Veggie Burger,6,tail
+product,fresh processed beef meat products,6,tail
+product,poppy,5,tail
+product,mixed vegetables,5,tail
+product,garlic powder,5,tail
+product,spice mix,5,tail
+product,energy and protein bars,5,tail
+product,instant coffee,5,tail
+product,dried figs,5,tail
+product,seafood,5,tail
+product,pudding,5,tail
+product,pesto,5,tail
+product,frozen vegetables,5,tail
+product,frozen broccoli,5,tail
+product,whey protein,5,tail
+product,tomato sauce,5,tail
+product,angus beef,5,tail
+product,frozen ready to cook chicken,5,tail
+product,minced beef,5,tail
+product,spread,5,tail
+product,toffee,5,tail
+product,semi-soft cheese,5,tail
+product,chicken pie,5,tail
+product,fish roe,5,tail
+product,energy drink,5,tail
+product,millet,5,tail
+product,sandwich spread,5,tail
+product,ground beef meat,5,tail
+product,cooking sauce,5,tail
+product,frozen beef,5,tail
+product,turkey based products,5,tail
+product,salt,5,tail
+product,spreads,5,tail
+product,mackerel,5,tail
+product,fruit pies,5,tail
+product,rice cakes,5,tail
+product,pasta sauce,5,tail
+product,olive oil,5,tail
+product,soy sauce,5,tail
+product,rice,5,tail
+product,milk proteins,5,tail
+product,raisins,5,tail
+product,cooked ham,5,tail
+product,fermented beef meat,5,tail
+product,barbecue sauce,5,tail
+product,flaxseed,5,tail
+product,cbd products,5,tail
+product,tahini (sesame paste),5,tail
+product,blueberries,4,tail
+product,marshmalows,4,tail
+product,frozen poultry products,4,tail
+product,beef trimmings,4,tail
+product,coconut milk drink,4,tail
+product,wafers,4,tail
+product,chicken broth,4,tail
+product,frozen chicken wings,4,tail
+product,marinated chicken meat,4,tail
+product,trouts,4,tail
+product,dried fruits,4,tail
+product,green pesto,4,tail
+product,noodle,4,tail
+product,clams,4,tail
+product,guacamole,4,tail
+product,dried coconut,4,tail
+product,prepacked salad,4,tail
+product,noodle soup,4,tail
+product,coffee drink,4,tail
+product,basil,4,tail
+product,vegetable samosas,4,tail
+product,prepared dishes,4,tail
+product,spirits,4,tail
+product,ricotta cheese,4,tail
+product,cooked sausages,4,tail
+product,fish and fish products,4,tail
+product,turkey,4,tail
+product,almond milk,4,tail
+product,chicken dippers,4,tail
+product,spring water,4,tail
+product,black pepper,4,tail
+product,"meat, egg and dairy products",4,tail
+product,cumin powder,4,tail
+product,cured pork meat,4,tail
+product,fresh cheese,4,tail
+product,chicken and chicken preparations,4,tail
+product,maize,4,tail
+product,raw goat milk cheese,4,tail
+product,quinoa,4,tail
+product,juices,4,tail
+product,lollipops,4,tail
+product,pretzel stick,4,tail
+product,protein balls,4,tail
+product,grissini breadsticks,4,tail
+product,pretzels,4,tail
+product,dried apples,4,tail
+product,mozzarella cheese,4,tail
+product,vegetable mix,4,tail
+product,other water-based drinks,4,tail
+product,cbd oil,4,tail
+product,gorgonzola cheese,4,tail
+product,croissants,4,tail
+product,goat cheese,4,tail
+product,snack crackers,4,tail
+product,tzatziki sauce,4,tail
+product,chicken meat products,4,tail
+product,fresh pork,4,tail
+product,juice drink,4,tail
+product,alcoholic beverages,4,tail
+product,frozen hash browns,4,tail
+product,frozen ready to eat products,4,tail
+product,salad dressing,4,tail
+product,salami sticks,3,tail
+product,caramel bites,3,tail
+product,cod,3,tail
+product,beef meat,3,tail
+product,various meat products,3,tail
+product,hemp protein powder,3,tail
+product,fruit mix,3,tail
+product,chocolate wafers,3,tail
+product,paella,3,tail
+product,dried fruits with chocolate,3,tail
+product,non-alcoholic beverages,3,tail
+product,dressing sauces,3,tail
+product,various bakery products,3,tail
+product,dried cranberries,3,tail
+product,stuffed pastry,3,tail
+product,nut and fruit mixture,3,tail
+product,bean sauce,3,tail
+product,dried almonds,3,tail
+product,dried shrimp noodles,3,tail
+product,"dietetic foods, food supplements, fortified foods",3,tail
+product,milk and milk products,3,tail
+product,pumpkin seeds,3,tail
+product,"emulsifiers, stabilizers, thickeners and gelling agents",3,tail
+product,coconut drink,3,tail
+product,cereals,3,tail
+product,soy milk product,3,tail
+product,sardines,3,tail
+product,beverage,3,tail
+product,cinnamon rolls,3,tail
+product,vegetable based products,3,tail
+product,mustard,3,tail
+product,fruit salad,3,tail
+product,canned corn,3,tail
+product,nuts mix,3,tail
+product,probiotic food supplement,3,tail
+product,gravy mix,3,tail
+product,milk products,3,tail
+product,bagels,3,tail
+product,mineral water,3,tail
+product,vegetable preparation,3,tail
+product,meatloaf,3,tail
+product,bread mix,3,tail
+product,poultry meat and poultry meat products,3,tail
+product,cake decoration,3,tail
+product,frozen burgers,3,tail
+product,coconut oil,3,tail
+product,spices,3,tail
+product,baklava,3,tail
+product,chilled chicken parts,3,tail
+product,cream chocolate pie,3,tail
+product,soft drinks,3,tail
+product,baguettes,3,tail
+product,bottled mineral water,3,tail
+product,crustaceans and products thereof,3,tail
+product,bean snack,3,tail
+product,fajita meal,3,tail
+product,vegetable ready to eat meals,3,tail
+product,frozen dumplings with pork,3,tail
+product,beans,3,tail
+product,gluten free bread,3,tail
+product,bean sprouts,3,tail
+product,various cheeses,3,tail
+product,various beef products,3,tail
+product,mozzarella,3,tail
+product,mung bean sprouts,3,tail
+product,various pasta products,3,tail
+product,melon seeds,3,tail
+product,chorizo sausage,3,tail
+product,protein drink,3,tail
+product,poultry,3,tail
+product,flavoured whey protein preparations,3,tail
+product,pork belly,3,tail
+product,sugar,3,tail
+product,liquid egg white,3,tail
+product,custard,3,tail
+product,Pangas catfishes (generic),3,tail
+product,cabbage,3,tail
+product,vegan sausages,3,tail
+product,clams (canned),3,tail
+product,chocolate drink powder,3,tail
+product,water for human consumption,3,tail
+product,all purpose seasoning,3,tail
+product,chocolate and chocolate products,3,tail
+product,tomatoes,3,tail
+product,horseradish in jars,3,tail
+product,chocolate confectionery,3,tail
+product,cinnamon,3,tail
+product,bitter apricot kernels,3,tail
+product,parsley,3,tail
+product,pop corn,3,tail
+product,soft cheese,3,tail
+product,cheese dip,3,tail
+product,fennel seeds,3,tail
+product,mustard sauce,3,tail
+product,hazelnuts,3,tail
+product,pork and beef sausages,3,tail
+product,chilled ham,2,tail
+product,omega seed mix,2,tail
+product,pepperoni,2,tail
+product,sauerkraut meal,2,tail
+product,quorn preparation,2,tail
+product,dry sausage,2,tail
+product,bloody mary beverage mix,2,tail
+product,hemp tea,2,tail
+product,fresh parsley,2,tail
+product,frozen lobster,2,tail
+product,chocolate spread,2,tail
+product,soy products,2,tail
+product,burrata,2,tail
+product,tortilla,2,tail
+product,sprinkles,2,tail
+product,sesame oil,2,tail
+product,frozen whole fish,2,tail
+product,structured/textured fish meat products or fish paste,2,tail
+product,frozen seafood,2,tail
+product,foie gras,2,tail
+product,vegetables,2,tail
+product,gravy granules,2,tail
+product,sushi,2,tail
+product,chilled chicken,2,tail
+product,pickled peppers,2,tail
+product,flavours,2,tail
+product,curry paste,2,tail
+product,chilli paste,2,tail
+product,ketchup,2,tail
+product,curry sauces,2,tail
+product,non-alcoholic beer,2,tail
+product,chocolate and products therefor,2,tail
+product,crispbread,2,tail
+product,veal meat,2,tail
+product,yogurt raisins,2,tail
+product,frozen beef trimmings,2,tail
+product,flavoured drinks,2,tail
+product,seaweed preparations,2,tail
+product,chocolate mousse,2,tail
+product,brown rice,2,tail
+product,cultivated fungi,2,tail
+product,sweeteners,2,tail
+product,mineral waters,2,tail
+product,seasoned chicken,2,tail
+product,massala spice mixture,2,tail
+product,rice noodles,2,tail
+product,french toast,2,tail
+product,dried anchovies,2,tail
+product,soda drink,2,tail
+product,pickled grape leaves,2,tail
+product,nut mix,2,tail
+product,cereal drink,2,tail
+product,marzipan,2,tail
+product,spice mixture,2,tail
+product,bread crumb,2,tail
+product,various prepared dishes,2,tail
+product,fresh cut vegetables,2,tail
+product,camembert,2,tail
+product,nuts and nuts products,2,tail
+product,swiss rolls,2,tail
+product,diced beef,2,tail
+product,frozen pancakes,2,tail
+product,margarine,2,tail
+product,papaya,2,tail
+product,courgettes,2,tail
+product,cola drink,2,tail
+product,dietary capsules,2,tail
+product,assorted bread roll selection,2,tail
+product,apples,2,tail
+product,seasonings,2,tail
+product,ices and desserts,2,tail
+product,pesto sauce (pesto verde),2,tail
+product,rice flakes,2,tail
+product,canned mussels,2,tail
+product,blackberries,2,tail
+product,frozen diced chicken roast,2,tail
+product,tiger nuts,2,tail
+product,frozen chicken,2,tail
+product,pickled beetroot,2,tail
+product,mixed nuts,2,tail
+product,protein bars,2,tail
+product,flavoured potato chips,2,tail
+product,crisp cheese snack,2,tail
+product,frozen boneless beef,2,tail
+product,ground almonds,2,tail
+product,sorbets,2,tail
+product,frozen pie,2,tail
+product,oyster sauce,2,tail
+product,frozen sausage rolls,2,tail
+product,pea shoots,2,tail
+product,vanilla drink,2,tail
+product,brewer's yeast,2,tail
+product,hard cheese,2,tail
+product,canned chicken,2,tail
+product,meat-salad,2,tail
+product,turkey sandwich,2,tail
+product,fruit bars,2,tail
+product,fruit snacks,2,tail
+product,hot dog sausages,2,tail
+product,various snacks,2,tail
+product,goji berries,2,tail
+product,soybean,2,tail
+product,boneless beef,2,tail
+product,vitamins supplement,2,tail
+product,chocolate truffles,2,tail
+product,rolls,2,tail
+product,organic figs,2,tail
+product,mussels,2,tail
+product,minced chicken,2,tail
+product,ginger slices,2,tail
+product,white mould cheese,2,tail
+product,potato croquettes,2,tail
+product,pork meat,2,tail
+product,tilapia,2,tail
+product,pecorino cheese,2,tail
+product,pork carcass(es),2,tail
+product,boar,2,tail
+product,seafood products,2,tail
+product,ground turmeric,2,tail
+product,green bean,2,tail
+product,scallops,2,tail
+product,turnips,2,tail
+product,white chocolate,2,tail
+product,lokoum,2,tail
+product,squid,2,tail
+product,frozen marinated beef,2,tail
+product,confectionery for decoration,2,tail
+product,fresh apples,2,tail
+product,almond powder,2,tail
+product,tea drink,2,tail
+product,orange juice,2,tail
+product,pork pie,2,tail
+product,anchovies in oil,2,tail
+product,lemonade (lemon soda),2,tail
+product,chilled ready to eat salad and side dishes,2,tail
+product,peas,2,tail
+product,frozen raw ground beef,2,tail
+product,flavoured soft drink,2,tail
+product,seasoning mix,2,tail
+product,pickled ginger,2,tail
+product,masala spice mix,2,tail
+product,egg rolls,2,tail
+product,Dried pork meat,2,tail
+product,chilled pork sausages,2,tail
+product,chocolate and hazelnut spread,2,tail
+product,drinking chocolate powder,2,tail
+product,sliced bread,2,tail
+product,cous cous,2,tail
+product,chocolate dessert,2,tail
+product,rice meal,2,tail
+product,pastry tartlets,2,tail
+product,bean paste,2,tail
+product,lentils,2,tail
+product,vodka,2,tail
+product,fruit punch,2,tail
+product,dried chilli peppers,2,tail
+product,cottage cheese,2,tail
+product,iced tea,2,tail
+product,prosciutto,2,tail
+product,chicken meat meal,2,tail
+product,organic tofu,2,tail
+product,soya drink,2,tail
+product,sugar confectionary,2,tail
+product,frozen vegetables mix,2,tail
+product,various chicken meat products,2,tail
+product,white lasagna sauce,2,tail
+product,milk drink,2,tail
+product,concentrated apples,2,tail
+product,wheat,2,tail
+product,cheese - made from raw milk,2,tail
+product,semi-hard cheeses,2,tail
+product,liquorice,2,tail
+product,white cheese,2,tail
+product,meat broth,2,tail
+product,dried fruit mix,2,tail
+product,ham slices,2,tail
+product,turmeric powder (curcuma),2,tail
+product,frozen beef tongue,2,tail
+product,frozen hamburgers,2,tail
+product,soups,2,tail
+product,bovine meat and offal,1,tail
+product,frozen leek,1,tail
+product,chocolate spread with hazelnuts,1,tail
+product,sprinkle mix,1,tail
+product,liquid food supplement,1,tail
+product,prawn crackers,1,tail
+product,canned meat stew,1,tail
+product,shrimp snacks,1,tail
+product,crushed red pepper,1,tail
+product,chocolate mini muffins,1,tail
+product,frozen doner kebabs,1,tail
+product,pineapples,1,tail
+product,gluten-free barleygrass powder,1,tail
+product,"fully cooked, frozen chicken wings",1,tail
+product,barbeque flavour corn snack,1,tail
+product,black peppercorn,1,tail
+product,coconut almond butter,1,tail
+product,hot sauce,1,tail
+product,risotto rice,1,tail
+product,infant food,1,tail
+product,cereal-based baby food,1,tail
+product,various food products,1,tail
+product,herbal infusion,1,tail
+product,beans - canned,1,tail
+product,meat preparations,1,tail
+product,beef tenderloin cuts,1,tail
+product,"beverage base of non-fruit origin, liquid",1,tail
+product,rice vermicelli,1,tail
+product,chocolate drinks,1,tail
+product,garlic sausage,1,tail
+product,dried lilies,1,tail
+product,breakfast cereals and products therefor,1,tail
+product,baby food pouches,1,tail
+product,soya and products therefor,1,tail
+product,chocolate easter eggs with filling,1,tail
+product,vitamins,1,tail
+product,thyme,1,tail
+product,spicy tomato sauce,1,tail
+product,parmesan cheese grated,1,tail
+product,cod fillets,1,tail
+product,whole chicken,1,tail
+product,cheese burgers,1,tail
+product,frozen poultry preparations,1,tail
+product,bovine fat,1,tail
+product,mechanically separated chicken meat,1,tail
+product,hot chicken wings,1,tail
+product,unpasteurised cheese,1,tail
+product,chicken fillets,1,tail
+product,black caviar,1,tail
+product,pickled gherkins in glass jar,1,tail
+product,snack mixture,1,tail
+product,lentils stew,1,tail
+product,ready to eat meat product,1,tail
+product,cranberry jam,1,tail
+product,cooked chicken skewer,1,tail
+product,batter mix,1,tail
+product,peppers,1,tail
+product,chilled pork ribs,1,tail
+product,plum bread &amp; butter pudding,1,tail
+product,chicken drumsticks,1,tail
+product,dried brown beans,1,tail
+product,brown beans,1,tail
+product,tapioca chips,1,tail
+product,syrup,1,tail
+product,seafood cocktail,1,tail
+product,"carps, barbels and other cyprinids",1,tail
+product,turnip leaves in sunflower seed oil,1,tail
+product,crepe mix,1,tail
+product,tortilla chips cheese,1,tail
+product,organic dates,1,tail
+product,chilled lasagne,1,tail
+product,plums,1,tail
+product,fresh poultry and poultry prepations,1,tail
+product,prepared dish with chicken,1,tail
+product,frozen marinated chicken,1,tail
+product,chilled bengali cod curry,1,tail
+product,various ready-to-eat meat products,1,tail
+product,chilled chicken thighs,1,tail
+product,sandwich filling,1,tail
+product,apple cake,1,tail
+product,chilli pickle,1,tail
+product,tarragon,1,tail
+product,soy yoghurt,1,tail
+product,brioche,1,tail
+product,roasted nuts,1,tail
+product,squids,1,tail
+product,shark,1,tail
+product,pork loins - frozen,1,tail
+product,various chilled or frozen pork products,1,tail
+product,mixed spices,1,tail
+product,grapes,1,tail
+product,chilled chicken wings,1,tail
+product,vacuum packed beef,1,tail
+product,beef burrito,1,tail
+product,adobo seasoning,1,tail
+product,soy bean paste,1,tail
+product,frozen seasoned potato wedges,1,tail
+product,animal by-products,1,tail
+product,cheesy spirals,1,tail
+product,nacho chips,1,tail
+product,frozen grated coconut,1,tail
+product,fresh pork loin,1,tail
+product,rice sticks,1,tail
+product,chickpeas,1,tail
+product,chilled smoked ham,1,tail
+product,lemons,1,tail
+product,breakfast cereals for babies,1,tail
+product,dried pangash,1,tail
+product,canned artichoke hearts,1,tail
+product,baby foods,1,tail
+product,bolognese sauce,1,tail
+product,carbonated  water,1,tail
+product,hot chilli and hot chilli products,1,tail
+product,raw beef meat and raw beef meat preparations,1,tail
+product,refreshments,1,tail
+product,green pesto basil sauce,1,tail
+product,rice flour,1,tail
+product,cattle from which the milk was used to produce raw milk cheese,1,tail
+product,fresh pork leg,1,tail
+product,sesame confection,1,tail
+product,gnocchi,1,tail
+product,cardamom seeds,1,tail
+product,amaranth,1,tail
+product,cardamon seeds,1,tail
+product,vegetable cheese,1,tail
+product,cheese tortilla,1,tail
+product,organic coconut flour,1,tail
+product,pomegranate,1,tail
+product,frozen strawberry,1,tail
+product,soft ripened cheese,1,tail
+product,herbal premix,1,tail
+product,canned spinach,1,tail
+product,green basil pesto,1,tail
+product,nut-almond mixture,1,tail
+product,colours,1,tail
+product,raw milk cheese reblochon,1,tail
+product,porcine lard,1,tail
+product,"pickled figs, cherries, pears and walnuts",1,tail
+product,roasted and caramelized peanuts,1,tail
+product,frozen pork meat,1,tail
+product,jerky products,1,tail
+product,puffed rice,1,tail
+product,chocolate flavoured cereals,1,tail
+product,anchovy paste,1,tail
+product,chillies,1,tail
+product,loose smoked whole chickens,1,tail
+product,radish,1,tail
+product,vacuum packed marinated pork,1,tail
+product,frozen berries mix,1,tail
+product,almond kernels,1,tail
+product,ground hot pepper,1,tail
+product,beef tongue,1,tail
+product,preserved red bean curd,1,tail
+product,frozen beef lasagne,1,tail
+product,brussel sprouts,1,tail
+product,brown mushrooms,1,tail
+product,salami sausage,1,tail
+product,chilled pork,1,tail
+product,wheat snack,1,tail
+product,sunflower oil,1,tail
+product,other fruit and vegetable juice products,1,tail
+product,indian curry,1,tail
+product,biscuit mix,1,tail
+product,chilli peppers,1,tail
+product,fresh broccoli,1,tail
+product,rice cereal for children,1,tail
+product,raw pork meat and raw pork meat preparations,1,tail
+product,fresh lychees,1,tail
+product,frozen spring rolls,1,tail
+product,meat loaf,1,tail
+product,spinach leaves,1,tail
+product,chilled vacuum packed beef,1,tail
+product,water for infants,1,tail
+product,appetizers,1,tail
+product,table water,1,tail
+product,pasteurized cow milk cheese,1,tail
+product,salted anchovies,1,tail
+product,pork fillets,1,tail
+product,cheese sausages,1,tail
+product,pickled cucumber,1,tail
+product,asparagus,1,tail
+product,goat milk,1,tail
+product,cherries,1,tail
+product,red pesto,1,tail
+product,raw cow's milk cheese,1,tail
+product,fruit juice smoothie,1,tail
+product,seed mixe,1,tail
+product,chicken steak without bone,1,tail
+product,frozen poultry meat,1,tail
+product,broths,1,tail
+product,filled chocolate,1,tail
+product,organic tea,1,tail
+product,scones,1,tail
+product,frozen sliced coconut,1,tail
+product,dried garlic,1,tail
+product,chilli oil,1,tail
+product,lemon juice,1,tail
+product,orange sugar paste,1,tail
+product,fresh dough,1,tail
+product,spicy chicken skewers,1,tail
+product,red chili,1,tail
+product,red chilli,1,tail
+product,millet porridge,1,tail
+product,fermented milk product,1,tail
+product,green tea,1,tail
+product,cooked meat products,1,tail
+product,frozen potatoes,1,tail
+product,frozen green beans,1,tail
+product,frozen fried rice,1,tail
+product,orange peppers,1,tail
+product,chilli,1,tail
+product,flavoured fresh and creamy cheese spread,1,tail
+product,sweet nut snack,1,tail
+product,nut and raisin mix,1,tail
+product,pork shoulder,1,tail
+product,frozen pork ribs,1,tail
+product,chilled dumplings with meat,1,tail
+product,nut mixture,1,tail
+product,grated cheese,1,tail
+product,veal meat and offals,1,tail
+product,frozen breaded turkey,1,tail
+product,testosterone booster,1,tail
+product,gouda,1,tail
+product,dried sausage,1,tail
+product,frozen chicken strips with tendons,1,tail
+product,dried beans,1,tail
+product,frozen fish products,1,tail
+product,Torpedo-shaped catfishes (generic),1,tail
+product,instant drink/drinking powder,1,tail
+product,dried herb powder ashwagandha (withania somnifera),1,tail
+product,frozen poultry,1,tail
+product,vegetable broth,1,tail
+product,frozen sausages,1,tail
+product,raw milk cheese,1,tail
+product,sultanas,1,tail
+product,honeycomb,1,tail
+product,eggs and egg products,1,tail
+product,nougat,1,tail
+product,oregano,1,tail
+product,peppermint,1,tail
+product,coconut sugar,1,tail
+product,various fish products,1,tail
+product,cuttlefish,1,tail
+product,dried fruit in jars,1,tail
+product,frozen cod fillets,1,tail
+product,chocolate spelt balls,1,tail
+product,gouda cheese,1,tail
+product,cereal bars with chocolate,1,tail
+product,edam cheese,1,tail
+product,white mustard seeds,1,tail
+product,frozen burger buns,1,tail
+product,pears,1,tail
+product,fresh beef meat,1,tail
+product,goat meat,1,tail
+product,carcasses of veal,1,tail
+product,chicken slices,1,tail
+product,dipping sauce,1,tail
+product,paprika,1,tail
+product,ready-to-eat seafood sticks,1,tail
+product,fruit salad with cantaloupe,1,tail
+product,nutrition shake,1,tail
+product,chilled beef preparations,1,tail
+product,herbal tea,1,tail
+product,canned crab meat in brine,1,tail
+product,waxberry,1,tail
+product,soya product,1,tail
+product,horses,1,tail
+product,egg salad with ham,1,tail
+product,vanilla powder,1,tail
+product,chocolate flavoured meringues,1,tail
+product,meal replacement,1,tail
+product,luncheon meat,1,tail
+product,various poultry meat,1,tail
+product,dried pork sausages,1,tail
+product,other food product / mixed,1,tail
+product,pork shoulder - fresh,1,tail
+product,grilled seasoned chicken plate,1,tail
+product,"meat samosas, vegetable samosas, chicken samosas and meat spring rolls",1,tail
+product,starch,1,tail
+product,vegetable burger,1,tail
+product,nut bars,1,tail
+product,frozen pork trimmings,1,tail
+product,pear juice,1,tail
+product,chocolate and strawberry flavoured cyclone milk,1,tail
+product,buffalo milk mozzarella cheese,1,tail
+product,spicy sauce,1,tail
+product,watermelons,1,tail
+product,seasoning sauce,1,tail
+product,garlic pickle,1,tail
+product,varnishes and coatings,1,tail
+product,table water and soda water,1,tail
+product,cranberry juice,1,tail
+product,assortment of filled chocolates,1,tail
+product,pine nuts,1,tail
+product,bamboo shoots,1,tail
+product,bamboo,1,tail
+product,powder seasoning,1,tail
+product,frozen bourbon ribs,1,tail
+product,flavoured milk,1,tail
+product,fresh beef,1,tail
+product,organic chlorella powder,1,tail
+product,ricotta and spinach tortelloni pasta,1,tail
+product,unsalted organic crunchy peanut butter,1,tail
+product,dry ham,1,tail
+product,spaghetti sauce,1,tail
+product,parmesan cheese,1,tail
+product,cured smoked ham,1,tail
+product,eggplants,1,tail
+product,after dinner mints,1,tail
+product,tortilla products,1,tail
+product,frozen fish burgers,1,tail
+product,mixed salad,1,tail
+product,spice marinade,1,tail
+product,limes,1,tail
+product,green raisins,1,tail
+product,grated cheese mixture,1,tail
+product,chilled boneless pork meat,1,tail
+product,poultry meat,1,tail
+product,lupin seeds,1,tail
+product,deboned chicken thighs,1,tail
+product,semolina and products therefor,1,tail
+product,"flounders, halibuts, soles",1,tail
+product,dried elder berries,1,tail
+product,white beans,1,tail
+product,blackcurrant drink concentrate,1,tail
+product,seeds mix,1,tail
+product,curd cheese,1,tail
+product,cheese - melted,1,tail
+product,chilled beef,1,tail
+product,parsnip,1,tail
+product,"boletus mushrooms, stems and pieces",1,tail
+product,vegetable crispbakes,1,tail
+product,ice sticks,1,tail
+product,white bread flour,1,tail
+product,mix of nuts,1,tail
+product,melons,1,tail
+product,fish sauce,1,tail
+product,nutmeg,1,tail
+product,tuna salad,1,tail
+product,spinach,1,tail
+product,seeds mixture,1,tail
+product,Groupers (generic),1,tail
+product,tallegio (cheese),1,tail
+product,fats and oils,1,tail
+product,sheep milk cheese,1,tail
+product,cheese tray,1,tail
+product,sparkling beverages,1,tail
+product,tasty trio condiment selection,1,tail
+product,dried shitake mushrooms (lentinula edodes),1,tail
+product,natural honey,1,tail
+product,gingerbread,1,tail
+product,multi vitamin food supplement,1,tail
+product,yellow peas,1,tail
+product,sesame seed oil,1,tail
+product,beef tallow,1,tail
+product,instant cereal,1,tail
+product,fresh goat cheese,1,tail
+product,frozen peppers,1,tail
+product,apricots,1,tail
+product,"nuts, nut products and seeds",1,tail
+product,ginseng powder,1,tail
+product,vinegar,1,tail
+product,roasted coffee,1,tail
+product,canned black beans,1,tail
+product,cured loin,1,tail
+product,bilberry extract used in a food supplement,1,tail
+product,prepared dish containing prawns,1,tail
+product,various vegetable preparations,1,tail
+product,prebaked apple pies,1,tail
+product,frozen cooked lobster meat,1,tail
+product,golden enoki mushrooms,1,tail
+product,goat cheese made from raw milk,1,tail
+product,raw milk goat's cheese,1,tail
+product,cheese (taleggio capriolo),1,tail
+product,pickled radish,1,tail
+product,weight loss coffee,1,tail
+product,cottage pie,1,tail
+product,high protein bars,1,tail
+product,egg products,1,tail
+product,lobster,1,tail
+product,cocktail sausage rolls,1,tail
+product,mint chocolate,1,tail
+product,smoothie,1,tail
+product,ready cooked sliced chicken tikka breast,1,tail
+product,herbs,1,tail
+product,rum,1,tail
+product,whisky,1,tail
+product,minced beef meat,1,tail
+product,sichuan pepper,1,tail
+product,frozen vegetarian cutlet,1,tail
+product,frozen spicy chicken wings,1,tail
+product,protein supplements,1,tail
+product,carbonated/sparkling water,1,tail
+product,taco sauce,1,tail
+product,broccoli mix,1,tail
+product,spicy tofu,1,tail
+product,turbot flatfish (psetta maxima),1,tail
+product,tea bags,1,tail
+product,allspice,1,tail
+product,cereals and bakery products,1,tail
+product,frozen spinach,1,tail
+product,ground black pepper,1,tail
+product,hemp oil,1,tail
+product,beetroots,1,tail
+product,bananas,1,tail
+product,organic coconut oil,1,tail
+product,saint marcelin cheese,1,tail
+product,moussaka,1,tail
+product,long grain rice,1,tail
+product,canned fish products,1,tail
+product,octopus,1,tail
+product,organic chilled hummus,1,tail
+product,drink powder,1,tail
+product,vegetable snack,1,tail
+product,balsamic,1,tail
+product,vacuum packed sliced ham,1,tail
+product,rice balls,1,tail
+product,dried strawberries,1,tail
+product,frozen prepared dish of chicken tikka masala with pilau rice,1,tail
+product,lime,1,tail
+product,cantaloupe (fresh),1,tail
+product,cheese flavoured snacks,1,tail
+product,"soups, broths, sauces and condiments",1,tail
+product,blue poppy seeds,1,tail
+product,french beans / green beans,1,tail
+product,sheep cheese,1,tail
+product,soft cheese (creams),1,tail
+product,vacuum packed pork ear roll,1,tail
+product,instant beef noodle soup,1,tail
+product,ramen noodles,1,tail
+product,focaccia,1,tail
+product,buckwheat,1,tail
+product,quail,1,tail
+product,kefta (frozen meatballs),1,tail
+product,seasoning blends,1,tail
+product,ice cream cones,1,tail
+product,korean kimchi,1,tail
+product,appetizer,1,tail
+product,pickled vegetables,1,tail
+product,frozen breaded chicken goujons,1,tail
+product,butter oil,1,tail
+product,bulgur,1,tail
+product,chilled prepared salad,1,tail
+product,chocolate pralines,1,tail
+product,salted radish,1,tail
+product,beef stewed,1,tail
+product,betel nuts,1,tail
+product,cheese sauce,1,tail
+product,green cardamon,1,tail
+product,seaweeds salads,1,tail
+product,glass jars of tartar sauce,1,tail
+product,sprouting seeds,1,tail
+product,frozen pork,1,tail
+product,frozen pre-fried breaded fish portions,1,tail
+product,frozen dumplings with beef,1,tail
+product,red rice,1,tail
+product,avocados,1,tail
+product,fresh whole chicken,1,tail
+product,artichoke,1,tail
+product,bean curd,1,tail

@@ -1,0 +1,194 @@
+{
+ "_about": "Stage C (C1-qwen7b-qlora, Kaggle notebook stage-c version 3) facts quoted in paper/main.tex. Copied from the run's stageC_config.json, stageC_fold4_eval.json and conformal_coverage.json (outputs/, not in git); test_changes_in_D2 compares two test prediction files of the single evaluation (no labels read). See experiments/LOG.md rows C1-qwen7b-qlora and D2-final.",
+ "config": {
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "mode": "train+infer",
+  "run_name": "e0-tfidf",
+  "alpha": 0.1,
+  "epochs": 2,
+  "lr": 0.0002,
+  "max_length": 1024,
+  "batch": 2,
+  "grad_accum": 8,
+  "lora": {
+   "r": 16,
+   "alpha": 32,
+   "dropout": 0.05,
+   "target": "all-linear"
+  },
+  "conf_mode": "min",
+  "delta": 0.3564453125,
+  "target_fraction": 0.5,
+  "seed": 2026,
+  "qhat_dev": {
+   "hazard": {
+    "0": 0.969879150390625,
+    "1": 0.965240478515625,
+    "2": 0.9698028564453125,
+    "3": 0.9696807861328125,
+    "4": 0.9738922119140625
+   },
+   "product": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 1.0
+   }
+  },
+  "qhat_test": {
+   "hazard": 0.9698028564453125,
+   "product": 1.0
+  }
+ },
+ "fold4_standalone_eval": {
+  "delta": 0.3564453125,
+  "conf_mode": "min",
+  "alpha": 0.1,
+  "selected_fold4": 564,
+  "selected_test": 474,
+  "fold4_ST2_stageA_argmax": 0.4021586571675341,
+  "fold4_ST2_llm_replaces_selected": 0.4734274372173687,
+  "selected_hazard_acc_stageA": 0.7606382978723404,
+  "selected_hazard_acc_llm": 0.8262411347517731,
+  "selected_product_acc_stageA": 0.2695035460992908,
+  "selected_product_acc_llm": 0.4875886524822695,
+  "llm_in_candidates_rate": 0.6790780141843972,
+  "llm_new_product_rate": 0.08687943262411348,
+  "llm_unparsed_hazard_rate": 0.0070921985815602835
+ },
+ "conformal_coverage_alpha0.10": {
+  "hazard": [
+   {
+    "fold": 0,
+    "n": 1130,
+    "coverage": 0.9017699115044248,
+    "size": 1.5141592920353983,
+    "coverage_uncapped": 0.9017699115044248,
+    "size_uncapped": 1.5256637168141594,
+    "qhat": 0.969879150390625
+   },
+   {
+    "fold": 1,
+    "n": 1130,
+    "coverage": 0.879646017699115,
+    "size": 1.4176991150442477,
+    "coverage_uncapped": 0.879646017699115,
+    "size_uncapped": 1.4212389380530974,
+    "qhat": 0.965240478515625
+   },
+   {
+    "fold": 2,
+    "n": 1129,
+    "coverage": 0.899911426040744,
+    "size": 1.5163861824623561,
+    "coverage_uncapped": 0.899911426040744,
+    "size_uncapped": 1.5296722763507529,
+    "qhat": 0.9698028564453125
+   },
+   {
+    "fold": 3,
+    "n": 1129,
+    "coverage": 0.8972542072630647,
+    "size": 1.5907883082373782,
+    "coverage_uncapped": 0.8981399468556245,
+    "size_uncapped": 1.6076173604960142,
+    "qhat": 0.9696807861328125
+   },
+   {
+    "fold": 4,
+    "n": 1129,
+    "coverage": 0.9193976970770593,
+    "size": 1.6076173604960142,
+    "coverage_uncapped": 0.9238263950398583,
+    "size_uncapped": 1.6563330380868024,
+    "qhat": 0.9738922119140625
+   },
+   {
+    "fold": "all",
+    "n": 5647,
+    "coverage": 0.8995927040906676,
+    "size": 1.529307596954135,
+    "coverage_uncapped": 0.9006552151584912,
+    "size_uncapped": 1.548078625819019,
+    "qhat": null
+   }
+  ],
+  "product": [
+   {
+    "fold": 0,
+    "n": 1130,
+    "coverage": 0.6964601769911505,
+    "size": 10.0,
+    "coverage_uncapped": 1.0,
+    "size_uncapped": 1068.0,
+    "qhat": 1.0
+   },
+   {
+    "fold": 1,
+    "n": 1130,
+    "coverage": 0.6734513274336283,
+    "size": 10.0,
+    "coverage_uncapped": 1.0,
+    "size_uncapped": 1068.0,
+    "qhat": 1.0
+   },
+   {
+    "fold": 2,
+    "n": 1129,
+    "coverage": 0.6997342781222321,
+    "size": 10.0,
+    "coverage_uncapped": 1.0,
+    "size_uncapped": 1068.0,
+    "qhat": 1.0
+   },
+   {
+    "fold": 3,
+    "n": 1129,
+    "coverage": 0.6926483613817538,
+    "size": 10.0,
+    "coverage_uncapped": 1.0,
+    "size_uncapped": 1068.0,
+    "qhat": 1.0
+   },
+   {
+    "fold": 4,
+    "n": 1129,
+    "coverage": 0.7059344552701505,
+    "size": 10.0,
+    "coverage_uncapped": 1.0,
+    "size_uncapped": 1068.0,
+    "qhat": 1.0
+   },
+   {
+    "fold": "all",
+    "n": 5647,
+    "coverage": 0.6936426421108554,
+    "size": 10.0,
+    "coverage_uncapped": 1.0,
+    "size_uncapped": 1068.0,
+    "qhat": null
+   }
+  ]
+ },
+ "test_changes_in_D2": {
+  "description": "predictions of D2-final that differ from D2 without Stage C (same frozen config)",
+  "changed": {
+   "hazard-category": 0,
+   "product-category": 0,
+   "hazard": 53,
+   "product": 217,
+   "reports": 249
+  },
+  "files": {
+   "D2-final": {
+    "path": "submission/submission.csv",
+    "sha256": "900904204d8fcab4556f018c9a84c2548674cbd54f37276f02230f0ec25b00c5"
+   },
+   "D2-without-StageC": {
+    "path": "outputs/test_ablations/D2-without-StageC/submission.csv",
+    "sha256": "4083a826b91cff57daa8a27262817621752eddc1ac41d4163b92cf1f16f95b52"
+   }
+  }
+ }
+}

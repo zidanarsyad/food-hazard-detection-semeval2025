@@ -1,0 +1,681 @@
+% SemEval-2025 Task 9 system description paper, ACL format.
+% SemEval system paper: at most 5 pages of content (6 for the camera-ready version); references, appendices,
+% Limitations, Ethics Statement and Acknowledgments do not count (semeval.github.io/paper-requirements.html).
+%
+% Build:    latexmk -pdf main.tex     (or pdflatex main; bibtex main; pdflatex main; pdflatex main)
+% Overleaf: upload the whole paper/ folder (main.tex, references.bib, author_block.tex, acl.sty,
+%           acl_natbib.bst, figures/).
+%
+% Numbers: every number comes from experiments/LOG.md or results/ (CLAUDE.md rule 7); "% src:" comments name the
+% source. Main sources: results/test_scores.json (single test evaluation of the frozen D2-final, 1 Dec 2026),
+% results/final_config.json and results/stage_d_report.json (frozen Stage D), results/error_analysis/D2-final.json
+% (dev error analysis), results/E0-tfidf-svm-aug/ (Stage B effect), results/C1-qwen7b-qlora/stage_c_summary.json
+% (Stage C), results/data_stats.json and results/reference_numbers.json (data, published scores, leaderboard).
+% Figures 2, 4 and 5 and their numbers: paper/figures/fig_*.{pdf,csv} (scripts/result_figures.py).
+
+\documentclass[11pt]{article}
+
+\usepackage[final]{acl}  % SemEval papers are not anonymous; "preprint" adds page numbers while drafting
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\newcommand{\teamname}{Confucius}  % team name, used in the title
+
+\lstset{basicstyle=\ttfamily\scriptsize, breaklines=true, columns=fullflexible, frame=single,
+        framesep=2pt, xleftmargin=3pt, xrightmargin=3pt, aboveskip=4pt, belowskip=4pt}
+\lstnewenvironment{prompt}{}{}  % prompt listings (may break across columns)
+
+\setlength\titlebox{6.3cm}  % two title lines and two rows of authors
+\renewcommand{\dbltopfraction}{0.9}  % lets two wide floats share a page
+
+% Title pattern required by SemEval: "<Team> at SemEval-2025 Task 9: <Descriptive title>".
+\title{\teamname{} at SemEval-2025 Task 9: Hierarchy-Aware Long-Tail Ensembles with Conformal LLM Re-ranking
+       for Food Hazard Detection}
+
+\input{author_block}  % emails, not NIMs (CLAUDE.md rule 6)
+
+\begin{document}
+\maketitle
+
+% src (abstract and introduction): results/test_scores.json D2-final (scores, ci95, vs_baselines);
+%      results/reference_numbers.json (published scores, leaderboard_systems_with_papers.D2-final_would_rank)
+\begin{abstract}
+SemEval-2025 Task~9 asks for the hazard and the product of English food-recall reports at two levels, categories
+(ST1) and exact labels (ST2), under a long-tailed label distribution. Our post-competition system ensembles two
+TF-IDF linear models, one of them trained with LLM paraphrases of rare classes, and two multi-task DeBERTa-v3-large
+encoders trained with long-tail losses. It tunes the ensemble and a coarse--fine decoding on out-of-fold
+predictions, and lets a QLoRA-tuned Qwen2.5-7B re-rank conformal candidate sets for uncertain reports. Evaluated once
+on the sealed test set, it scores 0.7823 on ST1 and 0.5047 on ST2, far above the official baselines (0.667 and
+0.183) but below the best submissions (0.8223 and 0.5473); it would rank 11th and 5th among the systems with a
+paper. The paraphrases gave the largest single gain, the re-ranker added 0.022 on ST2, and most remaining errors
+concern rare products.
+\end{abstract}
+
+% =============================================================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Food-safety agencies publish recall announcements that name a hazard, such as a pathogen, an undeclared allergen or
+a foreign body, and the affected product. Early-warning systems have long mined such web sources
+\citep{rortais-etal-2010-medisys}, and foodborne disease remains a major public-health burden
+\citep{havelaar-etal-2015-world}, but extracting structured labels from free-text notices still relies on experts.
+
+SemEval-2025 Task~9 \citep{randl-etal-2025-semeval} frames this as the classification of English recall reports:
+Subtask~1 (ST1) asks for the hazard and product categories, Subtask~2 (ST2) for the exact hazard and product. The
+labels are long-tailed
+% src: results/data_stats.json labels.product.singletons; results/reference_numbers.json test_products_unseen_in_dev
+(460 of the 1,068 product classes in the training and validation data occur once), hierarchical (every product
+belongs to one category, as does every hazard but one) and open (74 test product classes, in 76 reports or 7.6\%,
+never occur in training or validation). The best submitted systems scored 0.8223 on ST1 and 0.5473 on ST2, against
+official baselines of 0.667 and 0.183, and the organisers name ST2 as the priority for future work.
+
+We describe a system built after the official evaluation but under its rules: every decision uses the training
+and validation data, and the test labels were read once, for the frozen system (Figure~\ref{fig:architecture}). It
+ensembles TF-IDF and multi-task DeBERTa-v3-large members, adds LLM paraphrases of rare classes, and re-ranks
+conformal candidate sets with a QLoRA-tuned Qwen2.5-7B; every classifier is fine-tuned on the task data. It scores
+0.7823 on ST1 (95\% CI 0.727--0.852) and 0.5047 on ST2 (0.482--0.535) and would rank 11th and 5th among the systems
+% src: results/test_scores.json vs_baselines D2-equal-weights and D2-without-StageC (both without Stage C)
+with a paper. The paraphrases gave the largest single gain; on test, the tuned weights and decoding added 0.022 on
+ST1 and 0.009 on ST2, and the re-ranker 0.022 on ST2. Rare products remain the main source of error. Our code is
+available at \url{https://github.com/zidanarsyad/food-hazard-detection-semeval2025}.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=1cm, y=1cm, font=\scriptsize,
+    box/.style={draw=black!55, rounded corners=2pt, align=center, inner sep=2.5pt, minimum height=8mm},
+    arr/.style={-{Stealth[length=1.4mm]}, draw=black!70, semithick},
+    lab/.style={font=\tiny, text=black!70, align=center, inner sep=1.5pt}]
+  \node[box, fill=black!4,   text width=17mm] (in)  at (0.95, 0)     {\textbf{Recall report}\\title + text};
+  \node[box, fill=black!4,   text width=26mm] (s0)  at (3.75, 1.6)   {\textbf{Stage 0}\\cleaning, reason-first\\512-token input};
+  \node[box, fill=blue!8,    text width=32mm] (sa)  at (7.15, 1.6)   {\textbf{Stage A}\\two multi-task DeBERTa-v3-large\\(logit-adjusted; focal loss)};
+  \node[box, fill=orange!12, text width=26mm] (sb)  at (3.75, -1.6)  {\textbf{Stage B}\\Qwen2.5-7B paraphrases\\of tail classes};
+  \node[box, fill=blue!8,    text width=32mm] (lex) at (7.15, -1.6)  {\textbf{Lexical members}\\TF-IDF + linear SVM\\(E0; E0+B with Stage B data)};
+  \node[box, fill=orange!12, text width=30mm] (sc)  at (11.15, -1.6) {\textbf{Stage C}\\conformal candidates,\\QLoRA LLM re-ranker};
+  \node[box, fill=green!9,   text width=30mm] (sd)  at (11.15, 0)    {\textbf{Stage D}\\weighted ensemble,\\coarse--fine decoding};
+  \node[box, text width=24mm, minimum height=6mm] (o1) at (14.6, 0.55)  {\textbf{ST1} hazard-category,\\product-category};
+  \node[box, text width=24mm, minimum height=6mm] (o2) at (14.6, -0.55) {\textbf{ST2} hazard, product};
+  \coordinate (j) at (9.2, 0);
+  \draw[arr] (in.north) |- (s0.west);
+  \draw[arr] (s0) -- (sa);
+  \draw[arr] (in.south) |- (sb.west);
+  \draw[arr] (in.east) -| (lex.north);
+  \draw[arr, dashed] (sb) -- (lex);  % synthetic reports, used only for folds other than their source's
+  \draw[semithick, draw=black!70] (sa.east) -- (j |- sa.east) -- (j);
+  \draw[semithick, draw=black!70] (lex.east) -- (j |- lex.east);
+  \draw[arr] (j |- lex.east) -- (j) -- (sd.west);
+  % Stage C candidate sets come from the OOF probabilities of E0 (the lexical member without Stage B data).
+  \draw[arr] (j |- lex.east) -- (sc.west);
+  \draw[arr] (sc) -- node[lab, right] {uncertain reports} (sd);
+  \draw[arr] (sd.east) -- (o1.west);
+  \draw[arr] (sd.east) -- (o2.west);
+\end{tikzpicture}
+\caption{The frozen system (D2-final). Stage~A and the two lexical members produce out-of-fold (OOF) and test
+probabilities; Stage~B paraphrases tail-class reports, which train the second lexical member (dashed; never for the
+fold of their source); Stage~C re-ranks, for uncertain reports, conformal candidate sets built from the first lexical
+member's OOF probabilities; Stage~D tunes the ensemble and its decoding on OOF predictions.}
+\label{fig:architecture}
+\end{figure*}
+
+% =============================================================================================================
+\section{Task and Data}
+\label{sec:task}
+
+\paragraph{Data.}
+Each report has a title, a text and metadata (date, country); we use the title and the text. The 6,644 English
+reports come from official food-agency websites, mainly in the United States, Australia, Canada and the United
+Kingdom, and each was labelled by two food-science experts \citep{randl-etal-2025-semeval}. The organisers split
+them, stratified by hazard, into
+% src: results/data_stats.json splits, labels, hierarchy, verbatim_label_in_field_dev, text_length_dev;
+%      results/preprocess_coverage.json budgets.512.share_fitting_whole
+5,082 training, 565 validation and 997 test reports; we call the 5,647 training and validation reports \emph{dev}
+(Table~\ref{tab:data}). Half of the 128 hazards have fewer than ten dev reports, and the median product class has two
+(Figure~\ref{fig:longtail}, Appendix~\ref{app:figures}). In dev every product maps to one product category, and every
+hazard except ``other'' (nine categories, 113 reports) to one hazard category. The exact hazard string occurs in
+16.2\% of dev titles but in 36.3\% of the texts (products: 40.2\% and 44.1\%). Texts have a median of 303 words; after
+cleaning, 86.9\% of dev reports fit in 512 DeBERTa-v3 tokens.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+% src: results/data_stats.json labels.*
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Label & Classes & Largest & $\le$5 & $=$1 & $<$10 \\
+\midrule
+hazard-category  & 10    & 2,061 & 1   & 0   & 1   \\
+product-category & 22    & 1,580 & 1   & 0   & 5   \\
+hazard           & 128   & 739   & 42  & 0   & 64  \\
+product          & 1,068 & 205   & 844 & 460 & 941 \\
+\bottomrule
+\end{tabular}
+\caption{Labels in dev (5,647 reports): classes, reports in the largest class (allergens; meat, egg and dairy
+products; listeria monocytogenes; ice cream), and classes with at most five, exactly one and fewer than ten
+reports.}
+\label{tab:data}
+\end{table}
+
+\paragraph{Metric.}
+With hazard labels $y^{h}$ and product labels $y^{p}$, the official score is
+\begin{equation}
+  S = \tfrac{1}{2}\Big[\mathrm{F}_1\big(y^{h},\hat y^{h}\big) + \mathrm{F}_1\big(y^{p\mid h},\hat y^{p\mid h}\big)\Big],
+  \label{eq:score}
+\end{equation}
+where $\mathrm{F}_1$ is the macro-F1 and $y^{p\mid h}$ keeps only the reports whose hazard is predicted correctly.
+ST1 applies Equation~\ref{eq:score} to the categories and ST2 to the exact labels.
+
+% =============================================================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{The challenge.}
+% src: results/reference_numbers.json published_test_scores (overview, Section 5)
+About 260 participants took part and 27 teams described their systems \citep{randl-etal-2025-semeval}. According to
+the organisers, the best ST1 system (Anastasia) ensembled DeBERTa-v3-large and RoBERTa-large trained with
+class-weighted focal loss on text chunks and on LLM paraphrases of minority classes, and the best ST2 system (SRCB)
+let BERT shortlist labels for an LLM to choose from, following CICLe \citep{randl-etal-2024-cicle}. Across systems,
+LLM-generated data and ensembles were effective, and joint modelling of the subtasks did not generally help; other
+teams studied focal loss \citep{cai-etal-2025-ustnlp16} and data augmentation
+\citep{papadopoulou-etal-2025-brightcookies}.
+
+\paragraph{Methods.}
+Focal loss \citep{lin-etal-2017-focal} and class-balanced weights \citep{cui-etal-2019-class} raise the influence of
+rare classes, while logit adjustment corrects for the class prior and is consistent for the balanced error
+\citep{menon-etal-2021-logit}; \citet{zhang-etal-2023-deep} survey long-tailed learning and
+\citet{silla-freitas-2011-survey} hierarchical classification. LLM-generated data consistently improved text
+classifiers, with gains levelling off after about ten added samples \citep{zhao-etal-2024-improving}; see
+\citet{feng-etal-2021-survey} for augmentation in NLP. Split conformal prediction turns classifier scores into
+candidate sets that contain the true class with a chosen probability under exchangeability
+\citep{vovk-etal-2005-algorithmic,angelopoulos-bates-2023-conformal}. CICLe passes such sets to a prompted LLM, and
+the organisers' baseline built on it prompts GPT-4 without fine-tuning \citep{randl-etal-2025-semeval}; we instead
+fine-tune an open LLM with QLoRA, which trains low-rank adapters \citep{hu-etal-2022-lora} on a frozen 4-bit model
+\citep{dettmers-etal-2023-qlora}.
+
+% =============================================================================================================
+\section{System Description}
+\label{sec:system}
+
+All components share the five folds of Section~\ref{sec:setup} and exchange class probabilities: OOF for dev,
+fold-averaged (encoders) or refit on all of dev (lexical members) for test.
+
+\paragraph{Stage 0: input.}
+Cleaning removes HTML, URLs, e-mail addresses, phone numbers, repeated sentences and agency boilerplate; label
+strings are never cleaned, since the scorer compares them exactly. The encoder input is ``title \textsc{[sep]}
+context'' within 512 tokens. Sentences are ranked by a \emph{reason score} (two points per hazard name from the dev
+vocabulary, one per recall cue such as \emph{due to} or \emph{undeclared}, half a point for \emph{recall}); reason
+sentences fill the budget first, then the others in text order. At 128 tokens this keeps the exact hazard string in
+% src: results/preprocess_coverage.json budgets.128.strategies.{reason,head,headtail}.all.hazard_exact
+36.4\% of dev reports, against 34.8\% for head and 23.5\% for head+tail truncation \citep{sun-etal-2019-fine}.
+
+\paragraph{Stage A: encoders.}
+DeBERTa-v3-large \citep{he-etal-2023-debertav3} feeds four linear heads (10, 22, 128 and 1,068 classes) through mean
+pooling, and the loss sums the four head losses. A1 uses logit-adjusted cross-entropy, i.e.\ cross-entropy on
+$f_c(x)+\tau\log\pi_c$ with $\tau=1$ and training-fold priors $\pi$ \citep{menon-etal-2021-logit}, so its softmax
+outputs are already balanced; A2 uses focal loss ($\gamma=2$) with effective-number class weights ($\beta=0.999$;
+\citealp{lin-etal-2017-focal,cui-etal-2019-class}). Both train for up to ten epochs with early stopping on the
+held-out fold (Appendix~\ref{app:hyper}); test predictions average the five fold models.
+% src: experiments/LOG.md row A2-debv3l-focal-rerun
+In A2, fold 0 failed to learn (flat training loss) and was retrained with another seed.
+
+\paragraph{Lexical members.}
+E0 feeds word 1--2-grams and character 3--5-grams (30,000 each) of the title, repeated twice, and the first 1,500
+characters of the text to one class-balanced linear SVM per label \citep{pedregosa-etal-2011-scikit}, with one
+softmax temperature per label fitted on the OOF scores. E0+B adds the Stage~B reports to training: a synthetic
+report trains the model of fold $k$ only if its source report is not in fold $k$.
+
+\paragraph{Stage B: tail paraphrases.}
+% src: results/data_stats.json labels.{hazard,product}.classes_lt10; experiments/LOG.md row B1-qwen7b-aug
+For each hazard or product class with fewer than ten dev reports (64 hazards, 941 products), Qwen2.5-7B-Instruct
+\citep{qwen-2024-qwen25} paraphrases up to two source reports in five agency styles, keeping the exact hazard and
+product strings but inventing companies, places, dates and lot numbers (Appendix~\ref{app:prompts}). A paraphrase is
+kept if its labels occur in it, a TF-IDF classifier trained on dev assigns it its source's hazard category, and it
+is not a near-duplicate (TF-IDF cosine above 0.95); at most ten are kept per class. Of 7,545 prompts, 6,053
+paraphrases survived, covering 62 of the 64 tail hazards and 921 of the 941 tail products. In the final system they
+train E0+B only.
+
+\paragraph{Stage C: conformal re-ranker.}
+With non-conformity $s=1-\hat p(y\mid x)$ under E0's OOF probabilities and $\hat q$ the
+$\lceil(n+1)(1-\alpha)\rceil/n$ quantile of the calibration scores, the set
+$\Gamma_{\alpha}(x)=\{c : 1-\hat p(c\mid x)\le\hat q\}$ contains the true class with probability at least $1-\alpha$
+under exchangeability \citep{angelopoulos-bates-2023-conformal}. Each fold is calibrated on the other folds and the
+test set on all of dev, with $\alpha=0.10$ and caps of five hazards and ten products.
+% src: experiments/LOG.md rows E0-tfidf-svm, A1-debv3l-la-e10
+We used E0 because its OOF scores (0.7134 and 0.3708) exceeded those of the first DeBERTa run (0.6708 and 0.3303)
+when Stage~C was set up. Each prompt holds the sets, three demonstrations retrieved from other folds with
+bge-small-en-v1.5 \citep{xiao-etal-2024-cpack} and a reason-first excerpt of the report, within 1,024 tokens.
+Qwen2.5-7B-Instruct is fine-tuned with QLoRA (4-bit NF4, LoRA rank 16) on folds 0--3 to write
+\texttt{hazard:~<label>; product:~<label>}; fold~4 is kept for tuning. In 15\% of the training prompts the true
+product is removed, so that the model learns to write a label outside the list. The re-ranker answers for the
+% src: experiments/LOG.md row C1-qwen7b-qlora
+reports whose E0 confidence is below the fold-4 median: 564 of 1,129 fold-4 and 474 of 997 test reports.
+
+\paragraph{Stage D: ensemble.}
+Members are combined per label by weighted soft voting \citep{dietterich-2000-ensemble}. Fine labels are decoded by
+post-hoc logit adjustment, $\arg\max_c[\log p_c(x)-\tau\log\pi_c]$; coarse probabilities are mixed with the fine
+ensemble marginalised through the hierarchy,
+\begin{equation}
+  \tilde p_k=\beta\,p^{\mathrm{c}}_k+(1-\beta)\textstyle\sum_{c}P(k\mid c)\,p^{\mathrm{f}}_c,
+\end{equation}
+with $P(k\mid c)$ from dev labels, and a confident fine prediction (maximum probability at least $\gamma$) can impose
+its parent category. Re-ranker answers replace fine predictions whose ensemble confidence is below $\delta$. All
+parameters are tuned by coordinate ascent on the OOF official score, $\delta$ on fold~4.
+% src: results/final_config.json
+The frozen D2-final combines E0, E0+B, A1 and A2 with label-specific weights (Appendix~\ref{app:hyper}), $\tau=0$,
+$\beta=1$ for hazard and 0.75 for product categories, $\gamma=0.9$, and $\delta=0.5$ for hazards and 0.8 for
+products; it rejects new product strings, which dev data cannot reward.
+
+% =============================================================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Protocol.}
+All development uses dev only, with five fixed folds stratified by hazard
+% src: results/data_stats.json splits.fold_sizes; experiments/LOG.md "Test-set evaluations"
+(1,129 or 1,130 reports) shared by every member. Stage~D is tuned on OOF predictions; a nested cross-validation
+repeats the tuning with one fold held out at a time and keeps it only where the held-out score beats equal weights.
+The frozen configuration, with SHA-256 hashes of every probability file, was committed on 1 December 2026 before
+any test prediction; the test labels were then read once, scoring D2-final, its members and two ablations in the
+same pass. Before that, the test set was used twice for the project proposal (27 November): to check our port of
+the official scorer by re-running the TF-IDF + logistic regression baseline
+% src: experiments/LOG.md rows E0-tfidf-lr-title and E0-tfidf-svm-titletext
+(ST1 0.505 against the published 0.498; ST2 0.140 against 0.183, with a memory-saving solver), and to score an
+untuned TF-IDF + linear SVM (0.733 and 0.426) whose recipe became E0 unchanged.
+
+\paragraph{Statistics and compute.}
+We report the official score (a verbatim port of the organisers' scorer), 95\% percentile bootstrap intervals over
+1,000 test resamples \citep{efron-tibshirani-1994-introduction} and paired approximate randomisation tests with
+10,000 permutations (1,000 on dev; \citealp{dror-etal-2018-hitchhikers}). We use PyTorch, Transformers
+\citep{wolf-etal-2020-transformers}, PEFT, TRL and scikit-learn \citep{pedregosa-etal-2011-scikit}. Neural models ran
+in free Kaggle notebooks on T4 GPUs:
+% src: experiments/LOG.md rows A1-debv3l-la-e10-rerun, C1-qwen7b-qlora
+350 minutes for a five-fold DeBERTa run on two GPUs and 461 minutes for Stage~C on one.
+
+% =============================================================================================================
+\section{Results}
+\label{sec:results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig_test_results.pdf}
+% src: paper/figures/fig_test_results.csv (= results/test_scores.json and results/reference_numbers.json)
+\caption{Official test scores of the frozen system (D2-final), its ablations and members, all from the single test
+evaluation, beside the official baselines and the best submissions \citep{randl-etal-2025-semeval}; the best ST1 and
+ST2 scores come from different systems. ``D2 with equal weights'' has no Stage~C either. Whiskers: 95\% bootstrap
+interval of D2-final. Exact scores and paired tests: Table~\ref{tab:test} (Appendix~\ref{app:results}).}
+\label{fig:test}
+\end{figure*}
+
+% src: results/test_scores.json D2-final; results/reference_numbers.json leaderboard_systems_with_papers
+\paragraph{Test set.}
+D2-final scores 0.7823 on ST1 (95\% CI 0.727--0.852) and 0.5047 on ST2 (0.482--0.535; Figure~\ref{fig:test}): far
+above the official baselines and below the best submissions. Among the systems with a paper, it would rank 11th of
+28 on ST1 and 5th of 27 on ST2. It beats each of its members on both subtasks, significantly except against A2 on
+ST1 ($p=0.069$) and E0+B on ST2 ($p=0.086$). The re-ranker adds 0.022 on ST2 ($p=0.018$) and, by design, nothing on
+% src: results/test_scores.json vs_baselines; the D2-equal-weights ablation has equal weights and no Stage C
+%      (scripts/stage_d_ablations.py predicts both ablations with llm=None), so tuning alone on ST2 is
+%      0.4828 - 0.4737 = +0.0091 (not tested) and the +0.0310 (p = 0.004) is tuning and Stage C together
+ST1. Without the re-ranker, the tuned weights and decoding add 0.022 on ST1 ($p=0.325$) and 0.009 on ST2 (not
+tested) over equal weights; only together with the re-ranker is the full system 0.031 above the equal-weight
+ensemble on ST2 ($p=0.004$). ST2 loses most points in its product term: the hazard macro-F1 is 0.641, the product
+macro-F1 on reports with a correct hazard 0.369 (Table~\ref{tab:perlabel}).
+
+% src: Table 2 sources; results/E0-tfidf-svm-aug/vs_E0-tfidf-svm.json randomisation; experiments/LOG.md rows
+%      E0-tfidf-svm-reason, A5-debv3l-la-aug, A1-debv3l-la-e10; results/stage_d_report.json nested_cv
+\paragraph{Ablations on dev.}
+In Table~\ref{tab:ablation}, the Stage~B paraphrases lift the lexical member by 0.018 on ST1 and 0.038 on ST2 (both
+$p=0.001$), the largest gain of any single change; a DeBERTa run trained with them gains 0.025 and 0.035 over the
+same configuration without them, although with fewer epochs. The reason-first context does not help the lexical
+model (ST1 +0.008, $p=0.055$). No encoder beats the lexical members, but the members are complementary: tuned
+weights raise the equal-weight ensemble from 0.7518 to 0.7758 (ST1) and from 0.3934 to 0.4139 (ST2), and the
+coarse--fine decoding adds 0.006 on ST1. Logit adjustment selects $\tau=0$, as the members' outputs are already
+balanced by their losses or class weights. In the nested cross-validation every held-out fold improves, on average
+from 0.753 to 0.779 (ST1) and from 0.408 to 0.426 (ST2). On fold~4 the re-ranker raises ST2 from 0.443 to 0.496,
+an optimistic estimate since its thresholds were tuned there.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+% src: experiments/LOG.md (OOF columns) and results/stage_d_report.json (members, trace);
+%      results/error_analysis/D2-final.json scores (fold-4 rows)
+\begin{tabular}{@{}lll@{}}
+\toprule
+OOF official score on dev & ST1 & ST2 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Members}} \\
+E0: TF-IDF + linear SVM               & 0.7134 & 0.3708 \\
+\quad with reason-first context       & 0.7212 & 0.3701 \\
+E0+B: E0 + Stage~B data               & 0.7313 & 0.4093 \\
+A1: DeBERTa-v3-large, logit-adjusted  & 0.6799 & 0.3347 \\
+A2: DeBERTa-v3-large, focal loss      & 0.7069 & 0.3038 \\
+A1 + Stage~B data$^{\dagger}$          & 0.6955 & 0.3651 \\
+\multicolumn{3}{@{}l}{\emph{Stage D on E0, E0+B, A1, A2}} \\
+Equal weights                         & 0.7518 & 0.3934 \\
++ tuned weights                       & 0.7758 & 0.4139 \\
++ coarse--fine mixing                 & 0.7814 & 0.4139 \\
++ consistency override (D2)           & 0.7817 & 0.4139 \\
+\multicolumn{3}{@{}l}{\emph{Fold 4 (1,129 reports)}} \\
+D2 without Stage~C                    & 0.8051 & 0.4428 \\
+D2-final, with Stage~C                & 0.8051 & 0.4962 \\
+\bottomrule
+\end{tabular}
+\caption{Ablations on dev (OOF, 5,647 reports). $^{\dagger}$Separate run (6 epochs) against a first A1 run of
+0.6708 / 0.3303; not a member of D2. Logit adjustment selected $\tau=0$ and changed nothing. Not run for lack of GPU
+time: single-task and title-only encoders, RoBERTa-large and ModernBERT-large.}
+\label{tab:ablation}
+\end{table}
+
+% =============================================================================================================
+\section{Analysis}
+\label{sec:analysis}
+
+% src: results/error_analysis/D2-final.json frequency_groups, members_frequency_groups, top_hazard_category_confusions,
+%      hazard_category_confusion_matrix, stage_c_fold4; results/C1-qwen7b-qlora/stage_c_summary.json
+\paragraph{Long tail.}
+The test labels stay sealed after the single evaluation, so the analysis uses dev. By class frequency
+(Table~\ref{tab:groups}), the paraphrases mainly help the tail: they raise the lexical member's macro-F1 from 40.6
+to 46.0 on tail hazards and from 13.5 to 18.1 on tail products. The encoders are weaker on the tail but strong on
+frequent products, and the ensemble is best in five of the six groups. Tail products remain the bottleneck: they
+hold 93\% of D2's product macro-F1 deficit. Among hazard categories (Figure~\ref{fig:confusion}), fraud is often
+predicted as allergens (80 reports, 19\% of fraud), and the rare food additives and flavourings are right only half
+the time.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+% src: results/error_analysis/D2-final.json frequency_groups (D2) and members_frequency_groups (E0, E0aug, A1, A2);
+%      the same numbers are in paper/figures/fig_frequency_groups.csv
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Group (dev reports) & Classes & E0 & E0+B & A1 & A2 & D2 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Hazard}} \\
+tail (1--9)     & 64  & 40.6 & 46.0 & 34.5 & 32.7 & \textbf{46.6} \\
+medium (10--49) & 47  & 64.6 & 65.8 & 60.5 & 55.7 & \textbf{67.9} \\
+head ($\ge$50)  & 17  & 84.8 & 85.0 & 84.9 & 78.3 & \textbf{86.7} \\
+\multicolumn{7}{@{}l}{\emph{Product}} \\
+tail (1--9)     & 941 & 13.5 & \textbf{18.1} & 10.7 & 8.6  & 17.6 \\
+medium (10--49) & 115 & 50.5 & 51.0 & 46.5 & 36.9 & \textbf{52.8} \\
+head ($\ge$50)  & 12  & 56.7 & 63.9 & 65.2 & 52.0 & \textbf{67.7} \\
+\bottomrule
+\end{tabular}
+\caption{Macro-F1 ($\times$100) on dev (OOF) by class frequency, for the four members and D2 (without Stage~C).}
+\label{tab:groups}
+\end{table}
+
+\paragraph{The re-ranker.}
+The hazard sets hold 1.5 classes on average and cover 90\% of dev reports, as targeted; for products the threshold
+reaches 1, because at least a tenth of the reports give their true product almost no probability, so the sets are
+the ten most probable products and cover 69\%. Inside D2 on fold~4 (Figure~\ref{fig:stagec}), the re-ranker fixed 27
+hazards and 103 products while breaking 9 and 25, raising product accuracy from 0.492 to 0.562, with fixes in tail,
+medium and head classes alike. On test it changed 53 hazards and 217 products. Of its fold-4 answers, 8.7\% were
+products outside the vocabulary; D2 discards them, so the 76 test reports with an unseen product cannot be right.
+
+% =============================================================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Our frozen system scores 0.7823 on ST1 and 0.5047 on ST2 in a single post-competition test evaluation, far above the
+official baselines; on ST2 it would place fifth among the systems with a paper. LLM paraphrases of rare classes were
+the most effective addition, above all for the tail; an ensemble of lexical and multi-task encoder members beat each
+of its members on test, although its OOF-tuned weights and decoding added only 0.022 (ST1) and 0.009 (ST2) over
+equal weights there; and a QLoRA-tuned LLM re-ranking conformal candidate sets improved ST2, mostly by correcting
+products. Rare and unseen products remain the main gap: validating open-vocabulary product
+generation and cross-fitting the re-ranker are the next steps.
+
+% =============================================================================================================
+\section*{Limitations}
+
+Our scores come from a post-competition evaluation with a verbatim port of the official scorer, not from a
+leaderboard entry. The project had one week of free GPU time: each configuration was trained once (a rerun of A1
+differed from its first run by about 0.01), the planned RoBERTa-large and ModernBERT-large encoders and the
+single-task and title-only ablations were not run, and the DeBERTa run trained with Stage~B data could not join the
+ensemble. The re-ranker was trained once, on folds 0--3, and its thresholds were tuned on fold~4, so its fold-4 gain
+is optimistic; the test gain is the reliable estimate. Stage~B's category filter was fitted on all of dev; one
+% src: results/E0-tfidf-svm-aug/vs_E0-tfidf-svm.json filter_leakage.overall
+fitted without the held-out fold would have rejected 452 of 24,212 synthetic training rows (1.9\%), so the OOF gain
+of E0+B may be slightly optimistic. OOF scores are also optimistic because
+% src: results/data_stats.json cross_fold_near_duplicates_dev, exact_duplicates
+92 dev reports (1.6\%) have a near-duplicate (TF-IDF cosine above 0.95) in another fold, and we kept the duplicates
+reported by the organisers, six between training and validation and seven between training and test
+\citep{randl-etal-2025-semeval}. The frozen system has a closed vocabulary: it never outputs new product strings,
+so the 76 test reports (7.6\%) whose product never occurs in dev cannot be predicted correctly. Percentile bootstrap
+intervals of a macro-F1 over many rare classes are approximate, because resamples drop rare classes; the ST1
+interval is wide and asymmetric. We use only English text and ignore the date and country metadata.
+
+\section*{Ethics Statement}
+
+The reports are public announcements of food-safety agencies, released by the organisers under the CC BY-NC-SA 4.0
+licence \citep{randl-etal-2025-semeval}. As the organisers note, such a system should support, not replace, expert
+assessment of food risks. The Stage~B paraphrases describe invented companies, products and lot numbers; they serve
+only as training data and must not be presented as real recall notices.
+
+\section*{Acknowledgments}
+
+This work is the final project of the Advanced Deep Learning course (Pembelajaran Mesin Mendalam Lanjut) of the
+Master's Programme in Artificial Intelligence, Universitas Gadjah Mada. Experiments used the free GPU quota of
+Kaggle Notebooks.
+
+\bibliography{references}
+
+% =============================================================================================================
+\appendix
+
+\section{Data}
+\label{app:figures}
+
+Figure~\ref{fig:longtail} shows the class-frequency distributions of the four labels in dev.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_longtail.png}
+\caption{Number of dev reports per class, by class rank (log scale), for the four labels (from
+\texttt{scripts/make\_figures.py}, dev labels only).}
+\label{fig:longtail}
+\end{figure*}
+
+\section{Additional Results}
+\label{app:results}
+
+Table~\ref{tab:test} gives the test scores of Figure~\ref{fig:test} with the paired tests, and
+Table~\ref{tab:perlabel} the two terms of the official score. Figures~\ref{fig:stagec} and~\ref{fig:confusion} show
+the re-ranker's corrections and the hazard-category confusions on dev; one of the three migration reports is
+predicted as chemical, the confusion that the organisers single out.
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+% src: results/test_scores.json D2-final (score, ci95, vs_baselines: baseline_score, p_value; delta = D2 - row)
+\begin{tabular}{@{}lllll@{}}
+\toprule
+System (test) & ST1 & ST2 & $p$ ST1 & $p$ ST2 \\
+\midrule
+D2-final            & 0.7823 & 0.5047 & -- & -- \\
+\multicolumn{5}{@{}l}{\emph{D2 without Stage~C}} \\
+\quad tuned (frozen)  & 0.7823 & 0.4828 & 1.000 & 0.018 \\
+\quad equal weights   & 0.7606 & 0.4737 & 0.325 & 0.004 \\
+\multicolumn{5}{@{}l}{\emph{Members}} \\
+\quad E0+B          & 0.7551 & 0.4862 & 0.002 & 0.086 \\
+\quad A2            & 0.7424 & 0.3754 & 0.069 & $<$0.001 \\
+\quad E0            & 0.7333 & 0.4261 & $<$0.001 & $<$0.001 \\
+\quad A1            & 0.7095 & 0.3984 & $<$0.001 & $<$0.001 \\
+Majority class      & 0.0352 & 0.0014 & $<$0.001 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\caption{Test scores from the single evaluation, with paired approximate randomisation tests of D2-final against
+each row (10,000 permutations). Both ablations lack Stage~C, so on ST2 the test against ``equal weights'' covers
+tuning and Stage~C together; on ST1, where Stage~C changes nothing, it is the test of tuning alone. 95\% bootstrap
+intervals of D2-final: ST1 [0.727, 0.852], ST2 [0.482, 0.535].}
+\label{tab:test}
+
+\vspace{8pt}  % second table in the same float, so that the two stay together
+\small
+\setlength{\tabcolsep}{4pt}
+% src: results/E0-tfidf-svm/oof_scores.json and results/E0-tfidf-svm-aug/oof_scores.json (ST1_hazard_f1,
+%      ST1_product_f1, ST2_hazard_f1, ST2_product_f1); experiments/LOG.md rows A1-debv3l-la-e10-rerun and
+%      A2-debv3l-focal-rerun; results/error_analysis/D2-final.json scores.oof_without_stage_c;
+%      results/test_scores.json D2-final (ST1/ST2 hazard_f1, product_f1)
+\begin{tabular}{@{}lllll@{}}
+\toprule
+System & HC & PC$\mid$HC & H & P$\mid$H \\
+\midrule
+E0, OOF        & 0.773 & 0.654 & 0.553 & 0.189 \\
+E0+B, OOF      & 0.783 & 0.680 & 0.585 & 0.234 \\
+A1, OOF        & 0.733 & 0.627 & 0.507 & 0.162 \\
+A2, OOF        & 0.782 & 0.632 & 0.472 & 0.135 \\
+D2, OOF        & 0.842 & 0.722 & 0.597 & 0.230 \\
+D2-final, test & 0.773 & 0.792 & 0.641 & 0.369 \\
+\bottomrule
+\end{tabular}
+\caption{The two terms of the official score: macro-F1 of the hazard category (HC) and hazard (H), and of the
+product category (PC) and product (P) on reports whose hazard label is correct. D2 OOF excludes Stage~C.}
+\label{tab:perlabel}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_stage_c.pdf}
+% src: paper/figures/fig_stage_c.csv (= results/error_analysis/D2-final.json stage_c_fold4)
+\caption{Stage~C inside D2 on dev fold~4: reports whose hazard or product the re-ranker changed. The 103 fixed
+products comprise 27 tail, 50 medium and 26 head classes.}
+\label{fig:stagec}
+
+\vspace{8pt}  % second figure in the same float, so that the two stay together
+\includegraphics[width=\columnwidth]{figures/fig_hazard_confusion.pdf}
+% src: paper/figures/fig_hazard_confusion.csv (= results/error_analysis/D2-final.json hazard_category_confusion_matrix)
+\caption{Hazard-category confusions of D2 on dev (OOF, without Stage~C), as \% of each true category.}
+\label{fig:confusion}
+\end{figure}
+
+\section{System Details and Hyperparameters}
+\label{app:hyper}
+
+% src: Stage A rows = experiments/LOG.md rows A1-debv3l-la-e10(-rerun), A2-debv3l-focal(-rerun) and the defaults of
+% notebooks/stageA_encoder.ipynb (pooling, dropout, batch split); lexical = results/E0-tfidf-svm*/config.json;
+% Stage B = LOG row B1-qwen7b-aug and fhd/augment.py; Stage C = results/C1-qwen7b-qlora/stage_c_summary.json config
+% and fhd/rerank.py (optimiser, schedule, demonstrations); Stage D = results/final_config.json and fhd/ensemble.py.
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.17\textwidth}p{0.79\textwidth}@{}}
+\toprule
+Component & Settings \\
+\midrule
+Stage 0 & Budget 512 tokens including special tokens; title at most 25\% of the budget; sentences longer than 60
+words split into chunks; reason score 2 per hazard name, 1 per generic cue, 0.5 for ``recall''. \\
+Stage A (A1, A2) & microsoft/deberta-v3-large; mean pooling; dropout 0.1; A1: logit-adjusted cross-entropy, $\tau=1$,
+add-one smoothed priors of the training folds; A2: focal loss, $\gamma=2$, effective-number weights with
+$\beta=0.999$, rescaled to a mean weight of 1 per training report; AdamW ($\epsilon=10^{-6}$, weight decay 0.01, none
+on biases and norm weights); learning rate $2\cdot10^{-5}$ (encoder) and $10^{-3}$ (heads); linear schedule with
+10\% warm-up; batch 2 $\times$ 8 accumulation steps; at most 10 epochs, early stopping with patience 2 on the
+held-out (ST1 + ST2)/2; fp16; gradient clipping 1.0; seed 42 (A2 fold 0: seed 43). \\
+Lexical members & Word 1--2-grams (min.\ document frequency 2) and character 3--5-grams within word boundaries
+(min.\ document frequency 3), 30,000 features each, sublinear TF, fitted on the training folds; LinearSVC, $C=0.5$,
+balanced class weights, one-vs-rest; input: title twice and the first 1,500 characters of the text; one softmax
+temperature per label (minimum OOF negative log-likelihood). E0+B: plus the 6,053 Stage B reports. \\
+Stage B & Qwen2.5-7B-Instruct, transformers 4-bit inference; temperature 0.8, top-$p$ 0.95, at most 384 new tokens;
+tail: fewer than 10 dev reports; at most 2 sources per class (preferably containing the label) and 5 styles per
+source; 60--150-word notices; at most 10 kept per class; hazard check skipped for hazards named in fewer than 30\%
+of their dev reports; near-duplicate threshold: cosine 0.95 to dev and to kept paraphrases of the same class or
+source; seed 2026. \\
+Stage C & Base model E0; $\alpha=0.10$; at most 5 hazards and 10 products per set, top class always kept;
+bge-small-en-v1.5 on title and first sentence, 3 demonstrations of at most 45 words, preferring neighbours with
+labels in the sets; at most 1,024 tokens; true product removed in 15\% of training prompts; 4-bit NF4 with double
+quantisation, fp16 compute; LoRA rank 16, alpha 32, dropout 0.05, all linear layers; learning rate
+$2\cdot10^{-4}$, cosine schedule, 3\% warm-up; 2 epochs (566 steps); batch 2 $\times$ 8 accumulation steps;
+completion-only loss; paged 8-bit AdamW; greedy decoding, at most 64 new tokens; seed 2026. \\
+Stage D, search & Weights $\{0, 0.25, 0.5, 1, 2, 4\}$ (two passes of coordinate ascent, fine labels first);
+$\tau\in\{0, 0.25, \dots, 1.5\}$; $\beta\in\{0, 0.25, 0.5, 0.75, 1\}$; $\gamma\in\{\text{off}, 0.5, 0.7, 0.9\}$;
+$\delta\in\{0, 0.3, 0.4, \dots, 0.9, 1.01\}$; add-one smoothed dev priors; a change is kept only if it strictly
+raises the OOF score. \\
+Stage D, frozen & Weights for E0 / E0+B / A1 / A2: hazard-category 2 / 0.5 / 1 / 1, product-category 4 / 4 / 1 / 2,
+hazard 0 / 4 / 0.25 / 0.5, product 1 / 4 / 1 / 1; $\tau=0$ for every label; $\beta=1$ (hazard-category), 0.75
+(product-category); $\gamma=0.9$ (both); $\delta=0.5$ (hazard), 0.8 (product); candidate-set membership not
+required; no new product strings. \\
+Evaluation & Bootstrap: 1,000 resamples; randomisation: 10,000 permutations (test), 1,000 (dev); seed 2026. \\
+\bottomrule
+\end{tabular}
+\caption{Hyperparameters of the frozen system.}
+\label{tab:hyper}
+\end{table*}
+
+Table~\ref{tab:hyper} lists the settings of the runs in the frozen system (code in \texttt{fhd/preprocess.py},
+\texttt{fhd/stage\_a.py}, \texttt{scripts/tfidf\_oof.py}, \texttt{fhd/augment.py}, \texttt{fhd/conformal.py},
+\texttt{fhd/rerank.py} and \texttt{fhd/ensemble.py}).
+
+% src: experiments/LOG.md rows A1-debv3l-la (aborted), A1-debv3l-la, A1-debv3l-la-e10
+\paragraph{Stage A.} For DeBERTa-v3-large, heads trained at the encoder's learning rate ($2\cdot10^{-5}$) were still
+improving slowly after three epochs, so the heads use $10^{-3}$; with five epochs the best epoch was the last one in
+four of five folds, so we train for up to ten.
+
+% src: experiments/LOG.md row B1-qwen7b-aug; results/E0-tfidf-svm-aug/config.json augment
+\paragraph{Stage B.} vLLM \citep{kwon-etal-2023-efficient} did not start on the T4 GPUs, so generation used 4-bit
+transformers inference. Of the 7,545 prompts, 7,322 answers parsed, 7,204 contained both labels, 6,243 passed the
+hazard-category check and 6,053 remained after the per-class cap. In E0+B, each fold model sees 4,775 to 4,909 of
+these reports (those whose source report lies in another fold); the test model, refit on all of dev, sees all of
+them.
+
+% src: experiments/LOG.md row C1-qwen7b-qlora; results/C1-qwen7b-qlora/stage_c_summary.json config
+\paragraph{Stage C.} Training ran for two epochs (566 steps, 7.25 hours on one T4 GPU); the training loss fell from
+1.08 to 0.13, and the loss on 256 fold-4 prompts was 0.213 after the first epoch and 0.191 after the second. The E0
+confidence threshold for asking the re-ranker (the fold-4 median) was 0.356. Answers are mapped to the dev
+vocabulary by exact or case-, spacing- and entity-insensitive matching; hazards must stay in the vocabulary (closest
+candidate, otherwise no answer), while an unmatched product is kept as a new string.
+
+
+\section{Prompts}
+\label{app:prompts}
+
+\paragraph{Stage B} (system message: \emph{You write realistic food recall notices for training a food-safety text
+classifier. Answer with one JSON object only.}); \texttt{\{style\}} is one of five agency styles (e.g.\ a US FDA
+company recall announcement or a UK Food Standards Agency allergy alert).
+\begin{prompt}
+Here is a food recall notice and its labels.
+
+Labels:
+- hazard category: {hazard_category}
+- hazard: "{hazard}"
+- product category: {product_category}
+- product: "{product}"
+
+Notice:
+Title: {title}
+Text: {text}
+
+Write a new, different but realistic recall notice {style}.
+Rules:
+1. The recalled product is "{product}". Write these exact words in the title or the text.
+2. The reason for the recall is the hazard "{hazard}". State it explicitly, using these exact words where natural.
+3. Invent a different company, brand name, place, date and lot numbers. Do not copy sentences from the notice above.
+4. The title is one line. The text has 60 to 150 words.
+
+Return only this JSON object: {"title": "...", "text": "..."}
+\end{prompt}
+
+\paragraph{Stage C} (system message: \emph{You are a food-safety analyst. You read food recall reports and name the
+hazard (the reason for the recall) and the recalled product, using the label vocabulary of the food hazard
+dataset.}). The user message starts as follows and continues with the three demonstrations, the report and the
+answer instruction \texttt{Reply with one line: hazard: <hazard>; product: <product>}.
+\begin{prompt}
+Classify the food recall report at the end.
+
+Candidate hazards, most likely first: {hazards}
+Candidate products, most likely first: {products}
+Choose from the candidates when one fits. If none fits, write the correct label; for the product, use the product name given in the report.
+\end{prompt}
+
+\end{document}

@@ -1,0 +1,198 @@
+{
+ "weights": {
+  "hazard-category": {
+   "E0": 2.0,
+   "E0aug": 0.5,
+   "A1": 1.0,
+   "A2": 1.0
+  },
+  "product-category": {
+   "E0": 4.0,
+   "E0aug": 4.0,
+   "A1": 1.0,
+   "A2": 2.0
+  },
+  "hazard": {
+   "E0": 0.0,
+   "E0aug": 4.0,
+   "A1": 0.25,
+   "A2": 0.5
+  },
+  "product": {
+   "E0": 1.0,
+   "E0aug": 4.0,
+   "A1": 1.0,
+   "A2": 1.0
+  }
+ },
+ "tau": {
+  "hazard-category": 0.0,
+  "product-category": 0.0,
+  "hazard": 0.0,
+  "product": 0.0
+ },
+ "beta": {
+  "hazard-category": 1.0,
+  "product-category": 0.75
+ },
+ "gamma": {
+  "hazard-category": 0.9,
+  "product-category": 0.9
+ },
+ "llm": {
+  "delta": {
+   "hazard": 0.5,
+   "product": 0.8
+  },
+  "require_in_candidates": false,
+  "allow_new_products": false
+ },
+ "trace": [
+  {
+   "step": "equal-weight ensemble",
+   "ST1": 0.7518,
+   "ST2": 0.3934
+  },
+  {
+   "step": "tuned weights",
+   "ST1": 0.7758,
+   "ST2": 0.4139
+  },
+  {
+   "step": "+ logit adjustment",
+   "ST1": 0.7758,
+   "ST2": 0.4139
+  },
+  {
+   "step": "+ coarse-fine mixing",
+   "ST1": 0.7814,
+   "ST2": 0.4139
+  },
+  {
+   "step": "+ consistency override",
+   "ST1": 0.7817,
+   "ST2": 0.4139
+  },
+  {
+   "step": "+ LLM re-ranker (LLM rows only)",
+   "rows": 564,
+   "ST2_before": 0.3459,
+   "ST2_after": 0.4363
+  }
+ ],
+ "tuned_subtasks": [
+  "ST1",
+  "ST2"
+ ],
+ "frozen": {
+  "created_utc": "2026-12-01T02:07:06Z",
+  "git_commit": "7b27213c86f351e12ae8731380bbeed63bc21465",
+  "runs": {
+   "E0": {
+    "dir": "outputs/E0-tfidf-svm",
+    "sha256": {
+     "oof_hazard-category.npy": "6fc9bd717a27ebe3e7ffc8d53b52168e794b562cc27bcfb6a16d29fe4e91dfa7",
+     "oof_hazard.npy": "090f1f2b2616acafa92698db5306afddc6c3d1cb4314dfb11f409f753af0dd78",
+     "oof_product-category.npy": "49918dc6f8e3e7c12523642885774986d786a4e135b6f98068457b3584e3ee41",
+     "oof_product.npy": "ec19c2ec2a6cab39635c31a44de370da729fb7e57cbff68f871794b65a68683a",
+     "test_foldmean_hazard-category.npy": "bc114deda4f16db2276d27a5dc107c4ee318b13ba98934ae113e10d3bc2182d1",
+     "test_foldmean_hazard.npy": "577fa38e0b9ebe4fad90a25a327dd472b6dc72e16663c77887f7d4986eb6686a",
+     "test_foldmean_product-category.npy": "9e1e4681049ed9c0a2ae12876bfc274eed9c38e1372feacd519a5b94696480b0",
+     "test_foldmean_product.npy": "8923a37f865f2e8b5fd67f16a9939704aa9e8a99f560b61568c0d6c8b8431438",
+     "test_hazard-category.npy": "d2032786fd9d93923400589f24319e677caf165bdb95bc333c0ed702424cb172",
+     "test_hazard.npy": "ecebfeb881bc445ad4e23321a65eb2ae8e601681db508e7e80ea02ed295a0599",
+     "test_product-category.npy": "499941d9a3bc770e471c17f680b14871e7cec5966089299df916f95a7a3c2574",
+     "test_product.npy": "3b0403670961c7eb7e8cf571378d69e90001dee27968e2daeb6129cac50661e9"
+    }
+   },
+   "E0aug": {
+    "dir": "outputs/E0-tfidf-svm-aug",
+    "sha256": {
+     "oof_hazard-category.npy": "9580f645af1bb69f6bddce4e5580f6618622c2c70759c5b3fa32b3429d344593",
+     "oof_hazard.npy": "799c40af6507b9efad13e6bff8126ae509de94f49e4504f52f2a490fa88e3e4e",
+     "oof_product-category.npy": "bedcab03efcbf0d1e769ead3a826d0f362b6e8a96c24d0f2332185b6b2c53417",
+     "oof_product.npy": "9ec93e1e4534f94b5f7120b0d81e81f6e820999daf4b1d583f2f2331ae0b1e35",
+     "test_foldmean_hazard-category.npy": "d553dc16cc960ac61cd081e4cd456832450286dfc9ccaf23919e2f08994bf26c",
+     "test_foldmean_hazard.npy": "2350a7b8e147aca3bb0159fc622a9bc0c110e763902c260d3ca2550704b27495",
+     "test_foldmean_product-category.npy": "bfe1a1d97239509e36b2f5c88d1a8e4977f5369beed6c431d424050355aae9db",
+     "test_foldmean_product.npy": "f90757efe0b8d49d99aa46f924f7277862429a66c3d971140af16c03dbcfe85b",
+     "test_hazard-category.npy": "1d66086fe6452d0feab757add686766af2559cb28e2e61fd9ba04157f9c4d91e",
+     "test_hazard.npy": "4405f65e68b889ffee376d9545fca77bd70baa9ef4541e13e94628815bf320a4",
+     "test_product-category.npy": "4bc8453f7455a95489a4b57f6607dc4c4f35554ff3c40eb3352f8bd21cb66326",
+     "test_product.npy": "1167b98a92ac31e65980db060526e2a613dae1dc6382569c9dd791ce49b53361"
+    }
+   },
+   "A1": {
+    "dir": "outputs/A1-debv3l-la-e10-rerun",
+    "sha256": {
+     "oof_hazard-category.npy": "1f336b0b8ae9928b36d68afc4f71f1a59de8ddbd162ab6fe5ae20bf41d2a4669",
+     "oof_hazard.npy": "4fbd9cd5998ccfe0d92ffb74e90626ca504a487d38cd39817682248bee9ca0eb",
+     "oof_product-category.npy": "c29cb684f53ab0a2a994d4a8ba0dd9451c9122dba2e4361841567b53390665c7",
+     "oof_product.npy": "52279ba6160a1227f45bcebf691c43e797bcfed529c76281bf6339ca09f0d9f2",
+     "test_hazard-category.npy": "8d2d44a88f44a494402b989285b747970ac30520f4b6800d5ec47125c6c59586",
+     "test_hazard.npy": "39eb53bb08e61e92a52592d1cb315af34ea7f238c016957dee2d057e5fac8145",
+     "test_product-category.npy": "0dd94f6f28720c349d0e34a74bb36892ea12f34b966013819d5c28def065bef3",
+     "test_product.npy": "a0a2af22f30d201bbe79c1c7f8c347894ad63cb06711cab4e96a59edd22ebb59"
+    }
+   },
+   "A2": {
+    "dir": "outputs/A2-debv3l-focal-rerun",
+    "sha256": {
+     "oof_hazard-category.npy": "edac8737c8b80991619447842989db3186aed9592f6b44b4748ea570da1f370c",
+     "oof_hazard.npy": "a356d229be99ab622660366709adb0a531012116442d7d130431b9f70120e385",
+     "oof_product-category.npy": "4e88b89231801edfe1a093961913333adef220fc294b07eb0451a61b9a9ef14f",
+     "oof_product.npy": "020ac39d9f407119015382bb15a316e1382205b963b688dfd4163740630487c0",
+     "test_hazard-category.npy": "b3beaeed3e732c2ea9e0956b8ee46a485e2769c19a4fa3f047577a683d1c7162",
+     "test_hazard.npy": "c40959c7f8ab998bd5aa3a9f6fa0c1026983e793be2944a3405a2e27b13e66be",
+     "test_product-category.npy": "d7f7b9587af95d2a5ea188508fbd2277e2e1a3a23604c07ad4fd9ad441c5d4af",
+     "test_product.npy": "a587812190239bdc14386889699729e4b69b8e58d27e0a6da1b352e2a296860b"
+    }
+   }
+  }
+ },
+ "nested_cv": {
+  "per_fold": [
+   {
+    "fold": 0,
+    "ST1_equal": 0.7522,
+    "ST1_tuned": 0.7919,
+    "ST2_equal": 0.4199,
+    "ST2_tuned": 0.4518
+   },
+   {
+    "fold": 1,
+    "ST1_equal": 0.7576,
+    "ST1_tuned": 0.7858,
+    "ST2_equal": 0.3931,
+    "ST2_tuned": 0.3975
+   },
+   {
+    "fold": 2,
+    "ST1_equal": 0.7109,
+    "ST1_tuned": 0.7554,
+    "ST2_equal": 0.4083,
+    "ST2_tuned": 0.417
+   },
+   {
+    "fold": 3,
+    "ST1_equal": 0.7562,
+    "ST1_tuned": 0.7596,
+    "ST2_equal": 0.3864,
+    "ST2_tuned": 0.4169
+   },
+   {
+    "fold": 4,
+    "ST1_equal": 0.788,
+    "ST1_tuned": 0.8041,
+    "ST2_equal": 0.4307,
+    "ST2_tuned": 0.4441
+   }
+  ],
+  "mean": {
+   "ST1_equal": 0.753,
+   "ST1_tuned": 0.7794,
+   "ST2_equal": 0.4077,
+   "ST2_tuned": 0.4255
+  }
+ }
+}

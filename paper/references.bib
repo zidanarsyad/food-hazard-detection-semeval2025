@@ -1,0 +1,319 @@
+% References for paper/main.tex.
+% Every entry was checked with scite verify_papers on 2026-11-29 (CLAUDE.md rule 7); metadata from doi.org.
+% SemEval-2025 Task 9 system papers that scite could not verify (Anastasia, SRCB, MyMy, PATeam, BitsAndBites,
+% Zuifeng, Fossils, MINDS, HU, PuerAI; the SemEval-2025 Anthology volume has no DOIs) are NOT cited directly:
+% the paper describes them through the task overview paper (randl-etal-2025-semeval, Sections 5.3-5.4), which
+% verified (arXiv:2503.19800) and was read in its published ACL Anthology version.
+% Entries that are not cited yet (e.g. RoBERTa, ModernBERT) are verified too and only appear once \cite'd.
+
+% ---------------------------------------------------------------- the task
+@inproceedings{randl-etal-2025-semeval,
+  title     = {{SemEval}-2025 {Task 9}: The Food Hazard Detection Challenge},
+  author    = {Randl, Korbinian and Pavlopoulos, John and Henriksson, Aron and Lindgren, Tony and Bakagianni, Juli},
+  booktitle = {Proceedings of the 19th International Workshop on Semantic Evaluation ({SemEval}-2025)},
+  month     = jul,
+  year      = {2025},
+  address   = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  pages     = {2523--2534},
+  url       = {https://aclanthology.org/2025.semeval-1.325/},
+}
+
+@inproceedings{randl-etal-2024-cicle,
+  title     = {{CICL}e: Conformal In-Context Learning for Largescale Multi-Class Food Risk Classification},
+  author    = {Randl, Korbinian and Pavlopoulos, John and Henriksson, Aron and Lindgren, Tony},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2024},
+  year      = {2024},
+  address   = {Bangkok, Thailand},
+  publisher = {Association for Computational Linguistics},
+  pages     = {7695--7715},
+  doi       = {10.18653/v1/2024.findings-acl.459},
+}
+
+@inproceedings{papadopoulou-etal-2025-brightcookies,
+  title     = {{BrightCookies} at {SemEval}-2025 {Task 9}: Exploring Data Augmentation for Food Hazard Classification},
+  author    = {Papadopoulou, Foteini and Mutlu, Osman and {\"O}zen, Neris and van der Velden, Bas H. M. and Hendrickx, Iris and H{\"u}rriyeto{\u{g}}lu, Ali},
+  booktitle = {Proceedings of the 19th International Workshop on Semantic Evaluation ({SemEval}-2025)},
+  month     = jul,
+  year      = {2025},
+  address   = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  pages     = {914--930},
+  url       = {https://aclanthology.org/2025.semeval-1.124/},
+}
+
+@inproceedings{cai-etal-2025-ustnlp16,
+  title     = {{Ustnlp16} at {SemEval}-2025 {Task 9}: Improving Model Performance through Imbalance Handling and Focal Loss},
+  author    = {Cai, Zhuoang and Li, Zhenghao and Liu, Yang and Guo, Liyuan and Song, Yangqiu},
+  booktitle = {Proceedings of the 19th International Workshop on Semantic Evaluation ({SemEval}-2025)},
+  month     = jul,
+  year      = {2025},
+  address   = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  pages     = {1522--1527},
+  doi       = {10.48550/arXiv.2505.00021},
+}
+
+% ---------------------------------------------------------------- motivation
+@article{havelaar-etal-2015-world,
+  title     = {World Health Organization Global Estimates and Regional Comparisons of the Burden of Foodborne Disease in 2010},
+  author    = {Havelaar, Arie H. and Kirk, Martyn D. and Torgerson, Paul R. and Gibb, Herman J. and Hald, Tine and Lake, Robin J. and Praet, Nicolas and Bellinger, David C. and de Silva, Nilanthi R. and Gargouri, Neyla and Speybroeck, Niko and Cawthorne, Amy and Mathers, Colin and Stein, Claudia and Angulo, Frederick J. and Devleesschauwer, Brecht},
+  journal   = {PLOS Medicine},
+  volume    = {12},
+  number    = {12},
+  pages     = {e1001923},
+  year      = {2015},
+  doi       = {10.1371/journal.pmed.1001923},
+}
+
+@article{rortais-etal-2010-medisys,
+  title     = {{MedISys}: An Early-Warning System for the Detection of (Re-)Emerging Food- and Feed-Borne Hazards},
+  author    = {Rortais, Agn{\`e}s and Belyaeva, Jenya and Gemo, Monica and van der Goot, Erik and Linge, Jens P.},
+  journal   = {Food Research International},
+  volume    = {43},
+  number    = {5},
+  pages     = {1553--1556},
+  year      = {2010},
+  doi       = {10.1016/j.foodres.2010.04.009},
+}
+
+% ---------------------------------------------------------------- encoders and LLMs
+@inproceedings{devlin-etal-2019-bert,
+  title     = {{BERT}: Pre-training of Deep Bidirectional Transformers for Language Understanding},
+  author    = {Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  booktitle = {Proceedings of the 2019 Conference of the North {A}merican Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)},
+  year      = {2019},
+  address   = {Minneapolis, Minnesota},
+  publisher = {Association for Computational Linguistics},
+  pages     = {4171--4186},
+  doi       = {10.18653/v1/N19-1423},
+}
+
+@inproceedings{he-etal-2023-debertav3,
+  title     = {{DeBERTaV3}: Improving {DeBERTa} using {ELECTRA}-Style Pre-Training with Gradient-Disentangled Embedding Sharing},
+  author    = {He, Pengcheng and Gao, Jianfeng and Chen, Weizhu},
+  booktitle = {The Eleventh International Conference on Learning Representations (ICLR)},
+  year      = {2023},
+  doi       = {10.48550/arXiv.2111.09543},
+}
+
+@misc{liu-etal-2019-roberta,
+  title     = {{RoBERTa}: A Robustly Optimized {BERT} Pretraining Approach},
+  author    = {Liu, Yinhan and Ott, Myle and Goyal, Naman and Du, Jingfei and Joshi, Mandar and Chen, Danqi and Levy, Omer and Lewis, Mike and Zettlemoyer, Luke and Stoyanov, Veselin},
+  year      = {2019},
+  eprint    = {1907.11692},
+  archiveprefix = {arXiv},
+  doi       = {10.48550/arXiv.1907.11692},
+}
+
+@misc{warner-etal-2024-smarter,
+  title     = {Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference},
+  author    = {Warner, Benjamin and Chaffin, Antoine and Clavi{\'e}, Benjamin and Weller, Orion and Hallstr{\"o}m, Oskar and Taghadouini, Said and Gallagher, Alexis and Biswas, Raja and Ladhak, Faisal and Aarsen, Tom and Cooper, Nathan and Adams, Griffin and Howard, Jeremy and Poli, Iacopo},
+  year      = {2024},
+  eprint    = {2412.13663},
+  archiveprefix = {arXiv},
+  doi       = {10.48550/arXiv.2412.13663},
+}
+
+@misc{qwen-2024-qwen25,
+  title     = {{Qwen2.5} Technical Report},
+  author    = {{Qwen Team}},
+  year      = {2024},
+  eprint    = {2412.15115},
+  archiveprefix = {arXiv},
+  doi       = {10.48550/arXiv.2412.15115},
+}
+
+@inproceedings{xiao-etal-2024-cpack,
+  title     = {{C-Pack}: Packed Resources For General {C}hinese Embeddings},
+  author    = {Xiao, Shitao and Liu, Zheng and Zhang, Peitian and Muennighoff, Niklas and Lian, Defu and Nie, Jian-Yun},
+  booktitle = {Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  year      = {2024},
+  publisher = {ACM},
+  pages     = {641--649},
+  doi       = {10.1145/3626772.3657878},
+}
+
+@inproceedings{hu-etal-2022-lora,
+  title     = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022},
+  doi       = {10.48550/arXiv.2106.09685},
+}
+
+@inproceedings{dettmers-etal-2023-qlora,
+  title     = {{QLoRA}: Efficient Finetuning of Quantized {LLMs}},
+  author    = {Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS)},
+  year      = {2023},
+  doi       = {10.48550/arXiv.2305.14314},
+}
+
+@inproceedings{kwon-etal-2023-efficient,
+  title     = {Efficient Memory Management for Large Language Model Serving with {PagedAttention}},
+  author    = {Kwon, Woosuk and Li, Zhuohan and Zhuang, Siyuan and Sheng, Ying and Zheng, Lianmin and Yu, Cody Hao and Gonzalez, Joseph and Zhang, Hao and Stoica, Ion},
+  booktitle = {Proceedings of the 29th Symposium on Operating Systems Principles (SOSP)},
+  year      = {2023},
+  publisher = {ACM},
+  pages     = {611--626},
+  doi       = {10.1145/3600006.3613165},
+}
+
+@inproceedings{sun-etal-2019-fine,
+  title     = {How to Fine-Tune {BERT} for Text Classification?},
+  author    = {Sun, Chi and Qiu, Xipeng and Xu, Yige and Huang, Xuanjing},
+  booktitle = {Chinese Computational Linguistics (CCL 2019)},
+  series    = {Lecture Notes in Computer Science},
+  year      = {2019},
+  publisher = {Springer},
+  pages     = {194--206},
+  doi       = {10.1007/978-3-030-32381-3_16},
+}
+
+@inproceedings{wolf-etal-2020-transformers,
+  title     = {Transformers: State-of-the-Art Natural Language Processing},
+  author    = {Wolf, Thomas and Debut, Lysandre and Sanh, Victor and Chaumond, Julien and Delangue, Clement and Moi, Anthony and Cistac, Pierric and Rault, Tim and Louf, Remi and Funtowicz, Morgan and Davison, Joe and Shleifer, Sam and von Platen, Patrick and Ma, Clara and Jernite, Yacine and Plu, Julien and Xu, Canwen and Le Scao, Teven and Gugger, Sylvain and Drame, Mariama and Lhoest, Quentin and Rush, Alexander},
+  booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations},
+  year      = {2020},
+  publisher = {Association for Computational Linguistics},
+  pages     = {38--45},
+  doi       = {10.18653/v1/2020.emnlp-demos.6},
+}
+
+@article{pedregosa-etal-2011-scikit,
+  title     = {Scikit-learn: Machine Learning in {P}ython},
+  author    = {Pedregosa, Fabian and Varoquaux, Ga{\"e}l and Gramfort, Alexandre and Michel, Vincent and Thirion, Bertrand and Grisel, Olivier and Blondel, Mathieu and Prettenhofer, Peter and Weiss, Ron and Dubourg, Vincent and Vanderplas, Jake and Passos, Alexandre and Cournapeau, David and Brucher, Matthieu and Perrot, Matthieu and Duchesnay, {\'E}douard},
+  journal   = {Journal of Machine Learning Research},
+  volume    = {12},
+  pages     = {2825--2830},
+  year      = {2011},
+  url       = {https://jmlr.org/papers/v12/pedregosa11a.html},
+}
+
+% ---------------------------------------------------------------- long-tailed and hierarchical learning
+@inproceedings{lin-etal-2017-focal,
+  title     = {Focal Loss for Dense Object Detection},
+  author    = {Lin, Tsung-Yi and Goyal, Priya and Girshick, Ross and He, Kaiming and Doll{\'a}r, Piotr},
+  booktitle = {2017 IEEE International Conference on Computer Vision (ICCV)},
+  year      = {2017},
+  publisher = {IEEE},
+  pages     = {2999--3007},
+  doi       = {10.1109/ICCV.2017.324},
+}
+
+@inproceedings{cui-etal-2019-class,
+  title     = {Class-Balanced Loss Based on Effective Number of Samples},
+  author    = {Cui, Yin and Jia, Menglin and Lin, Tsung-Yi and Song, Yang and Belongie, Serge},
+  booktitle = {2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2019},
+  publisher = {IEEE},
+  pages     = {9260--9269},
+  doi       = {10.1109/CVPR.2019.00949},
+}
+
+@inproceedings{menon-etal-2021-logit,
+  title     = {Long-Tail Learning via Logit Adjustment},
+  author    = {Menon, Aditya Krishna and Jayasumana, Sadeep and Rawat, Ankit Singh and Jain, Himanshu and Veit, Andreas and Kumar, Sanjiv},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  doi       = {10.48550/arXiv.2007.07314},
+}
+
+@article{zhang-etal-2023-deep,
+  title     = {Deep Long-Tailed Learning: A Survey},
+  author    = {Zhang, Yifan and Kang, Bingyi and Hooi, Bryan and Yan, Shuicheng and Feng, Jiashi},
+  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume    = {45},
+  number    = {9},
+  pages     = {10795--10816},
+  year      = {2023},
+  doi       = {10.1109/TPAMI.2023.3268118},
+}
+
+@article{silla-freitas-2011-survey,
+  title     = {A Survey of Hierarchical Classification across Different Application Domains},
+  author    = {Silla, Carlos N. and Freitas, Alex A.},
+  journal   = {Data Mining and Knowledge Discovery},
+  volume    = {22},
+  number    = {1--2},
+  pages     = {31--72},
+  year      = {2011},
+  doi       = {10.1007/s10618-010-0175-9},
+}
+
+@inproceedings{dietterich-2000-ensemble,
+  title     = {Ensemble Methods in Machine Learning},
+  author    = {Dietterich, Thomas G.},
+  booktitle = {Multiple Classifier Systems (MCS 2000)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {1857},
+  year      = {2000},
+  publisher = {Springer},
+  pages     = {1--15},
+  doi       = {10.1007/3-540-45014-9_1},
+}
+
+% ---------------------------------------------------------------- conformal prediction
+@book{vovk-etal-2005-algorithmic,
+  title     = {Algorithmic Learning in a Random World},
+  author    = {Vovk, Vladimir and Gammerman, Alexander and Shafer, Glenn},
+  year      = {2005},
+  publisher = {Springer},
+  address   = {New York},
+  doi       = {10.1007/b106715},
+}
+
+@article{angelopoulos-bates-2023-conformal,
+  title     = {Conformal Prediction: A Gentle Introduction},
+  author    = {Angelopoulos, Anastasios N. and Bates, Stephen},
+  journal   = {Foundations and Trends in Machine Learning},
+  volume    = {16},
+  number    = {4},
+  pages     = {494--591},
+  year      = {2023},
+  doi       = {10.1561/2200000101},
+}
+
+% ---------------------------------------------------------------- data augmentation
+@inproceedings{feng-etal-2021-survey,
+  title     = {A Survey of Data Augmentation Approaches for {NLP}},
+  author    = {Feng, Steven Y. and Gangal, Varun and Wei, Jason and Chandar, Sarath and Vosoughi, Soroush and Mitamura, Teruko and Hovy, Eduard},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021},
+  year      = {2021},
+  publisher = {Association for Computational Linguistics},
+  pages     = {968--988},
+  doi       = {10.18653/v1/2021.findings-acl.84},
+}
+
+@article{zhao-etal-2024-improving,
+  title     = {Improving Text Classification with Large Language Model-Based Data Augmentation},
+  author    = {Zhao, Huanhuan and Chen, Haihua and Ruggles, Thomas A. and Feng, Yunhe and Singh, Debjani and Yoon, Hong-Jun},
+  journal   = {Electronics},
+  volume    = {13},
+  number    = {13},
+  pages     = {2535},
+  year      = {2024},
+  doi       = {10.3390/electronics13132535},
+}
+
+% ---------------------------------------------------------------- evaluation
+@book{efron-tibshirani-1994-introduction,
+  title     = {An Introduction to the Bootstrap},
+  author    = {Efron, Bradley and Tibshirani, Robert J.},
+  year      = {1994},
+  publisher = {Chapman and Hall/CRC},
+  address   = {New York},
+  doi       = {10.1201/9780429246593},
+}
+
+@inproceedings{dror-etal-2018-hitchhikers,
+  title     = {The Hitchhiker{'}s Guide to Testing Statistical Significance in Natural Language Processing},
+  author    = {Dror, Rotem and Baumer, Gili and Shlomov, Segev and Reichart, Roi},
+  booktitle = {Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  year      = {2018},
+  address   = {Melbourne, Australia},
+  publisher = {Association for Computational Linguistics},
+  pages     = {1383--1392},
+  doi       = {10.18653/v1/P18-1128},
+}

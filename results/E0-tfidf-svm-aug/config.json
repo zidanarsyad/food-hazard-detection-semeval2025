@@ -1,0 +1,103 @@
+{
+ "run": "E0-tfidf-svm-aug",
+ "stage": "E0 + Stage B synthetic reports",
+ "model": "TF-IDF + LinearSVC",
+ "augment": {
+  "file": "data/augmented.csv",
+  "sha256": "e149525a240488e9f26a294cf3b775562a1b95b10d7f4a77210f694864c793b0",
+  "rows": 6053,
+  "synthetic_rows_per_fold": {
+   "0": 4851,
+   "1": 4855,
+   "2": 4775,
+   "3": 4822,
+   "4": 4909
+  },
+  "rule": "a synthetic report trains the model of held-out fold k only if its source report is not in fold k; the full-dev test model uses all synthetic reports; never scored"
+ },
+ "features": {
+  "word": "1-2-grams, min_df 2, 30k, sublinear TF",
+  "char_wb": "3-5-grams, min_df 3, 30k, sublinear TF",
+  "strip_accents": "unicode",
+  "fitted_on": "training folds only"
+ },
+ "classifier": {
+  "type": "LinearSVC",
+  "C": 0.5,
+  "class_weight": "balanced",
+  "loss": "squared_hinge",
+  "multi_class": "one-vs-rest",
+  "threads": 4
+ },
+ "loss": "squared hinge (LinearSVC)",
+ "lr": null,
+ "epochs": null,
+ "seed": null,
+ "input": "first1500",
+ "max_len": "title x2 + first 1,500 characters of the text",
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "folds_file": "data/folds.csv",
+ "labels": [
+  "hazard-category",
+  "product-category",
+  "hazard",
+  "product"
+ ],
+ "probabilities": "softmax(decision_score / T), one T per label fitted on OOF NLL; classes absent from a training fold get ~0",
+ "temperatures": {
+  "hazard-category": 0.2649664714424841,
+  "product-category": 0.21139796617481033,
+  "hazard": 0.1215308934474668,
+  "product": 0.07297768676277418
+ },
+ "test_files": {
+  "test_<label>.npy": "model fitted on all dev (5,647 reports) + 6,053 synthetic reports",
+  "test_foldmean_<label>.npy": "mean of the 5 fold models"
+ },
+ "n_features_per_fold": [
+  60000,
+  60000,
+  60000,
+  60000,
+  60000
+ ],
+ "seconds": 1392,
+ "timings_s": {
+  "fold0_hazard-category": 4.2,
+  "fold0_product-category": 6.9,
+  "fold0_hazard": 21.0,
+  "fold0_product": 148.7,
+  "fold1_hazard-category": 3.4,
+  "fold1_product-category": 6.5,
+  "fold1_hazard": 25.9,
+  "fold1_product": 159.4,
+  "fold2_hazard-category": 3.4,
+  "fold2_product-category": 6.8,
+  "fold2_hazard": 25.9,
+  "fold2_product": 159.8,
+  "fold3_hazard-category": 3.5,
+  "fold3_product-category": 6.5,
+  "fold3_hazard": 25.6,
+  "fold3_product": 157.3,
+  "fold4_hazard-category": 3.6,
+  "fold4_product-category": 6.5,
+  "fold4_hazard": 25.3,
+  "fold4_product": 159.9,
+  "full_hazard-category": 4.4,
+  "full_product-category": 8.2,
+  "full_hazard": 31.8,
+  "full_product": 217.3
+ },
+ "versions": {
+  "python": "3.12.10",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5"
+ },
+ "date": "2026-11-30"
+}

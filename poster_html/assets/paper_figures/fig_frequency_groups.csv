@@ -1,0 +1,31 @@
+label,group,classes,system,macro_f1
+hazard,tail,64,Ours (before re-ranking),0.4662
+hazard,medium,47,Ours (before re-ranking),0.6788
+hazard,head,17,Ours (before re-ranking),0.8665
+hazard,tail,64,TF-IDF SVM + augmentation,0.4601
+hazard,medium,47,TF-IDF SVM + augmentation,0.6578
+hazard,head,17,TF-IDF SVM + augmentation,0.8503
+hazard,tail,64,TF-IDF SVM,0.406
+hazard,medium,47,TF-IDF SVM,0.6457
+hazard,head,17,TF-IDF SVM,0.8478
+hazard,tail,64,"DeBERTa, logit-adjusted",0.345
+hazard,medium,47,"DeBERTa, logit-adjusted",0.6048
+hazard,head,17,"DeBERTa, logit-adjusted",0.8489
+hazard,tail,64,"DeBERTa, focal loss",0.3272
+hazard,medium,47,"DeBERTa, focal loss",0.5573
+hazard,head,17,"DeBERTa, focal loss",0.7827
+product,tail,941,Ours (before re-ranking),0.1758
+product,medium,115,Ours (before re-ranking),0.5275
+product,head,12,Ours (before re-ranking),0.6767
+product,tail,941,TF-IDF SVM + augmentation,0.1815
+product,medium,115,TF-IDF SVM + augmentation,0.5096
+product,head,12,TF-IDF SVM + augmentation,0.6393
+product,tail,941,TF-IDF SVM,0.1346
+product,medium,115,TF-IDF SVM,0.5047
+product,head,12,TF-IDF SVM,0.5666
+product,tail,941,"DeBERTa, logit-adjusted",0.1067
+product,medium,115,"DeBERTa, logit-adjusted",0.4649
+product,head,12,"DeBERTa, logit-adjusted",0.652
+product,tail,941,"DeBERTa, focal loss",0.0857
+product,medium,115,"DeBERTa, focal loss",0.369
+product,head,12,"DeBERTa, focal loss",0.5203

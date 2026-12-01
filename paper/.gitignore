@@ -1,0 +1,11 @@
+# LaTeX build artefacts (latexmk / pdflatex / bibtex)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+# Draft PDF: commit the final version deliberately with `git add -f paper/main.pdf`
+main.pdf

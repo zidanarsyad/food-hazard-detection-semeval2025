@@ -1,0 +1,114 @@
+{
+ "members": {
+  "E0": {
+   "F1_hazard-category": 0.7726,
+   "F1_product-category": 0.6429,
+   "F1_hazard": 0.5527,
+   "F1_product": 0.1793,
+   "ST1": 0.7134,
+   "ST2": 0.3708
+  },
+  "E0aug": {
+   "F1_hazard-category": 0.7827,
+   "F1_product-category": 0.6714,
+   "F1_hazard": 0.5845,
+   "F1_product": 0.222,
+   "ST1": 0.7313,
+   "ST2": 0.4093
+  },
+  "A1": {
+   "F1_hazard-category": 0.7326,
+   "F1_product-category": 0.6171,
+   "F1_hazard": 0.5073,
+   "F1_product": 0.1514,
+   "ST1": 0.6799,
+   "ST2": 0.3347
+  },
+  "A2": {
+   "F1_hazard-category": 0.7819,
+   "F1_product-category": 0.6287,
+   "F1_hazard": 0.4722,
+   "F1_product": 0.1211,
+   "ST1": 0.7069,
+   "ST2": 0.3038
+  }
+ },
+ "trace": [
+  {
+   "step": "equal-weight ensemble",
+   "ST1": 0.7518,
+   "ST2": 0.3934
+  },
+  {
+   "step": "tuned weights",
+   "ST1": 0.7758,
+   "ST2": 0.4139
+  },
+  {
+   "step": "+ logit adjustment",
+   "ST1": 0.7758,
+   "ST2": 0.4139
+  },
+  {
+   "step": "+ coarse-fine mixing",
+   "ST1": 0.7814,
+   "ST2": 0.4139
+  },
+  {
+   "step": "+ consistency override",
+   "ST1": 0.7817,
+   "ST2": 0.4139
+  },
+  {
+   "step": "+ LLM re-ranker (LLM rows only)",
+   "rows": 564,
+   "ST2_before": 0.3459,
+   "ST2_after": 0.4363
+  }
+ ],
+ "nested_cv": {
+  "per_fold": [
+   {
+    "fold": 0,
+    "ST1_equal": 0.7522,
+    "ST1_tuned": 0.7919,
+    "ST2_equal": 0.4199,
+    "ST2_tuned": 0.4518
+   },
+   {
+    "fold": 1,
+    "ST1_equal": 0.7576,
+    "ST1_tuned": 0.7858,
+    "ST2_equal": 0.3931,
+    "ST2_tuned": 0.3975
+   },
+   {
+    "fold": 2,
+    "ST1_equal": 0.7109,
+    "ST1_tuned": 0.7554,
+    "ST2_equal": 0.4083,
+    "ST2_tuned": 0.417
+   },
+   {
+    "fold": 3,
+    "ST1_equal": 0.7562,
+    "ST1_tuned": 0.7596,
+    "ST2_equal": 0.3864,
+    "ST2_tuned": 0.4169
+   },
+   {
+    "fold": 4,
+    "ST1_equal": 0.788,
+    "ST1_tuned": 0.8041,
+    "ST2_equal": 0.4307,
+    "ST2_tuned": 0.4441
+   }
+  ],
+  "mean": {
+   "ST1_equal": 0.753,
+   "ST1_tuned": 0.7794,
+   "ST2_equal": 0.4077,
+   "ST2_tuned": 0.4255
+  }
+ }
+}

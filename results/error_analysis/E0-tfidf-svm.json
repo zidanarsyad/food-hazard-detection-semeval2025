@@ -1,0 +1,341 @@
+{
+ "run": "E0-tfidf-svm",
+ "run_dir": "outputs/E0-tfidf-svm",
+ "n_reports": 5647,
+ "group_bounds": {
+  "tail": "1-9",
+  "medium": "10-49",
+  "head": "50+"
+ },
+ "scores": {
+  "ST1": 0.7133974770705992,
+  "ST1_hazard_f1": 0.7725507640774901,
+  "ST1_product_f1": 0.6542441900637083,
+  "ST2": 0.37084882140457365,
+  "ST2_hazard_f1": 0.5527164742246476,
+  "ST2_product_f1": 0.1889811685844997
+ },
+ "per_label": {
+  "hazard-category": {
+   "classes": 10,
+   "macro_f1": 0.7725507641,
+   "accuracy": 0.9413848061
+  },
+  "product-category": {
+   "classes": 22,
+   "macro_f1": 0.6428799321,
+   "accuracy": 0.7747476536
+  },
+  "hazard": {
+   "classes": 128,
+   "macro_f1": 0.5527164742,
+   "accuracy": 0.8259252701
+  },
+  "product": {
+   "classes": 1068,
+   "macro_f1": 0.1793167009,
+   "accuracy": 0.425889853
+  }
+ },
+ "frequency_groups": [
+  {
+   "label": "hazard-category",
+   "group": "head",
+   "classes": 8,
+   "dev_reports": 5618,
+   "macro_f1": 0.8392349667,
+   "share_of_deficit": 0.5654537642
+  },
+  {
+   "label": "hazard-category",
+   "group": "medium",
+   "classes": 1,
+   "dev_reports": 26,
+   "macro_f1": 0.511627907,
+   "share_of_deficit": 0.2147169636
+  },
+  {
+   "label": "hazard-category",
+   "group": "tail",
+   "classes": 1,
+   "dev_reports": 3,
+   "macro_f1": 0.5,
+   "share_of_deficit": 0.2198292722
+  },
+  {
+   "label": "product-category",
+   "group": "head",
+   "classes": 15,
+   "dev_reports": 5568,
+   "macro_f1": 0.7356448695,
+   "share_of_deficit": 0.5047101818
+  },
+  {
+   "label": "product-category",
+   "group": "medium",
+   "classes": 2,
+   "dev_reports": 44,
+   "macro_f1": 0.8417553191,
+   "share_of_deficit": 0.0402830347
+  },
+  {
+   "label": "product-category",
+   "group": "tail",
+   "classes": 5,
+   "dev_reports": 35,
+   "macro_f1": 0.285034965,
+   "share_of_deficit": 0.4550067835
+  },
+  {
+   "label": "hazard",
+   "group": "head",
+   "classes": 17,
+   "dev_reports": 4240,
+   "macro_f1": 0.8477944237,
+   "share_of_deficit": 0.0451946068
+  },
+  {
+   "label": "hazard",
+   "group": "medium",
+   "classes": 47,
+   "dev_reports": 1092,
+   "macro_f1": 0.6457040994,
+   "share_of_deficit": 0.2908513694
+  },
+  {
+   "label": "hazard",
+   "group": "tail",
+   "classes": 64,
+   "dev_reports": 315,
+   "macro_f1": 0.4060486066,
+   "share_of_deficit": 0.6639540237
+  },
+  {
+   "label": "product",
+   "group": "head",
+   "classes": 12,
+   "dev_reports": 1055,
+   "macro_f1": 0.56658533,
+   "share_of_deficit": 0.0059338697
+  },
+  {
+   "label": "product",
+   "group": "medium",
+   "classes": 115,
+   "dev_reports": 2304,
+   "macro_f1": 0.5046794482,
+   "share_of_deficit": 0.0649886238
+  },
+  {
+   "label": "product",
+   "group": "tail",
+   "classes": 941,
+   "dev_reports": 2288,
+   "macro_f1": 0.1346153838,
+   "share_of_deficit": 0.9290775066
+  }
+ ],
+ "top_hazard_category_confusions": [
+  {
+   "true": "fraud",
+   "predicted": "allergens",
+   "reports": 87,
+   "share_of_true": 0.2111650485
+  },
+  {
+   "true": "allergens",
+   "predicted": "fraud",
+   "reports": 20,
+   "share_of_true": 0.0097040272
+  },
+  {
+   "true": "biological",
+   "predicted": "chemical",
+   "reports": 15,
+   "share_of_true": 0.007751938
+  },
+  {
+   "true": "other hazard",
+   "predicted": "fraud",
+   "reports": 15,
+   "share_of_true": 0.1013513514
+  },
+  {
+   "true": "fraud",
+   "predicted": "biological",
+   "reports": 10,
+   "share_of_true": 0.0242718447
+  },
+  {
+   "true": "fraud",
+   "predicted": "other hazard",
+   "reports": 10,
+   "share_of_true": 0.0242718447
+  },
+  {
+   "true": "chemical",
+   "predicted": "foreign bodies",
+   "reports": 8,
+   "share_of_true": 0.0253968254
+  },
+  {
+   "true": "fraud",
+   "predicted": "chemical",
+   "reports": 8,
+   "share_of_true": 0.0194174757
+  },
+  {
+   "true": "other hazard",
+   "predicted": "biological",
+   "reports": 8,
+   "share_of_true": 0.0540540541
+  },
+  {
+   "true": "other hazard",
+   "predicted": "foreign bodies",
+   "reports": 8,
+   "share_of_true": 0.0540540541
+  }
+ ],
+ "calibration": {
+  "hazard-category": {
+   "ece": 0.0219939895,
+   "mean_confidence": 0.9358214736,
+   "accuracy": 0.9413848061,
+   "delta_30pct": 0.9736328125,
+   "delta_40pct": 0.9873046875,
+   "accuracy_below_delta_40pct": 0.8748910201
+  },
+  "product-category": {
+   "ece": 0.0495997347,
+   "mean_confidence": 0.7695521712,
+   "accuracy": 0.7747476536,
+   "delta_30pct": 0.6473633051,
+   "delta_40pct": 0.7998046875,
+   "accuracy_below_delta_40pct": 0.5589403974
+  },
+  "hazard": {
+   "ece": 0.0654219035,
+   "mean_confidence": 0.822779417,
+   "accuracy": 0.8259252701,
+   "delta_30pct": 0.8412109613,
+   "delta_40pct": 0.94921875,
+   "accuracy_below_delta_40pct": 0.6379690949
+  },
+  "product": {
+   "ece": 0.1689491425,
+   "mean_confidence": 0.48215276,
+   "accuracy": 0.425889853,
+   "delta_30pct": 0.134765625,
+   "delta_40pct": 0.2262207568,
+   "accuracy_below_delta_40pct": 0.217352811
+  }
+ },
+ "examples": [
+  {
+   "case": "confusion fraud -> allergens",
+   "split": "train",
+   "idx": 4664,
+   "fold": 3,
+   "title": "Lakeland recalls Flower & White Bake On Strong White Bread Flour because of undeclared wheat (gluten).",
+   "true": {
+    "hazard-category": "fraud",
+    "product-category": "cereals and bakery products",
+    "hazard": "product category/characteristics",
+    "product": "white bread flour"
+   },
+   "pred": {
+    "hazard-category": "allergens",
+    "product-category": "cereals and bakery products",
+    "hazard": "cereals containing gluten and products thereof",
+    "product": "bread"
+   },
+   "top3_hazard": "cereals containing gluten and products thereof 1.00; cereals 0.00; soybeans and products thereof 0.00",
+   "top3_product": "bread 0.22; flour 0.08; semolina and products therefor 0.02"
+  },
+  {
+   "case": "tail hazard, correct",
+   "split": "train",
+   "idx": 108,
+   "fold": 3,
+   "title": "Polycyclic aromatic hydrocarbons in olive pomace oil by Aris Calamata from Greece",
+   "true": {
+    "hazard-category": "chemical",
+    "product-category": "fats and oils",
+    "hazard": "polycyclic aromatic hydrocarbons",
+    "product": "olive oil"
+   },
+   "pred": {
+    "hazard-category": "chemical",
+    "product-category": "fats and oils",
+    "hazard": "polycyclic aromatic hydrocarbons",
+    "product": "olive oil"
+   },
+   "top3_hazard": "polycyclic aromatic hydrocarbons 1.00; pahs 0.00; too high content of fluorinated organic chemicals 0.00",
+   "top3_product": "olive oil 1.00; white beans 0.00; whisky 0.00"
+  },
+  {
+   "case": "tail hazard predicted as a head hazard",
+   "split": "train",
+   "idx": 3331,
+   "fold": 3,
+   "title": "Various EnviroKidz brand cereals recalled due to undeclared wheat and gluten",
+   "true": {
+    "hazard-category": "fraud",
+    "product-category": "cereals and bakery products",
+    "hazard": "cereals",
+    "product": "cereals"
+   },
+   "pred": {
+    "hazard-category": "allergens",
+    "product-category": "cereals and bakery products",
+    "hazard": "cereals containing gluten and products thereof",
+    "product": "cheese - melted"
+   },
+   "top3_hazard": "cereals containing gluten and products thereof 1.00; mislabelled 0.00; allergens 0.00",
+   "top3_product": "cheese - melted 0.21; breakfast cereals 0.15; frozen spring rolls 0.03"
+  },
+  {
+   "case": "right hazard, wrong product",
+   "split": "train",
+   "idx": 182,
+   "fold": 2,
+   "title": "D'Orsogna-Pressed Chicken",
+   "true": {
+    "hazard-category": "biological",
+    "product-category": "meat, egg and dairy products",
+    "hazard": "listeria monocytogenes",
+    "product": "chicken"
+   },
+   "pred": {
+    "hazard-category": "biological",
+    "product-category": "meat, egg and dairy products",
+    "hazard": "listeria monocytogenes",
+    "product": "chocolate mousse"
+   },
+   "top3_hazard": "listeria monocytogenes 1.00; other not classified chemical hazards 0.00; vibrio spp 0.00",
+   "top3_product": "chocolate mousse 0.04; feta cheese 0.02; frozen ready to cook chicken 0.01"
+  },
+  {
+   "case": "least confident hazard",
+   "split": "valid",
+   "idx": 43,
+   "fold": 3,
+   "title": "Recall Notification Report 052-2005",
+   "true": {
+    "hazard-category": "biological",
+    "product-category": "meat, egg and dairy products",
+    "hazard": "listeria monocytogenes",
+    "product": "cooked ham"
+   },
+   "pred": {
+    "hazard-category": "fraud",
+    "product-category": "meat, egg and dairy products",
+    "hazard": "undeclared constituent",
+    "product": "snack crackers"
+   },
+   "top3_hazard": "undeclared constituent 0.03; metal fragment 0.03; incorrect labeling 0.03",
+   "top3_product": "snack crackers 0.02; ham 0.02; crackers 0.01"
+  }
+ ]
+}

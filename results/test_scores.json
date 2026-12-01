@@ -1,0 +1,143 @@
+{
+ "D2-final": {
+  "n_reports": 997,
+  "ST1": {
+   "score": 0.7822985286453561,
+   "ci95": [
+    0.7273149053926099,
+    0.8515484158583405
+   ],
+   "hazard_f1": 0.7727445537130209,
+   "product_f1": 0.7918525035776914
+  },
+  "ST2": {
+   "score": 0.5047043202220975,
+   "ci95": [
+    0.48152535138779246,
+    0.5353404427088113
+   ],
+   "hazard_f1": 0.6405337532599916,
+   "product_f1": 0.36887488718420347
+  },
+  "macro_f1": {
+   "hazard-category": 0.7727445537130209,
+   "product-category": 0.7928465519229962,
+   "hazard": 0.6405337532599916,
+   "product": 0.3594199625478912
+  },
+  "accuracy": {
+   "hazard-category": 0.9518555667001003,
+   "product-category": 0.8405215646940822,
+   "hazard": 0.8595787362086259,
+   "product": 0.5817452357071213
+  },
+  "vs_baselines": {
+   "E0-tfidf-svm": {
+    "path": "outputs/E0-tfidf-svm",
+    "ST1": {
+     "baseline_score": 0.7332787393505673,
+     "delta": 0.049019789294788785,
+     "p_value": 0.00039996000399960006
+    },
+    "ST2": {
+     "baseline_score": 0.42606230764629377,
+     "delta": 0.07864201257580378,
+     "p_value": 9.999000099990002e-05
+    }
+   },
+   "E0-tfidf-svm-aug": {
+    "path": "outputs/E0-tfidf-svm-aug",
+    "ST1": {
+     "baseline_score": 0.755120513085388,
+     "delta": 0.027178015559968127,
+     "p_value": 0.0014998500149985001
+    },
+    "ST2": {
+     "baseline_score": 0.48621381483274273,
+     "delta": 0.018490505389354817,
+     "p_value": 0.0857914208579142
+    }
+   },
+   "A1-debv3l-la-e10-rerun": {
+    "path": "outputs/A1-debv3l-la-e10-rerun",
+    "ST1": {
+     "baseline_score": 0.7094577474458299,
+     "delta": 0.0728407811995262,
+     "p_value": 9.999000099990002e-05
+    },
+    "ST2": {
+     "baseline_score": 0.39842202766522616,
+     "delta": 0.10628229255687138,
+     "p_value": 9.999000099990002e-05
+    }
+   },
+   "A2-debv3l-focal-rerun": {
+    "path": "outputs/A2-debv3l-focal-rerun",
+    "ST1": {
+     "baseline_score": 0.7423724474607769,
+     "delta": 0.03992608118457919,
+     "p_value": 0.06939306069393061
+    },
+    "ST2": {
+     "baseline_score": 0.37536497871354035,
+     "delta": 0.1293393415085572,
+     "p_value": 9.999000099990002e-05
+    }
+   },
+   "D2-without-StageC": {
+    "path": "outputs/test_ablations/D2-without-StageC/submission.csv",
+    "ST1": {
+     "baseline_score": 0.7822985286453561,
+     "delta": 0.0,
+     "p_value": 1.0
+    },
+    "ST2": {
+     "baseline_score": 0.4828125620368263,
+     "delta": 0.021891758185271226,
+     "p_value": 0.018198180181981802
+    }
+   },
+   "D2-equal-weights": {
+    "path": "outputs/test_ablations/D2-equal-weights/submission.csv",
+    "ST1": {
+     "baseline_score": 0.7605974903739512,
+     "delta": 0.021701038271404904,
+     "p_value": 0.32496750324967505
+    },
+    "ST2": {
+     "baseline_score": 0.4736904482718372,
+     "delta": 0.03101387195026034,
+     "p_value": 0.0035996400359964
+    }
+   },
+   "majority": {
+    "path": null,
+    "ST1": {
+     "baseline_score": 0.03522191280185214,
+     "delta": 0.7470766158435039,
+     "p_value": 9.999000099990002e-05
+    },
+    "ST2": {
+     "baseline_score": 0.0014171074173668881,
+     "delta": 0.5032872128047307,
+     "p_value": 9.999000099990002e-05
+    }
+   }
+  },
+  "split": "test",
+  "date": "2026-12-01 09:41",
+  "who": "Zidan",
+  "reason": "single test evaluation of the frozen D2-final (results/final_config.json, committed 2026-12-01 02:08 UTC, PR #26); its members, the ensemble without Stage C and the equal-weight ensemble scored as baselines in the same pass",
+  "submission": "submission/submission.csv",
+  "submission_sha256": "900904204d8fcab4556f018c9a84c2548674cbd54f37276f02230f0ec25b00c5",
+  "freeze_check": "passed",
+  "settings": {
+   "n_boot": 1000,
+   "n_perm": 10000,
+   "seed": 2026,
+   "ci": 0.95,
+   "metric": "fhd.metrics.official_score"
+  },
+  "seconds": 1359.5
+ }
+}

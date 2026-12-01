@@ -1,0 +1,32 @@
+# Official data is downloaded, not committed (CC BY-NC-SA 4.0)
+data/raw/
+
+# Large artefacts: share through private Kaggle Datasets instead
+outputs/
+*.npy
+*.npz
+*.safetensors
+*.bin
+*.pt
+checkpoints/
+
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Office lock and temp files, local drafts
+~$*
+*.tmp
+proposal/draft*.docx
+
+# Secrets
+.env
+kaggle.json
+*.token
+
+# Course proposal template (not redistributed; needed only to rebuild the proposal)
+Template-Proposal-MKA-2.docx
+
+# Kaggle Dataset build (scripts/make_kaggle_dataset.py); contains the official data
+kaggle_dataset/

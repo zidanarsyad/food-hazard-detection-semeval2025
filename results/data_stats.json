@@ -1,0 +1,159 @@
+{
+ "source": "scripts/paper_stats.py (dev labels only; test file read without labels)",
+ "splits": {
+  "train": 5082,
+  "valid": 565,
+  "dev": 5647,
+  "test": 997,
+  "total": 6644,
+  "fold_sizes": {
+   "0": 1130,
+   "1": 1130,
+   "2": 1129,
+   "3": 1129,
+   "4": 1129
+  }
+ },
+ "labels": {
+  "hazard-category": {
+   "classes": 10,
+   "largest_class": "allergens",
+   "largest_count": 2061,
+   "smallest_count": 3,
+   "imbalance_ratio": 687.0,
+   "classes_le5": 1,
+   "singletons": 0,
+   "classes_lt10": 1,
+   "median_count": 231.5,
+   "tail_classes": 1,
+   "tail_reports": 3,
+   "medium_classes": 1,
+   "medium_reports": 26,
+   "head_classes": 8,
+   "head_reports": 5618
+  },
+  "product-category": {
+   "classes": 22,
+   "largest_class": "meat, egg and dairy products",
+   "largest_count": 1580,
+   "smallest_count": 5,
+   "imbalance_ratio": 316.0,
+   "classes_le5": 1,
+   "singletons": 0,
+   "classes_lt10": 5,
+   "median_count": 149.0,
+   "tail_classes": 5,
+   "tail_reports": 35,
+   "medium_classes": 2,
+   "medium_reports": 44,
+   "head_classes": 15,
+   "head_reports": 5568
+  },
+  "hazard": {
+   "classes": 128,
+   "largest_class": "listeria monocytogenes",
+   "largest_count": 739,
+   "smallest_count": 3,
+   "imbalance_ratio": 246.3,
+   "classes_le5": 42,
+   "singletons": 0,
+   "classes_lt10": 64,
+   "median_count": 9.5,
+   "tail_classes": 64,
+   "tail_reports": 315,
+   "medium_classes": 47,
+   "medium_reports": 1092,
+   "head_classes": 17,
+   "head_reports": 4240
+  },
+  "product": {
+   "classes": 1068,
+   "largest_class": "ice cream",
+   "largest_count": 205,
+   "smallest_count": 1,
+   "imbalance_ratio": 205.0,
+   "classes_le5": 844,
+   "singletons": 460,
+   "classes_lt10": 941,
+   "median_count": 2.0,
+   "tail_classes": 941,
+   "tail_reports": 2288,
+   "medium_classes": 115,
+   "medium_reports": 2304,
+   "head_classes": 12,
+   "head_reports": 1055
+  }
+ },
+ "labels_json_classes": {
+  "hazard-category": 10,
+  "product-category": 22,
+  "hazard": 128,
+  "product": 1068
+ },
+ "group_bounds": {
+  "tail": "1-9",
+  "medium": "10-49",
+  "head": "50+"
+ },
+ "hierarchy": {
+  "hazard->hazard-category": {
+   "fine_labels": 128,
+   "fine_labels_with_several_parents": 1,
+   "ambiguous": {
+    "other": [
+     "allergens",
+     "biological",
+     "chemical",
+     "food additives and flavourings",
+     "foreign bodies",
+     "fraud",
+     "migration",
+     "organoleptic aspects",
+     "other hazard"
+    ]
+   },
+   "reports_with_ambiguous_fine_label": 113
+  },
+  "product->product-category": {
+   "fine_labels": 1068,
+   "fine_labels_with_several_parents": 0,
+   "ambiguous": {},
+   "reports_with_ambiguous_fine_label": 0
+  }
+ },
+ "text_length_dev": {
+  "title_chars_mean": 87.8,
+  "text_chars_median": 1935.0,
+  "text_chars_p90": 3916.800000000001,
+  "text_chars_max": 48318,
+  "text_words_median": 303.0,
+  "text_words_p90": 611.0
+ },
+ "verbatim_label_in_field_dev": {
+  "hazard_in_title": 0.1619,
+  "hazard_in_text": 0.363,
+  "product_in_title": 0.4023,
+  "product_in_text": 0.4409
+ },
+ "years_dev": [
+  1994,
+  2022
+ ],
+ "countries_dev_top": {
+  "us": 2434,
+  "au": 1033,
+  "ca": 950,
+  "uk": 757,
+  "ie": 297,
+  "hk": 104
+ },
+ "cross_fold_near_duplicates_dev": {
+  "threshold": 0.95,
+  "reports": 92,
+  "share": 0.0163
+ },
+ "exact_duplicates": {
+  "test_texts_also_in_dev": 7,
+  "valid_texts_also_in_train": 6
+ }
+}

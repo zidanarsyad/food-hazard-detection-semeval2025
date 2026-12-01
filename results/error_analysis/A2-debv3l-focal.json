@@ -1,0 +1,341 @@
+{
+ "run": "A2-debv3l-focal",
+ "run_dir": "outputs/A2-debv3l-focal",
+ "n_reports": 5647,
+ "group_bounds": {
+  "tail": "1-9",
+  "medium": "10-49",
+  "head": "50+"
+ },
+ "scores": {
+  "ST1": 0.7279298664850474,
+  "ST1_hazard_f1": 0.8043496291820288,
+  "ST1_product_f1": 0.6515101037880661,
+  "ST2": 0.2971289380526798,
+  "ST2_hazard_f1": 0.4612012070192064,
+  "ST2_product_f1": 0.13305666908615327
+ },
+ "per_label": {
+  "hazard-category": {
+   "classes": 10,
+   "macro_f1": 0.8043496292,
+   "accuracy": 0.9346555693
+  },
+  "product-category": {
+   "classes": 22,
+   "macro_f1": 0.6283603402,
+   "accuracy": 0.7777581016
+  },
+  "hazard": {
+   "classes": 128,
+   "macro_f1": 0.461201207,
+   "accuracy": 0.7396847884
+  },
+  "product": {
+   "classes": 1068,
+   "macro_f1": 0.1166434507,
+   "accuracy": 0.305471932
+  }
+ },
+ "frequency_groups": [
+  {
+   "label": "hazard-category",
+   "group": "head",
+   "classes": 8,
+   "dev_reports": 5618,
+   "macro_f1": 0.8442125467,
+   "share_of_deficit": 0.6370034574
+  },
+  {
+   "label": "hazard-category",
+   "group": "medium",
+   "classes": 1,
+   "dev_reports": 26,
+   "macro_f1": 0.4897959184,
+   "share_of_deficit": 0.2607733783
+  },
+  {
+   "label": "hazard-category",
+   "group": "tail",
+   "classes": 1,
+   "dev_reports": 3,
+   "macro_f1": 0.8,
+   "share_of_deficit": 0.1022231643
+  },
+  {
+   "label": "product-category",
+   "group": "head",
+   "classes": 15,
+   "dev_reports": 5568,
+   "macro_f1": 0.7298924239,
+   "share_of_deficit": 0.4955452185
+  },
+  {
+   "label": "product-category",
+   "group": "medium",
+   "classes": 2,
+   "dev_reports": 44,
+   "macro_f1": 0.7142857143,
+   "share_of_deficit": 0.0698903502
+  },
+  {
+   "label": "product-category",
+   "group": "tail",
+   "classes": 5,
+   "dev_reports": 35,
+   "macro_f1": 0.2893939394,
+   "share_of_deficit": 0.4345644313
+  },
+  {
+   "label": "hazard",
+   "group": "head",
+   "classes": 17,
+   "dev_reports": 4240,
+   "macro_f1": 0.7615126476,
+   "share_of_deficit": 0.0587865116
+  },
+  {
+   "label": "hazard",
+   "group": "medium",
+   "classes": 47,
+   "dev_reports": 1092,
+   "macro_f1": 0.5561343642,
+   "share_of_deficit": 0.3024912366
+  },
+  {
+   "label": "hazard",
+   "group": "tail",
+   "classes": 64,
+   "dev_reports": 315,
+   "macro_f1": 0.3117144433,
+   "share_of_deficit": 0.6387222518
+  },
+  {
+   "label": "product",
+   "group": "head",
+   "classes": 12,
+   "dev_reports": 1055,
+   "macro_f1": 0.4992802374,
+   "share_of_deficit": 0.0063689625
+  },
+  {
+   "label": "product",
+   "group": "medium",
+   "classes": 115,
+   "dev_reports": 2304,
+   "macro_f1": 0.3452150825,
+   "share_of_deficit": 0.0798158644
+  },
+  {
+   "label": "product",
+   "group": "tail",
+   "classes": 941,
+   "dev_reports": 2288,
+   "macro_f1": 0.083830083,
+   "share_of_deficit": 0.9138151731
+  }
+ ],
+ "top_hazard_category_confusions": [
+  {
+   "true": "fraud",
+   "predicted": "allergens",
+   "reports": 83,
+   "share_of_true": 0.2014563107
+  },
+  {
+   "true": "allergens",
+   "predicted": "fraud",
+   "reports": 69,
+   "share_of_true": 0.0334788937
+  },
+  {
+   "true": "fraud",
+   "predicted": "other hazard",
+   "reports": 16,
+   "share_of_true": 0.0388349515
+  },
+  {
+   "true": "other hazard",
+   "predicted": "fraud",
+   "reports": 16,
+   "share_of_true": 0.1081081081
+  },
+  {
+   "true": "biological",
+   "predicted": "chemical",
+   "reports": 15,
+   "share_of_true": 0.007751938
+  },
+  {
+   "true": "packaging defect",
+   "predicted": "other hazard",
+   "reports": 11,
+   "share_of_true": 0.1774193548
+  },
+  {
+   "true": "biological",
+   "predicted": "allergens",
+   "reports": 8,
+   "share_of_true": 0.0041343669
+  },
+  {
+   "true": "biological",
+   "predicted": "other hazard",
+   "reports": 8,
+   "share_of_true": 0.0041343669
+  },
+  {
+   "true": "chemical",
+   "predicted": "other hazard",
+   "reports": 8,
+   "share_of_true": 0.0253968254
+  },
+  {
+   "true": "foreign bodies",
+   "predicted": "other hazard",
+   "reports": 8,
+   "share_of_true": 0.0128205128
+  }
+ ],
+ "calibration": {
+  "hazard-category": {
+   "ece": 0.0292625577,
+   "mean_confidence": 0.9058091044,
+   "accuracy": 0.9346555693,
+   "delta_30pct": 0.9033203125,
+   "delta_40pct": 0.9379882812,
+   "accuracy_below_delta_40pct": 0.860619469
+  },
+  "product-category": {
+   "ece": 0.0195206959,
+   "mean_confidence": 0.7950661182,
+   "accuracy": 0.7777581016,
+   "delta_30pct": 0.7158203125,
+   "delta_40pct": 0.8022460938,
+   "accuracy_below_delta_40pct": 0.5764809903
+  },
+  "hazard": {
+   "ece": 0.0107564458,
+   "mean_confidence": 0.7293624878,
+   "accuracy": 0.7396847884,
+   "delta_30pct": 0.5903320312,
+   "delta_40pct": 0.6862304807,
+   "accuracy_below_delta_40pct": 0.4931385569
+  },
+  "product": {
+   "ece": 0.1099502606,
+   "mean_confidence": 0.4154222012,
+   "accuracy": 0.305471932,
+   "delta_30pct": 0.2332763672,
+   "delta_40pct": 0.2875976562,
+   "accuracy_below_delta_40pct": 0.1066371681
+  }
+ },
+ "examples": [
+  {
+   "case": "confusion fraud -> allergens",
+   "split": "train",
+   "idx": 5814,
+   "fold": 1,
+   "title": "Tree Brewing Co. brand Golden Larch Grapefruit Radler recalled due to undeclared sulphites - Recalls, advisories and safety alerts -",
+   "true": {
+    "hazard-category": "fraud",
+    "product-category": "alcoholic beverages",
+    "hazard": "sulphates/sulphites",
+    "product": "beer"
+   },
+   "pred": {
+    "hazard-category": "allergens",
+    "product-category": "alcoholic beverages",
+    "hazard": "sulphur dioxide and sulphites",
+    "product": "tea drink"
+   },
+   "top3_hazard": "sulphur dioxide and sulphites 0.99; milk and products thereof 0.01; soybeans and products thereof 0.00",
+   "top3_product": "tea drink 0.17; mustard 0.11; cider 0.05"
+  },
+  {
+   "case": "tail hazard, correct",
+   "split": "train",
+   "idx": 2347,
+   "fold": 1,
+   "title": "Pidy UK Ltd recalls profiteroles Butter due to fipronil in eggs",
+   "true": {
+    "hazard-category": "chemical",
+    "product-category": "meat, egg and dairy products",
+    "hazard": "phenylpyrazole",
+    "product": "eggs"
+   },
+   "pred": {
+    "hazard-category": "chemical",
+    "product-category": "meat, egg and dairy products",
+    "hazard": "phenylpyrazole",
+    "product": "eggs"
+   },
+   "top3_hazard": "phenylpyrazole 0.98; other 0.01; ochratoxin 0.00",
+   "top3_product": "eggs 0.26; buns 0.15; sausage 0.09"
+  },
+  {
+   "case": "tail hazard predicted as a head hazard",
+   "split": "train",
+   "idx": 3757,
+   "fold": 2,
+   "title": "In Association with ADM Milling Co, King Arthur Flour, Inc. Expands Recall of Unbleached All-Purpose Flour (5 Lb & 25 Lb)",
+   "true": {
+    "hazard-category": "biological",
+    "product-category": "cereals and bakery products",
+    "hazard": "pathogenic bacteria",
+    "product": "flour"
+   },
+   "pred": {
+    "hazard-category": "biological",
+    "product-category": "cereals and bakery products",
+    "hazard": "escherichia coli",
+    "product": "flour"
+   },
+   "top3_hazard": "escherichia coli 1.00; pathogenic bacteria 0.00; salmonella 0.00",
+   "top3_product": "flour 0.67; cereals 0.18; wheat 0.03"
+  },
+  {
+   "case": "right hazard, wrong product",
+   "split": "train",
+   "idx": 578,
+   "fold": 1,
+   "title": "2013 - Product Recall: Fair Oaks Dairy Issues Voluntary Recall For Fair Oak Royal Blue Cheese Because Of Possible Health Risk To Listeria Monocytogenes Contamination",
+   "true": {
+    "hazard-category": "biological",
+    "product-category": "meat, egg and dairy products",
+    "hazard": "listeria monocytogenes",
+    "product": "blue cheese"
+   },
+   "pred": {
+    "hazard-category": "biological",
+    "product-category": "meat, egg and dairy products",
+    "hazard": "listeria monocytogenes",
+    "product": "raw goat milk cheese"
+   },
+   "top3_hazard": "listeria monocytogenes 1.00; poor or insufficient controls 0.00; improper conditions 0.00",
+   "top3_product": "raw goat milk cheese 0.19; cheese 0.13; cow milk cheese 0.11"
+  },
+  {
+   "case": "least confident hazard",
+   "split": "train",
+   "idx": 4208,
+   "fold": 0,
+   "title": "Top Star Marketing UK recalls GoGo Pan Masala because it contains flour from an unknown source",
+   "true": {
+    "hazard-category": "fraud",
+    "product-category": "herbs and spices",
+    "hazard": "insufficient labelling/documentation",
+    "product": "massala spice mixture"
+   },
+   "pred": {
+    "hazard-category": "allergens",
+    "product-category": "fruits and vegetables",
+    "hazard": "milk and products thereof",
+    "product": "puffed rice"
+   },
+   "top3_hazard": "milk and products thereof 0.11; mustard and products thereof 0.10; other 0.10",
+   "top3_product": "puffed rice 0.52; masala spice mix 0.12; cod 0.11"
+  }
+ ]
+}

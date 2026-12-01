@@ -1,0 +1,59 @@
+true,predicted,reports,share_of_true
+allergens,allergens,2038,0.9888
+allergens,chemical,1,0.0005
+allergens,fraud,21,0.0102
+allergens,other hazard,1,0.0005
+biological,allergens,4,0.0021
+biological,biological,1905,0.9845
+biological,chemical,11,0.0057
+biological,foreign bodies,1,0.0005
+biological,fraud,1,0.0005
+biological,organoleptic aspects,3,0.0016
+biological,other hazard,8,0.0041
+biological,packaging defect,2,0.001
+chemical,biological,1,0.0032
+chemical,chemical,305,0.9683
+chemical,foreign bodies,2,0.0063
+chemical,fraud,3,0.0095
+chemical,organoleptic aspects,2,0.0063
+chemical,other hazard,2,0.0063
+food additives and flavourings,chemical,6,0.2308
+food additives and flavourings,food additives and flavourings,13,0.5
+food additives and flavourings,fraud,5,0.1923
+food additives and flavourings,other hazard,2,0.0769
+foreign bodies,biological,1,0.0016
+foreign bodies,chemical,1,0.0016
+foreign bodies,foreign bodies,614,0.984
+foreign bodies,other hazard,7,0.0112
+foreign bodies,packaging defect,1,0.0016
+fraud,allergens,80,0.1942
+fraud,biological,4,0.0097
+fraud,chemical,6,0.0146
+fraud,food additives and flavourings,1,0.0024
+fraud,foreign bodies,1,0.0024
+fraud,fraud,301,0.7306
+fraud,other hazard,19,0.0461
+migration,chemical,1,0.3333
+migration,migration,2,0.6667
+organoleptic aspects,biological,5,0.082
+organoleptic aspects,chemical,4,0.0656
+organoleptic aspects,foreign bodies,1,0.0164
+organoleptic aspects,organoleptic aspects,50,0.8197
+organoleptic aspects,other hazard,1,0.0164
+other hazard,allergens,1,0.0068
+other hazard,biological,4,0.027
+other hazard,chemical,7,0.0473
+other hazard,food additives and flavourings,4,0.027
+other hazard,foreign bodies,5,0.0338
+other hazard,fraud,12,0.0811
+other hazard,organoleptic aspects,3,0.0203
+other hazard,other hazard,109,0.7365
+other hazard,packaging defect,3,0.0203
+packaging defect,allergens,2,0.0323
+packaging defect,biological,4,0.0645
+packaging defect,chemical,1,0.0161
+packaging defect,food additives and flavourings,1,0.0161
+packaging defect,foreign bodies,3,0.0484
+packaging defect,organoleptic aspects,2,0.0323
+packaging defect,other hazard,2,0.0323
+packaging defect,packaging defect,47,0.7581

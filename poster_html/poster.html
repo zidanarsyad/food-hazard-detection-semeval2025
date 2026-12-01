@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  TEMPLATE: portrait_2col  (ARIS fork of posterly portrait_2col_neutral)
+  Adapted from posterly (MIT, © 2026 Ruishuo Chen) — see LICENSES/ & NOTICE.md;
+  ARIS modifications: flat de-gradient, --fs token scale, zero-inline-style
+  utilities, data-source/data-color-exempt contracts.
+
+  CANVAS:   A1 594mm × 841mm PORTRAIT (retargeted from the 24in × 36in template default).
+            CANVAS RETARGETING: change BOTH the @page `size` (one place, in the
+            CANVAS block below) AND the .poster `width`/`height` (one place, in
+            the .poster rule). Keep them in sync.
+            NOTE — ICLR workshops commonly mandate a 61×91 cm PORTRAIT board
+            (A0-ish portrait). To retarget to that:
+              @page { size: 610mm 910mm; }    /* or 61cm 91cm */
+              .poster { width: calc(610 * var(--u)); height: calc(910 * var(--u)); }
+            (1 print --u = 1mm, so 610/910 u == 610/910 mm == 61×91 cm — almost
+            identical to the shipped 24×36in default, which is why portrait is a
+            good fit for ICLR-workshop boards.)
+  LAYOUT:   header → body 2 columns → footer
+            (NO framework banner, NO takeaways strip — vertical space is precious)
+  USE WHEN: venue mandates portrait orientation, sub-A0/A1 size;
+            reader scans top-to-bottom in column 1, then jumps to column 2.
+  HOW TO USE:
+    1. Copy this file to your working directory as `poster.html`.
+    2. Edit the DESIGN TOKENS in `:root` (or swap a tokens/*.json palette) —
+       the token block is the ONLY place color/font-size literals may live.
+    3. Content filled from POSTER_CONTENT_PLAN.md (revision 2) and the final review.
+    4. Run `python3 scripts/poster_check.py measure poster.html` to align columns.
+    5. Run `python3 scripts/render_preview.py poster.html` to produce the PDF.
+  STYLE CONTRACT (ARIS source gate, scripts/style_check.py):
+    - NO inline `style=` attributes anywhere in the markup. Use the utility
+      classes (.fs-N, .mt-N, .mb-N, .w-NN, .text-secondary, .nowrap,
+      .text-center) defined in the UTILITIES block below.
+      Sole exceptions: the internal SVG of a `data-color-exempt="logo"` element,
+      and a `style="width: NN%"` on a `data-source="paper"` <img> (AR width tweak).
+    - All font-size values reference a `--fs-1..9` token (or a COMPONENTS.md
+      predefined `calc(var(--fs-N) * k)` variant such as `.eqn--large`).
+    - No `linear-gradient`; the only gradient allowed is the .poster radial
+      tint (every color stop alpha ≤ 0.06).
+  MEASURE ROLES: every layout-critical element carries `data-measure-role`.
+  Generic measurement scripts depend on these — do not remove.
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Hazard Detection Poster</title>
+
+<style>
+  /* =========================================================
+     CANVAS — 24" × 36" PORTRAIT
+     24in × 25.4 mm/in = 609.6 mm ≈ 610 u (width)
+     36in × 25.4 mm/in = 914.4 mm ≈ 914 u (height)
+     RETARGET: change @page size here AND .poster width/height below.
+     ICLR workshop = 610mm 910mm (61×91 cm) portrait — see header note.
+     ========================================================= */
+  @page { size: 594mm 841mm; margin: 0; }
+
+  :root {
+    /* ===== DESIGN TOKENS ===== */
+    /* The ONLY place color / font-size literals are allowed (style_check
+       rule 1 + 8 locate this block by the comment pair). Override token
+       VALUES here only — never restyle component rules with new literals.
+       To rebrand, edit these or load a tokens/*.json palette. */
+
+    /* Primary accent (header underline, card-highlight bar, section nums, .keyword) */
+    --accent:        #1F7479;
+    --accent-deep:   #0E4A4E;
+    --accent-light:  #E7F1F1;
+    --accent-soft:   #BFD9DA;
+
+    /* Secondary accent for "ours / best" emphasis (table .ours row, "★" callouts) */
+    --gold:          #C8870F;
+    --gold-soft:     #FBF0D9;
+
+    /* Text */
+    --text-primary:   #1A1A1A;
+    --text-secondary: #4B5755;
+    --text-muted:     #7D8886;
+
+    /* Backgrounds */
+    --bg-page:        #FFFFFF;
+    --bg-card:        #FFFFFF;
+    --bg-card-tint:   #F4F8F8;
+    --bg-emphasis:    var(--accent-light);
+
+    /* Borders */
+    --border-soft:    #CBD5D3;
+    --border-strong:  var(--accent);
+
+    /* Screen-preview backdrop only — @media print overrides body to white.
+       Tokenized so no color literal escapes the token block (style_check rule 1). */
+    --bg-screen:      #2b2b2b;
+
+    /* Base unit. Print: 1mm; screen preview: 1.6px (~3.78px = 1mm at 96dpi). */
+    --u: 1.6px;
+
+    /* Font-size scale (9 steps). Every font-size in this template references
+       one of these. Off-scale px drift is forbidden (style_check rule 8);
+       `calc(var(--fs-N) * k)` is allowed ONLY for COMPONENTS.md variants.
+       The posterly portrait original used a few off-scale sizes (28u title,
+       17u section title, 14u subtitle/eqn/callout); they are snapped to the
+       nearest scale token here so the template stays at exactly 9 steps. */
+    --fs-1: calc(5.64 * var(--u));    /* micro label                */
+    --fs-2: calc(6.35 * var(--u));   /* small caption              */
+    --fs-3: calc(7.06 * var(--u));   /* caption / table            */
+    --fs-4: calc(7.41 * var(--u));   /* body text                  */
+    --fs-5: calc(8 * var(--u));   /* equation / emphasis        */
+    --fs-6: calc(10.58 * var(--u));   /* subtitle                   */
+    --fs-7: calc(12 * var(--u));   /* section title              */
+    --fs-8: calc(16.93 * var(--u));   /* banner number              */
+    --fs-9: calc(21.17 * var(--u));   /* main title                 */
+
+    /* Fonts. Override at :root if your venue mandates a specific family.
+       Whitelist (style_check rule 7): serif body, sans heads, mono code. */
+    --font-serif: "Gama-Serif", "Georgia", serif;
+    --font-sans:  "Gama-Sans", "Arial", sans-serif;
+
+    /* Shadows & watermark ink — tokenized so rules 1/3 stay literal-free
+       (the faint radial page tint is the ONE allowed literal outside this
+       block; rule 5 validates it). */
+    --shadow-screen: 0 0 60px rgba(0, 0, 0, 0.5);
+    --shadow-card: 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(37, 110, 114, 0.05);
+    --ornament-ink: rgba(37, 110, 114, 0.06);
+    /* ===== END DESIGN TOKENS ===== */
+  }
+
+  /* =========================================================
+     RESET + BASE
+     ========================================================= */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg-screen);
+    font-family: var(--font-serif);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Poster container — exact print dimensions; data-measure-role="poster" so
+     poster_check.py can verify the canvas size.
+     Width  : 610u ≈ 24in.
+     Height : 914u ≈ 36in.
+     RETARGET: width/height must track @page size (see CANVAS block). */
+  .poster {
+    width: calc(594 * var(--u));
+    height: calc(841 * var(--u));
+    background: var(--bg-page);
+    /* The only gradient allowed by the style gate: a low-alpha radial tint
+       (every color stop alpha ≤ 0.06). NOT a linear-gradient. */
+    background-image:
+      radial-gradient(ellipse at top left,    rgba(37, 110, 114, 0.06), transparent 40%),
+      radial-gradient(ellipse at bottom right, rgba(201, 162, 74, 0.05), transparent 50%);
+    margin: 20px auto;
+    padding: calc(10 * var(--u)) calc(12 * var(--u));
+    display: grid;
+    /* header | body | footer — no banner row, no takeaways row */
+    grid-template-rows: auto 1fr auto;
+    gap: calc(6 * var(--u));
+    box-shadow: var(--shadow-screen);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative top bar — flat accent (de-gradiented from posterly original). */
+  .poster::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0;
+    height: calc(8 * var(--u));
+    background: var(--accent);
+  }
+
+  /* =========================================================
+     HEADER — same 3-col structure as landscape sibling
+     (venue badge | title-block | logo+QR), but compressed vertically
+     by ~1u of padding since portrait is narrower.
+     ========================================================= */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: calc(14 * var(--u));
+    padding: calc(1 * var(--u)) calc(3 * var(--u)) calc(4 * var(--u));
+    border-bottom: calc(2 * var(--u)) solid var(--accent);
+  }
+
+  .venue-badge {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-width: calc(80 * var(--u));
+    text-align: center;
+    border-right: calc(1 * var(--u)) solid var(--border-soft);
+    padding-right: calc(10 * var(--u));
+  }
+  /* Portrait venue mark: snapped 28u -> --fs-9 (32u). */
+  .venue-badge .vb-venue {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: var(--fs-9);
+    color: var(--accent-deep);
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+  .venue-badge .vb-year {
+    font-family: var(--font-sans);
+    font-size: var(--fs-4);
+    color: var(--text-secondary);
+    margin-top: calc(3 * var(--u));
+    letter-spacing: 1.2px;
+  }
+  .venue-badge .vb-tag {
+    font-family: var(--font-sans);
+    font-size: var(--fs-2);
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: calc(2 * var(--u));
+    letter-spacing: 1.2px;
+  }
+
+  .title-block { text-align: left; min-width: 0; }
+  .authors-line .emails { font-size: var(--fs-1); }
+  /* Portrait title snapped 28u -> --fs-9 (32u). The reader is closer and the
+     canvas is narrower, so the type still feels appropriately scaled. */
+  .title {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: var(--fs-9);
+    line-height: 1.05;
+    color: var(--accent-deep);
+    letter-spacing: -0.5px;
+  }
+  .title .accent { color: var(--accent); }
+  /* subtitle snapped 14u -> --fs-6 (15u). */
+  .subtitle {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: var(--fs-6);
+    color: var(--text-secondary);
+    margin-top: calc(2 * var(--u));
+    font-style: italic;
+  }
+  .authors-line {
+    font-family: var(--font-sans);
+    font-size: var(--fs-5);
+    color: var(--accent);
+    font-weight: 600;
+    margin-top: calc(3 * var(--u));
+  }
+  .authors-line .author { margin: 0 calc(4 * var(--u)); }
+  .authors-line sup { font-size: 0.7em; color: var(--accent); }
+  .authors-line .aff {
+    color: var(--text-secondary);
+    font-weight: 400;
+    display: block;
+    margin-top: calc(2 * var(--u));
+    font-size: var(--fs-3);
+  }
+
+  .right-block {
+    display: flex; align-items: center;
+    gap: calc(8 * var(--u));
+  }
+  .qr-block { display: flex; flex-direction: column; align-items: center; gap: calc(2 * var(--u)); }
+  .qr-block img {
+    width: calc(62 * var(--u));
+    height: calc(62 * var(--u));
+    border: calc(2 * var(--u)) solid var(--accent);
+    border-radius: calc(4 * var(--u));
+    background: white;
+    padding: calc(2 * var(--u));
+  }
+  .qr-label {
+    font-family: var(--font-sans);
+    font-size: var(--fs-2);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  /* Optional logo slot — drop your lab logo here. Keep rendered height ~75u to
+     match QR; otherwise the header grows and steals vertical space.
+     LOGO CONTRACT: a logo whose own SVG/PNG carries brand colors must be
+     marked `data-color-exempt="logo"` so style_check exempts it from the
+     palette / inline-style gates, e.g.:
+       <div class="logo-slot"><img src="assets/logos/lab.png" alt="Lab"
+            data-color-exempt="logo"></div>
+     Inline-SVG logos carry the attribute on the <svg> element itself. */
+  .logo-slot img { height: calc(75 * var(--u)); width: auto; display: block; }
+  /* logo-row: institution logos in the header right block (REAL logos the
+     user provided — never fabricate a seal). Each img MUST carry
+     data-color-exempt="logo"; height pairs with the QR. */
+  .logo-row { display: flex; align-items: center; gap: calc(4 * var(--u)); }
+  .logo-row img { height: calc(58 * var(--u)); width: auto; display: block; }
+  .logo-row .lr-item {
+    display: flex; flex-direction: column; align-items: center;
+    gap: calc(2 * var(--u));
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: calc(3 * var(--u));
+    padding: calc(3 * var(--u)) calc(5 * var(--u));
+  }
+  .logo-row .lr-item img { height: calc(48 * var(--u)); }
+  .logo-row .lr-label {
+    font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-1);
+    color: var(--text-secondary); text-align: center; line-height: 1.15;
+  }
+  /* venue badge may carry the official venue logo above its text line */
+  .venue-badge img { height: calc(46 * var(--u)); width: auto; display: block; margin: 0 auto calc(2 * var(--u)); }
+  .venue-badge .vb-title { font-family: var(--font-sans); font-weight: 800; font-size: var(--fs-5); color: var(--accent-deep); letter-spacing: 0.5px; }
+
+  /* =========================================================
+     BODY: 2 columns (portrait posters live and die on column balance)
+
+     CRITICAL: Last-card bottoms of both columns must align —
+     run poster_check.py measure poster.html — spread < 5 px required
+     (< 3 px ideal). Gap to footer in 30–50 px.
+     ========================================================= */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(12 * var(--u));
+    /* No overflow:hidden here — it would clip card shadows (pitfall #6).
+       .poster already clips at the page boundary; min-height:0 is the
+       grid-blowout guard. */
+    min-height: 0;
+  }
+  .column {
+    display: flex; flex-direction: column;
+    gap: calc(7 * var(--u));
+    min-height: 0;
+    height: 100%;
+    padding-bottom: calc(4 * var(--u));   /* shadow breathing room above footer */
+  }
+
+  /* =========================================================
+     CARDS — identical tokens to sibling
+     ========================================================= */
+  .card {
+    background: var(--bg-card);
+    border-radius: calc(5 * var(--u));
+    padding: calc(5 * var(--u)) calc(10 * var(--u));
+    border: calc(1 * var(--u)) solid var(--border-soft);
+    box-shadow: var(--shadow-card);
+    position: relative;
+  }
+  .card.tinted    { background: var(--bg-card-tint); }
+  /* .highlight de-gradiented: flat emphasis tint instead of a linear-gradient. */
+  .card.highlight {
+    border-left: calc(6 * var(--u)) solid var(--accent);
+    background: var(--bg-emphasis);
+  }
+
+  /* section-title snapped 17u -> --fs-7 (16u). */
+  .section-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: var(--fs-7);
+    color: var(--accent-deep);
+    margin-bottom: calc(3 * var(--u));
+    display: flex; align-items: center;
+    gap: calc(5 * var(--u));
+    flex-wrap: wrap;
+  }
+  .section-title .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: calc(16 * var(--u)); height: calc(16 * var(--u));
+    background: var(--accent); color: white;
+    border-radius: 50%;
+    font-size: var(--fs-6); font-weight: 700;
+    flex-shrink: 0;
+  }
+  /* Inline "★ key/headline" tag inside a section title (replaces inline styles). */
+  .section-title .tag-key {
+    color: var(--gold);
+    font-size: var(--fs-4);
+  }
+
+  /* Body text — snapped 13u -> --fs-5. The 2-column portrait gives each column
+     enough width to carry a meatier line height comfortably. */
+  .body-text, .card p, .card li {
+    font-family: var(--font-serif);
+    font-size: var(--fs-5);
+    line-height: 1.3;
+    color: var(--text-primary);
+  }
+  .card ul, .card ol { padding-left: calc(20 * var(--u)); }
+  .card li { margin-bottom: calc(2 * var(--u)); }
+
+  .keyword       { color: var(--accent); font-weight: 700; }
+  .keyword-gold  { color: var(--gold);   font-weight: 700; }
+  .highlight-text {
+    background: var(--bg-emphasis);
+    padding: 0 calc(3 * var(--u));
+    border-radius: calc(2 * var(--u));
+  }
+
+  /* Equation block — snapped 14u -> --fs-5 (13u). */
+  .eqn {
+    background: var(--bg-emphasis);
+    border-left: calc(3 * var(--u)) solid var(--accent);
+    padding: calc(4 * var(--u)) calc(10 * var(--u));
+    margin: calc(4 * var(--u)) 0;
+    font-size: var(--fs-5);
+    overflow-x: hidden;
+  }
+  /* COMPONENTS.md predefined variant: a larger equation when a formula is the
+     hero of a card. The `calc(var(--fs-N) * k)` form is allowed ONLY for
+     registered variants like this one (style_check rule 8 / §12.5 nit 1). */
+  .eqn--large { font-size: calc(var(--fs-5) * 1.25); }
+  .eqn .label {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: var(--fs-2);
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: calc(2 * var(--u));
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Callout: solid accent for primary; solid gold for theorems / "★ key" strips
+     (gold .callout de-gradiented to a flat fill). Snapped 13u -> --fs-5. */
+  .callout {
+    background: var(--accent);
+    color: white;
+    padding: calc(5 * var(--u)) calc(10 * var(--u));
+    border-radius: calc(4 * var(--u));
+    font-size: var(--fs-5);
+    margin: calc(4 * var(--u)) 0;
+  }
+  .callout strong { color: var(--gold-soft); }
+  .callout.gold {
+    background: var(--gold);
+    color: var(--accent-deep);
+  }
+  .callout.gold strong { color: var(--accent-deep); }
+
+  /* Figure container */
+  .figure { margin: calc(4 * var(--u)) 0; text-align: center; }
+  .figure img:not([class*="w-"]) { width: 100%; }
+  .figure img {
+    /* FIGURE CONTRACT: figures must come from the paper:
+         <img src="assets/paper_figures/x.png" data-source="paper"
+              data-asset-id="x" class="w-100">
+       data-source/data-asset-id are required by asset_check + exempt the
+       image from style_check's palette gate. Use .w-NN utilities (not an
+       inline width) to size it; the only inline-style exception the gate
+       allows is `style="width: NN%"` on a data-source="paper" <img>. */
+    border-radius: calc(4 * var(--u));
+    border: calc(1 * var(--u)) solid var(--border-soft);
+    background: white;
+  }
+  .figure .caption {
+    font-family: var(--font-sans);
+    font-size: var(--fs-3);
+    color: var(--text-secondary);
+    margin-top: calc(3 * var(--u));
+    line-height: 1.3;
+    text-align: left;
+  }
+  .figure .caption strong { color: var(--accent-deep); }
+
+  /* Result table with .ours row highlighted gold — snapped 12u -> --fs-4. */
+  .result-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: var(--fs-4);
+    margin-top: calc(3 * var(--u));
+  }
+  .result-table th, .result-table td {
+    padding: calc(2 * var(--u)) calc(4 * var(--u));
+    text-align: center;
+    border-bottom: calc(1 * var(--u)) solid var(--border-soft);
+  }
+  .result-table thead th {
+    background: var(--accent); color: white;
+    font-weight: 600; font-size: var(--fs-3);
+  }
+  .result-table tbody tr.group-row td {
+    background: var(--bg-emphasis); font-weight: 700;
+    text-align: left;
+    color: var(--accent-deep);
+    padding-left: calc(8 * var(--u));
+    border-bottom: calc(2 * var(--u)) solid var(--accent);
+  }
+  .result-table tbody tr.ours td { background: var(--gold-soft); font-weight: 700; }
+  .result-table tbody tr.ours td:first-child { color: var(--accent-deep); }
+  .result-table .method { text-align: left; padding-left: calc(8 * var(--u)); }
+  .result-table .best { color: var(--accent); font-weight: 700; }
+  /* Muted reference row (replaces inline color styles in table cells). */
+  .result-table .ref, .result-table .ref td { color: var(--text-muted); }
+
+  /* 3-up stat box — kb-num snapped 16u -> --fs-7. */
+  .keybox {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(4 * var(--u));
+    margin: calc(4 * var(--u)) 0 0;
+  }
+  .keybox .kb-item {
+    background: var(--bg-emphasis);
+    border-top: calc(2 * var(--u)) solid var(--accent);
+    padding: calc(3 * var(--u));
+    text-align: center;
+    border-radius: 0 0 calc(3 * var(--u)) calc(3 * var(--u));
+  }
+  .kb-item .kb-num {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: var(--fs-8);
+    color: var(--accent);
+    line-height: 1;
+  }
+  .kb-item .kb-label {
+    font-family: var(--font-sans);
+    font-size: var(--fs-2);
+    color: var(--text-secondary);
+    margin-top: calc(2 * var(--u));
+    line-height: 1.15;
+  }
+
+  /* =========================================================
+     FOOTER — same as sibling (snapped 12u -> --fs-4).
+     (no takeaways strip in portrait — final card per column carries
+     takeaway content instead)
+     ========================================================= */
+  .footer {
+    grid-column: 1 / -1;
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: calc(8 * var(--u));
+    border-top: calc(1 * var(--u)) solid var(--border-soft);
+    font-family: var(--font-sans);
+    font-size: var(--fs-4);
+    color: var(--text-muted);
+  }
+  .footer .repo { color: var(--accent); font-weight: 600; }
+  /* Footer method name (replaces an inline color style). */
+  .footer .method-name { color: var(--accent-deep); }
+
+  /* Optional watermark */
+  .ornament {
+    position: absolute;
+    right: calc(18 * var(--u));
+    bottom: calc(18 * var(--u));
+    font-family: var(--font-sans);
+    font-size: var(--fs-9);
+    color: var(--ornament-ink);
+    font-weight: 900;
+    letter-spacing: 4px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* =========================================================
+     UTILITIES — replace inline `style=` attributes in the markup.
+     These exist so the template body can stay 100% inline-style-free
+     (style_check rule 2). Add new utilities here, never an inline style.
+     ========================================================= */
+
+  /* =========================================================
+     DENSITY COMPONENTS (catalogued — see COMPONENTS.md).
+     Guardrail: no component-local color semantics. Distinction is
+     carried by labels, order and typography — never by new hues.
+     ========================================================= */
+  /* equation-stack: compact multi-row formula stack (denser than one big .eqn) */
+  .equation-stack { margin: calc(2 * var(--u)) 0; }
+  .equation-stack .eqn { margin: calc(2 * var(--u)) 0; padding: calc(2 * var(--u)) calc(8 * var(--u)); }
+
+  /* eqn-anatomy: term-by-term anatomy grid (2x2 default; --row variant = 1x4) */
+  .eqn-anatomy {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: calc(2.5 * var(--u)); margin: calc(3 * var(--u)) 0;
+  }
+  .eqn-anatomy.eqn-anatomy--row { grid-template-columns: repeat(4, 1fr); }
+  .eqn-anatomy .ea-item {
+    background: var(--bg-card-tint);
+    border: 1px solid var(--border-soft);
+    border-left: calc(2 * var(--u)) solid var(--accent);
+    border-radius: calc(2 * var(--u));
+    padding: calc(2 * var(--u)) calc(4 * var(--u));
+    font-size: var(--fs-2); line-height: 1.3;
+  }
+  .eqn-anatomy .ea-tag {
+    display: inline-block; font-family: var(--font-sans); font-weight: 700;
+    font-size: var(--fs-1); color: var(--accent-deep);
+    background: var(--accent-light); border-radius: calc(1.5 * var(--u));
+    padding: calc(0.5 * var(--u)) calc(2.5 * var(--u));
+    margin-right: calc(1.5 * var(--u));
+  }
+
+  /* flow-strip: labeled pipeline, ALL steps the same accent; ONLY the
+     final step may carry the gold top bar. Not an "algorithm" unless the
+     paper has one — see COMPONENTS.md. */
+  .flow-strip { display: flex; align-items: stretch; gap: calc(1.5 * var(--u)); margin: calc(3 * var(--u)) 0; }
+  .flow-strip .step {
+    flex: 1; background: var(--accent-light);
+    border: 1px solid var(--accent-soft); border-radius: calc(2 * var(--u));
+    padding: calc(2 * var(--u)) calc(2.5 * var(--u));
+    text-align: center; font-size: var(--fs-2); line-height: 1.25;
+  }
+  .flow-strip .step .step-name {
+    display: block; font-family: var(--font-sans); font-weight: 700;
+    font-size: var(--fs-1); color: var(--accent-deep);
+    letter-spacing: 0.5px; text-transform: uppercase;
+    margin-bottom: calc(1 * var(--u));
+  }
+  .flow-strip .step--final { border-top: calc(1.5 * var(--u)) solid var(--gold); background: var(--gold-soft); }
+  .flow-strip .arrow {
+    align-self: center; color: var(--accent);
+    font-family: var(--font-sans); font-weight: 700; font-size: var(--fs-4);
+    flex: 0 0 auto;
+  }
+
+  /* figure--duo: two paper figures sharing one caption; each img MUST be
+     a data-source="paper" asset and carry .w-45/.w-50 (42-48% each). */
+  .figure--duo { display: flex; gap: calc(3 * var(--u)); align-items: flex-start; justify-content: center; }
+  .figure--duo img { max-width: 48%; min-width: 0; }  /* hard cap: duo contract is 42-48% each; an oversized w-NN cannot overflow the card */
+
+  /* result-table derived column (gold-soft = DERIVED arithmetic; label it) */
+  .result-table th.derived, .result-table td.derived {
+    background: var(--gold-soft); font-family: var(--font-sans); font-weight: 700;
+  }
+
+  /* keybox 4-up variant */
+  .keybox.keybox--4 { grid-template-columns: repeat(4, 1fr); }
+
+  /* algo: compact numbered procedure — ONLY when the paper itself states
+     an explicit algorithm/procedure; never invent steps. */
+  ol.algo { padding-left: calc(16 * var(--u)); }
+  ol.algo li { margin-bottom: calc(1.5 * var(--u)); font-size: var(--fs-3); line-height: 1.3; }
+
+  /* claim-pills: provenance mini-table (numeric-heavy posters only) */
+  .claim-pills { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: var(--fs-2); }
+  .claim-pills td {
+    border-bottom: 1px solid var(--border-soft);
+    padding: calc(1.5 * var(--u)) calc(3 * var(--u));
+  }
+  .claim-pills .cp-id {
+    font-weight: 700; color: var(--accent-deep); background: var(--accent-light);
+    border-radius: calc(1.5 * var(--u)); padding: 0 calc(2.5 * var(--u)); white-space: nowrap;
+  }
+  .claim-pills .cp-fact { color: var(--accent-deep); font-weight: 700; }
+  .claim-pills .cp-derived { color: var(--gold); font-weight: 700; }
+
+  /* Grid-blowout guards: (1) columns may shrink below min-content so a
+     wide equation can never widen its track and squeeze siblings;
+     (2) over-wide display math scales down to fit its box instead of
+     blowing out the card (SVG keeps aspect via height:auto). */
+  .body-grid > .column { min-width: 0; }
+  .card { min-width: 0; }
+  .eqn mjx-container > svg { max-width: 100%; height: auto; }
+
+  /* ── Utility classes — defined LAST so equal-specificity ties
+     resolve in the utility's favor (source order). ── */
+  .fs-1 { font-size: var(--fs-1); }
+  .fs-2 { font-size: var(--fs-2); }
+  .fs-3 { font-size: var(--fs-3); }
+  .fs-4 { font-size: var(--fs-4); }
+  .fs-5 { font-size: var(--fs-5); }
+  .fs-6 { font-size: var(--fs-6); }
+  .fs-7 { font-size: var(--fs-7); }
+  .fs-8 { font-size: var(--fs-8); }
+  .fs-9 { font-size: var(--fs-9); }
+
+  .mt-1 { margin-top: calc(1 * var(--u)); }
+  .mt-2 { margin-top: calc(2 * var(--u)); }
+  .mt-3 { margin-top: calc(3 * var(--u)); }
+  .mt-4 { margin-top: calc(4 * var(--u)); }
+  .mt-5 { margin-top: calc(5 * var(--u)); }
+  .mt-6 { margin-top: calc(6 * var(--u)); }
+
+  .mb-1 { margin-bottom: calc(1 * var(--u)); }
+  .mb-2 { margin-bottom: calc(2 * var(--u)); }
+  .mb-3 { margin-bottom: calc(3 * var(--u)); }
+  .mb-4 { margin-bottom: calc(4 * var(--u)); }
+
+  .w-45  { width: 45%; }
+  .w-50  { width: 50%; }
+  .w-55  { width: 55%; }
+  .w-60  { width: 60%; }
+  .w-65  { width: 65%; }
+  .w-70  { width: 70%; }
+  .w-75  { width: 75%; }
+  .w-80  { width: 80%; }
+  .w-85  { width: 85%; }
+  .w-90  { width: 90%; }
+  .w-95  { width: 95%; }
+  .w-100 { width: 100%; }
+
+  .text-secondary { color: var(--text-secondary); }
+  .text-muted     { color: var(--text-muted); }
+  .nowrap         { white-space: nowrap; }
+  .text-center    { text-align: center; }
+
+  /* =========================================================
+     DESIGN LAYER (A1 redesign, 1 Dec 2026). Global restyles of the
+     catalogued components, tokens and named colours only (fix
+     vocabulary (e)); it sits before the print override on purpose.
+     - a full-bleed deep-teal header band over a saffron rule;
+     - open sections on a white page, not identical boxed cards;
+     - section headers as teal tabs that sit on a rule;
+     - chevron stages for the pipeline (a real sequence);
+     - two score blocks (score, CI, margin) instead of four tiles;
+     - quiet notes with a teal rule, one saffron conclusion.
+     ========================================================= */
+  .poster { background-image: none; }
+  .poster::before { display: none; }
+
+  .header {
+    margin: calc(-10 * var(--u)) calc(-12 * var(--u)) 0;
+    padding: calc(8 * var(--u)) calc(16 * var(--u)) calc(7 * var(--u));
+    background: var(--accent-deep);
+    border-bottom: calc(2.5 * var(--u)) solid var(--gold);
+    gap: calc(18 * var(--u));
+  }
+  .title { color: white; letter-spacing: -0.2px; line-height: 1.08; }
+  .subtitle {
+    color: var(--gold-soft);
+    font-style: normal;
+    font-weight: 600;
+    margin-top: calc(2.5 * var(--u));
+  }
+  .authors-line { color: white; margin-top: calc(3 * var(--u)); }
+  .authors-line .author { margin: 0; }
+  .authors-line sup { color: var(--accent-soft); }
+  .authors-line .aff { color: var(--accent-soft); }
+  .qr-block { gap: calc(3 * var(--u)); }
+  .qr-block img {
+    border: none;
+    border-radius: calc(2 * var(--u));
+    padding: calc(3 * var(--u));
+  }
+  .qr-label { color: var(--accent-soft); font-weight: 600; text-align: center; }
+
+  .body-grid { gap: calc(16 * var(--u)); }
+  .column { gap: calc(8 * var(--u)); }
+  .card, .card.highlight, .card.tinted {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .section-title {
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    border-bottom: calc(1 * var(--u)) solid var(--accent);
+    margin-bottom: calc(4 * var(--u));
+    font-size: var(--fs-7);
+  }
+  .section-title .tab {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    line-height: 1.1;
+    padding: calc(2 * var(--u)) calc(7 * var(--u)) calc(1.4 * var(--u));
+    border-radius: calc(3 * var(--u)) calc(3 * var(--u)) 0 0;
+  }
+  .card ul, .card ol { padding-left: calc(9 * var(--u)); }
+  .card li::marker { color: var(--accent); }
+
+  .figure img { border: none; border-radius: 0; }
+  .figure .caption { margin-top: calc(2 * var(--u)); }
+
+  /* chevron stages: the pipeline is a real sequence, so its letters stay */
+  .flow-strip { gap: 0; margin: calc(1 * var(--u)) 0 calc(3.5 * var(--u)); }
+  .flow-strip .step {
+    background: var(--accent-light);
+    border: none;
+    border-radius: 0;
+    text-align: left;
+    padding: calc(3 * var(--u)) calc(7 * var(--u)) calc(3 * var(--u)) calc(8.5 * var(--u));
+    margin-left: calc(-3 * var(--u));
+    clip-path: polygon(0 0, calc(100% - 6 * var(--u)) 0, 100% 50%, calc(100% - 6 * var(--u)) 100%, 0 100%,
+                       calc(6 * var(--u)) 50%);
+  }
+  .flow-strip .step:first-child {
+    margin-left: 0;
+    padding-left: calc(5 * var(--u));
+    clip-path: polygon(0 0, calc(100% - 6 * var(--u)) 0, 100% 50%, calc(100% - 6 * var(--u)) 100%, 0 100%);
+  }
+  .flow-strip .step--final { background: var(--gold-soft); border-top: none; }
+  .flow-strip .step .step-name {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: var(--fs-2);
+    color: var(--accent-deep);
+  }
+
+  /* score blocks: the score, its CI and its margin over the stronger official baseline */
+  .keybox {
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(5 * var(--u));
+    margin: 0 0 calc(4 * var(--u));
+  }
+  .keybox .kb-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: calc(4.5 * var(--u));
+    text-align: left;
+    background: var(--accent-light);
+    border-top: none;
+    border-left: calc(2 * var(--u)) solid var(--accent);
+    border-radius: 0;
+    padding: calc(3.5 * var(--u)) calc(5 * var(--u));
+  }
+  .kb-item .kb-num { font-size: var(--fs-8); color: var(--accent-deep); }
+  .kb-item .kb-label { margin-top: 0; font-size: var(--fs-2); line-height: 1.25; }
+  .kb-item .kb-label strong { color: var(--accent-deep); }
+
+  /* notes: a teal rule for statements, saffron for the one conclusion */
+  .callout {
+    background: var(--accent-light);
+    color: var(--text-primary);
+    border-left: calc(2 * var(--u)) solid var(--accent);
+    border-radius: 0;
+    padding: calc(3.5 * var(--u)) calc(6 * var(--u));
+  }
+  .callout strong { color: var(--accent-deep); }
+  .callout.gold { background: var(--gold-soft); color: var(--text-primary); border-left-color: var(--gold); }
+  .callout.gold strong { color: var(--accent-deep); }
+
+  /* table: our row in the teal that marks "ours" in the charts */
+  .result-table thead th { background: var(--accent-deep); }
+  .result-table tbody tr.ours td { background: var(--accent-light); }
+
+  .footer { border-top: calc(1 * var(--u)) solid var(--accent); color: var(--text-secondary); }
+
+  /* =========================================================
+     PRINT OVERRIDE — KEEP LAST so it wins source-order ties.
+     RETARGET: width/height must match @page size in the CANVAS block.
+     ========================================================= */
+  @media print {
+    html, body { background: white; }
+    .poster { margin: 0; box-shadow: none; width: 594mm; height: 841mm; page-break-after: avoid; }
+    :root { --u: 1mm; }
+  }
+</style>
+</head>
+<body>
+<div class="poster" data-measure-role="poster">
+
+  <!-- =========================== HEADER =========================== -->
+  <header class="header" data-measure-role="header">
+    <div class="title-block">
+      <h1 class="title">Hierarchy-Aware Long-Tail Ensembles with Conformal LLM Re-ranking</h1>
+      <div class="subtitle">Team Confucius at SemEval-2025 Task 9: food hazard detection in recall notices</div>
+      <div class="authors-line">
+        <span class="author">Muhammad Zidan Arsyad<sup>1</sup></span>,
+        <span class="author">Aulia Gita Pratiwi<sup>1</sup></span>,
+        <span class="author">Farichaturrifqi Aryanitasari<sup>1</sup></span>,
+        <span class="author">Edgar Puyou-Bracq<sup>1,2</sup></span>
+        <span class="aff"><sup>1</sup>Universitas Gadjah Mada, <sup>2</sup>IMT Atlantique</span>
+        <span class="aff emails">muhammadzidanarsyad@mail.ugm.ac.id, auliagitapratiwi@mail.ugm.ac.id,
+          farichaturrifqiaryanitasari@mail.ugm.ac.id, edgar.puyou-bracq@imt-atlantique.net</span>
+      </div>
+    </div>
+    <div class="right-block">
+      <div class="qr-block">
+        <img src="assets/qr/qr_task_page.png" alt="QR code linking to the SemEval-2025 Task 9 website">
+        <div class="qr-label">Scan for the task website</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================ BODY ============================ -->
+  <div class="body-grid" data-measure-role="body">
+
+    <!-- ============ COLUMN 1 ============ -->
+    <div class="column" data-measure-role="column">
+
+      <section class="card" data-measure-role="card">
+        <div class="section-title"><span class="tab">Introduction</span></div>
+        <p class="body-text">Agencies such as the FDA publish food-recall notices online [1]. In SemEval-2025 Task 9,
+          each notice (title and text) is classified at two levels:</p>
+        <ul class="mt-2">
+          <li><strong>ST1 (coarse):</strong> hazard category (10 classes) and product category (22).</li>
+          <li><strong>ST2 (fine-grained):</strong> hazard (128 classes) and product (1,068 in dev).</li>
+          <li><strong>Metric:</strong> macro-F1 on hazards, plus macro-F1 on products over reports with a correct
+            hazard, averaged.</li>
+        </ul>
+        <div class="figure mt-3">
+          <img src="assets/paper_figures/fig_longtail.png" data-source="paper" data-asset-id="fig_longtail" style="width: 100%"
+               alt="Examples per class in the development set for the four labels, log scale, with a dashed line at 10">
+          <div class="caption"><strong>Long-tailed labels.</strong> Examples per class in the development set
+            (train + valid, 5,647 reports; log scale): 941 of the 1,068 products have fewer than 10 (dashed
+            line).</div>
+        </div>
+      </section>
+
+      <section class="card" data-measure-role="card">
+        <div class="section-title"><span class="tab">Methodology</span></div>
+        <div class="flow-strip">
+          <div class="step"><span class="step-name">A. Classifiers</span>2 DeBERTa, <span class="nowrap">2 TF-IDF SVMs</span></div>
+          <div class="step"><span class="step-name">B. Augmentation</span>6,053 LLM-written notices</div>
+          <div class="step"><span class="step-name">C. Re-ranking</span>QLoRA-tuned Qwen2.5-7B</div>
+          <div class="step step--final"><span class="step-name">D. Ensemble</span>tuned, <span class="nowrap">hierarchy-aware</span></div>
+        </div>
+        <ul>
+          <li><strong>A.</strong> DeBERTa-v3-large [2], fine-tuned with one head per label
+            (logit-adjusted cross-entropy [3] or class-balanced focal loss [4, 5]), and a TF-IDF + linear SVM.</li>
+          <li><strong>B.</strong> Qwen2.5-7B-Instruct [6] writes 6,053 synthetic notices for tail
+            classes (fewer than 10 dev examples; 62 of 64 hazards, 921 of 941 products); a second SVM is trained on
+            dev plus these.</li>
+          <li><strong>C.</strong> For about half of the reports (those the SVM is least sure of), the
+            same LLM, QLoRA-fine-tuned [8] on folds 0&ndash;3, reads the report, 3 retrieved examples and the
+            SVM&rsquo;s shortlist (up to 5 hazards from a conformal set [7], top-10 products), then predicts both
+            labels.</li>
+          <li><strong>D.</strong> Per-label weighted soft voting with hierarchy-aware decoding; below 0.5
+            (hazard) or 0.8 (product) ensemble confidence, the LLM prediction replaces the ensemble&rsquo;s if it is
+            a label seen in dev.</li>
+        </ul>
+        <div class="callout mt-3"><strong>No pure pretrained classifier:</strong> every classifier is trained or
+          fine-tuned on our data; the off-the-shelf LLM is used only for data augmentation.</div>
+      </section>
+
+      <section class="card" data-measure-role="card">
+        <div class="section-title"><span class="tab">Results</span></div>
+        <div class="keybox">
+          <div class="kb-item"><div class="kb-num">0.782</div>
+            <div class="kb-label"><strong>ST1</strong>, categories<br>95% CI 0.727&ndash;0.852<br><strong>+0.115</strong>
+              over BERT</div></div>
+          <div class="kb-item"><div class="kb-num">0.505</div>
+            <div class="kb-label"><strong>ST2</strong>, exact labels<br>95% CI 0.482&ndash;0.535<br><strong>+0.322</strong>
+              over TF-IDF + LR</div></div>
+        </div>
+        <div class="figure">
+          <img src="assets/paper_figures/fig_test_results.png" data-source="paper" data-asset-id="fig_test_results"
+               style="width: 100%" alt="Test-set scores of our system, its members, the official baselines and the best submissions">
+          <div class="caption"><strong>Test-set results</strong> (997 reports). Our system was tuned on the
+            development set only and evaluated once, after freezing; the official baselines use the title only [1].
+            Colored bars: our systems; gray: published. Error bar: 95% bootstrap CI.</div>
+        </div>
+        <p class="body-text mt-2">Our system outperforms both baselines and each of its four members (significant
+          in 6 of 8 comparisons, p &lt; 0.05) and would rank <strong>11th of 28 on ST1</strong>
+          and <strong>5th of 27 on ST2</strong> among the systems ranked in the task paper [1].</p>
+      </section>
+
+    </div>
+
+    <!-- ============ COLUMN 2 ============ -->
+    <div class="column" data-measure-role="column">
+
+      <section class="card" data-measure-role="card">
+        <div class="section-title"><span class="tab">Ablation study</span></div>
+        <div class="fs-3 text-secondary">Incremental ablation on the test set: from the equal-weight ensemble, each
+          row adds one component; &Delta; = its gain (unrounded scores). * p &lt; 0.05, paired randomization test
+          (10,000 permutations); tuning: p = 0.32 on ST1, untested on ST2.</div>
+        <table class="result-table">
+          <thead>
+            <tr><th class="method">System</th><th>ST1</th><th>ST2</th><th>&Delta; ST1</th><th>&Delta; ST2</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="method">Best single model (SVM + augmentation)</td><td>0.755</td><td>0.486</td>
+              <td></td><td></td></tr>
+            <tr><td class="method">Ensemble, equal weights</td><td>0.761</td><td>0.474</td><td></td><td></td></tr>
+            <tr><td class="method">+ tuned weights and decoding</td><td>0.782</td><td>0.483</td>
+              <td class="derived">+0.022</td><td class="derived">+0.009</td></tr>
+            <tr class="ours"><td class="method">+ LLM re-ranking (full system)</td><td class="best">0.782</td>
+              <td class="best">0.505</td><td class="derived">0.000</td><td class="derived">+0.022*</td></tr>
+          </tbody>
+        </table>
+        <p class="body-text mt-2">On ST2, the tuned ensemble (0.483) remains below its best member (0.486); LLM
+          re-ranking lifts it above.</p>
+      </section>
+
+      <section class="card" data-measure-role="card">
+        <div class="section-title"><span class="tab">Analysis</span></div>
+        <div class="figure">
+          <img src="assets/paper_figures/fig_frequency_groups.png" data-source="paper"
+               data-asset-id="fig_frequency_groups" style="width: 84%"
+               alt="Development-set macro-F1 by class frequency for our ensemble before re-ranking and its four members">
+          <div class="caption"><strong>Macro-F1 by class frequency</strong> on the development set (out-of-fold):
+            tail = 1&ndash;9 examples, medium = 10&ndash;49, head = 50+. Ours: the tuned ensemble before re-ranking,
+            tuned on these predictions.</div>
+        </div>
+        <p class="body-text mt-2">Data augmentation lifts the tail: for the SVM, tail-hazard macro-F1 rises from
+          0.406 to 0.460 and tail-product macro-F1 from 0.135 to 0.181. Over the best member of each group, the
+          ensemble gains 0.016&ndash;0.025 on medium and head classes but at most &plusmn;0.006 on the tail.</p>
+        <div class="figure mt-3">
+          <img src="assets/paper_figures/fig_stage_c.png" data-source="paper" data-asset-id="fig_stage_c" style="width: 88%"
+               alt="Development fold-4 reports whose hazard or product the re-ranker fixed or broke">
+          <div class="caption"><strong>LLM re-ranking on dev fold 4</strong> (1,129 reports, 564 routed to the LLM;
+            LLM trained on folds 0&ndash;3, merge thresholds tuned on this fold).</div>
+        </div>
+        <p class="body-text mt-2">Re-ranking fixes 103 product labels and breaks 25; its ST2 gain is +0.053 on fold 4
+          but +0.022 on the test set.</p>
+      </section>
+
+      <section class="card" data-measure-role="card">
+        <div class="section-title"><span class="tab">Discussion and conclusion</span></div>
+        <ul>
+          <li><strong>Error analysis.</strong> The most frequent confusion on dev is fraud &rarr; allergens (80 of 412
+            fraud reports, 19%), e.g. a &ldquo;mislabelled&rdquo; cake recall predicted as
+            &ldquo;walnut&rdquo;.</li>
+          <li><strong>Tail products remain hard:</strong> macro-F1 0.176 on the 941 tail product classes (dev, before
+            re-ranking).</li>
+          <li><strong>Unseen classes:</strong> 74 test product classes (7.6% of test reports) never occur in dev and
+            cannot be predicted, as the LLM may not introduce new product labels.</li>
+          <li><strong>Source of the margin:</strong> the augmented TF-IDF SVM alone already outperforms both baselines
+            on test (0.755 / 0.486); ensembling and re-ranking add +0.027 (ST1) and +0.018 (ST2, not
+            significant).</li>
+        </ul>
+        <div class="callout gold mt-3"><strong>Conclusion.</strong> An ensemble of TF-IDF SVMs and fine-tuned DeBERTa
+          encoders, combined with LLM-based data augmentation for tail classes and a fine-tuned LLM re-ranker,
+          outperforms the best official baseline by +0.115 (ST1) and +0.322 (ST2) on the test set.</div>
+      </section>
+
+      <section class="card" data-measure-role="card">
+        <div class="section-title"><span class="tab">References</span></div>
+        <div class="fs-1 text-secondary">
+          [1] Randl et al., SemEval 2025 (task paper). [2] He et al., ICLR 2023 (DeBERTaV3). [3] Menon et al., ICLR
+          2021 (logit adjustment). [4] Lin et al., ICCV 2017 (focal loss). [5] Cui et al., CVPR 2019 (class-balanced
+          loss). [6] Qwen Team, arXiv:2412.15115, 2024 (Qwen2.5). [7] Angelopoulos and Bates, Foundations and Trends
+          in ML 2023 (conformal prediction). [8] Dettmers et al., NeurIPS 2023 (QLoRA).</div>
+      </section>
+
+    </div>
+
+  </div>
+
+  <!-- ============================ FOOTER ============================ -->
+  <div class="footer" data-measure-role="footer">
+    <div><strong class="method-name">Advanced Deep Learning final project</strong>, Universitas Gadjah Mada,
+      4 December 2026</div>
+    <div>Open-weight models only; free Kaggle T4 GPUs</div>
+  </div>
+
+</div>
+
+</body>
+</html>
