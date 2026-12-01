@@ -167,7 +167,7 @@ def fig_frequency_groups(ea):
     bounds = {"tail": "1–9", "medium": "10–49", "head": "50+"}
     mfg = ea["members_frequency_groups"]
     counts = {(r["label"], r["group"]): r["classes"] for r in mfg["D2-final"]}
-    fig, axes = new_figure(3.2, ncols=2, sharey=True)
+    fig, axes = new_figure(2.85, ncols=2, sharey=True)
     for ax, lab in zip(axes, ("hazard", "product")):
         ax.set_xlim(-0.55, 2.55)
         ax.set_ylim(0, 1.0)
@@ -202,7 +202,7 @@ def fig_stage_c(ea):
     """What the Stage C re-ranker fixed (wrong -> right) and broke (right -> wrong) on dev fold 4."""
     sc = ea["stage_c_fold4"]
     labs = ("hazard", "product")
-    fig, ax = new_figure(2.25)
+    fig, ax = new_figure(2.05)
     lim = max(sc[lab]["wrong_to_right"] for lab in labs) * 1.32
     ax.set_xlim(-lim * 0.42, lim)
     ax.set_ylim(-0.6, 1.6)

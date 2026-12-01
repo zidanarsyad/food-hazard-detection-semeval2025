@@ -851,12 +851,12 @@
       <div class="subtitle">Team Confucius at SemEval-2025 Task 9: food hazard detection in recall notices</div>
       <div class="authors-line">
         <span class="author">Muhammad Zidan Arsyad<sup>1</sup></span>,
-        <span class="author">Aulia Gita Pratiwi<sup>1</sup></span>,
         <span class="author">Farichaturrifqi Aryanitasari<sup>1</sup></span>,
+        <span class="author">Aulia Gita Pratiwi<sup>1</sup></span>,
         <span class="author">Edgar Puyou-Bracq<sup>1,2</sup></span>
         <span class="aff"><sup>1</sup>Universitas Gadjah Mada, <sup>2</sup>IMT Atlantique</span>
-        <span class="aff emails">muhammadzidanarsyad@mail.ugm.ac.id, auliagitapratiwi@mail.ugm.ac.id,
-          farichaturrifqiaryanitasari@mail.ugm.ac.id, edgar.puyou-bracq@imt-atlantique.net</span>
+        <span class="aff emails">muhammadzidanarsyad@mail.ugm.ac.id, farichaturrifqiaryanitasari@mail.ugm.ac.id,
+          auliagitapratiwi@mail.ugm.ac.id, edgar.puyou-bracq@imt-atlantique.net</span>
       </div>
     </div>
     <div class="right-block">
@@ -946,6 +946,18 @@
     <div class="column" data-measure-role="column">
 
       <section class="card" data-measure-role="card">
+        <div class="section-title"><span class="tab">Contributions</span></div>
+        <ul>
+          <li><strong>Fine-tuned, not prompted:</strong> an open 7B LLM, QLoRA-tuned on one free T4 GPU, does the
+            re-ranking that CICLe [9] leaves to a prompted LLM.</li>
+          <li><strong>A limit of conformal shortlists:</strong> about 1.5 hazards at 90% coverage, but for the
+            long-tailed products only the SVM&rsquo;s top 10 (69% coverage).</li>
+          <li><strong>Cheap but strong:</strong> with leakage-safe LLM-written data for rare classes, a TF-IDF SVM
+            alone beats both baselines (0.755 / 0.486).</li>
+        </ul>
+      </section>
+
+      <section class="card" data-measure-role="card">
         <div class="section-title"><span class="tab">Ablation study</span></div>
         <div class="fs-3 text-secondary">Incremental ablation on the test set: from the equal-weight ensemble, each
           row adds one component; &Delta; = its gain (unrounded scores). * p &lt; 0.05, paired randomization test
@@ -964,25 +976,24 @@
               <td class="best">0.505</td><td class="derived">0.000</td><td class="derived">+0.022*</td></tr>
           </tbody>
         </table>
-        <p class="body-text mt-2">On ST2, the tuned ensemble (0.483) remains below its best member (0.486); LLM
-          re-ranking lifts it above.</p>
+        <p class="body-text mt-2">LLM re-ranking lifts the tuned ensemble above its best member on ST2.</p>
       </section>
 
       <section class="card" data-measure-role="card">
         <div class="section-title"><span class="tab">Analysis</span></div>
         <div class="figure">
           <img src="assets/paper_figures/fig_frequency_groups.png" data-source="paper"
-               data-asset-id="fig_frequency_groups" style="width: 84%"
+               data-asset-id="fig_frequency_groups" style="width: 78%"
                alt="Development-set macro-F1 by class frequency for our ensemble before re-ranking and its four members">
           <div class="caption"><strong>Macro-F1 by class frequency</strong> on the development set (out-of-fold):
             tail = 1&ndash;9 examples, medium = 10&ndash;49, head = 50+. Ours: the tuned ensemble before re-ranking,
             tuned on these predictions.</div>
         </div>
-        <p class="body-text mt-2">Data augmentation lifts the tail: for the SVM, tail-hazard macro-F1 rises from
-          0.406 to 0.460 and tail-product macro-F1 from 0.135 to 0.181. Over the best member of each group, the
-          ensemble gains 0.016&ndash;0.025 on medium and head classes but at most &plusmn;0.006 on the tail.</p>
+        <p class="body-text mt-2">Data augmentation lifts the tail (SVM: tail hazards 0.406 &rarr; 0.460, tail
+          products 0.135 &rarr; 0.181). Over the best member of each group, the ensemble gains 0.016&ndash;0.025 on
+          medium and head classes, at most &plusmn;0.006 on the tail.</p>
         <div class="figure mt-3">
-          <img src="assets/paper_figures/fig_stage_c.png" data-source="paper" data-asset-id="fig_stage_c" style="width: 88%"
+          <img src="assets/paper_figures/fig_stage_c.png" data-source="paper" data-asset-id="fig_stage_c" style="width: 82%"
                alt="Development fold-4 reports whose hazard or product the re-ranker fixed or broke">
           <div class="caption"><strong>LLM re-ranking on dev fold 4</strong> (1,129 reports, 564 routed to the LLM;
             LLM trained on folds 0&ndash;3, merge thresholds tuned on this fold).</div>
@@ -994,20 +1005,16 @@
       <section class="card" data-measure-role="card">
         <div class="section-title"><span class="tab">Discussion and conclusion</span></div>
         <ul>
-          <li><strong>Error analysis.</strong> The most frequent confusion on dev is fraud &rarr; allergens (80 of 412
-            fraud reports, 19%), e.g. a &ldquo;mislabelled&rdquo; cake recall predicted as
-            &ldquo;walnut&rdquo;.</li>
+          <li><strong>Error analysis:</strong> the top dev confusion is fraud &rarr; allergens (80 of 412 fraud reports,
+            19%), e.g. a &ldquo;mislabelled&rdquo; cake predicted as &ldquo;walnut&rdquo;.</li>
           <li><strong>Tail products remain hard:</strong> macro-F1 0.176 on the 941 tail product classes (dev, before
             re-ranking).</li>
           <li><strong>Unseen classes:</strong> 74 test product classes (7.6% of test reports) never occur in dev and
-            cannot be predicted, as the LLM may not introduce new product labels.</li>
-          <li><strong>Source of the margin:</strong> the augmented TF-IDF SVM alone already outperforms both baselines
-            on test (0.755 / 0.486); ensembling and re-ranking add +0.027 (ST1) and +0.018 (ST2, not
-            significant).</li>
+            cannot be predicted; the LLM may not add new labels.</li>
         </ul>
-        <div class="callout gold mt-3"><strong>Conclusion.</strong> An ensemble of TF-IDF SVMs and fine-tuned DeBERTa
-          encoders, combined with LLM-based data augmentation for tail classes and a fine-tuned LLM re-ranker,
-          outperforms the best official baseline by +0.115 (ST1) and +0.322 (ST2) on the test set.</div>
+        <div class="callout gold mt-3"><strong>Conclusion:</strong> our ensemble (TF-IDF SVMs, fine-tuned DeBERTa,
+          LLM-written tail data, a fine-tuned LLM re-ranker) beats the best official baseline by +0.115 (ST1) and
+          +0.322 (ST2) on test.</div>
       </section>
 
       <section class="card" data-measure-role="card">
@@ -1016,7 +1023,8 @@
           [1] Randl et al., SemEval 2025 (task paper). [2] He et al., ICLR 2023 (DeBERTaV3). [3] Menon et al., ICLR
           2021 (logit adjustment). [4] Lin et al., ICCV 2017 (focal loss). [5] Cui et al., CVPR 2019 (class-balanced
           loss). [6] Qwen Team, arXiv:2412.15115, 2024 (Qwen2.5). [7] Angelopoulos and Bates, Foundations and Trends
-          in ML 2023 (conformal prediction). [8] Dettmers et al., NeurIPS 2023 (QLoRA).</div>
+          in ML 2023 (conformal prediction). [8] Dettmers et al., NeurIPS 2023 (QLoRA). [9] Randl et al., Findings of ACL 2024
+          (CICLe).</div>
       </section>
 
     </div>
