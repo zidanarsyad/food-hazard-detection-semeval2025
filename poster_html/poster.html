@@ -894,28 +894,22 @@
 
       <section class="card" data-measure-role="card">
         <div class="section-title"><span class="tab">Methodology</span></div>
-        <div class="flow-strip">
-          <div class="step"><span class="step-name">A. Classifiers</span>2 DeBERTa, <span class="nowrap">2 TF-IDF SVMs</span></div>
-          <div class="step"><span class="step-name">B. Augmentation</span>6,053 LLM-written notices</div>
-          <div class="step"><span class="step-name">C. Re-ranking</span>QLoRA-tuned Qwen2.5-7B</div>
-          <div class="step step--final"><span class="step-name">D. Ensemble</span>tuned, <span class="nowrap">hierarchy-aware</span></div>
+        <div class="figure">
+          <img src="assets/paper_figures/fig_pipeline.png" data-source="paper" data-asset-id="fig_pipeline" style="width: 100%"
+               alt="System diagram: a recall notice goes to four classifiers and a weighted vote; for the reports the SVM is least sure of, a QLoRA-fine-tuned Qwen2.5-7B reads the SVM's shortlist, and its answer replaces the vote's hazard and product where the vote is unsure; Qwen2.5-7B used as is writes synthetic training notices for rare classes">
+          <div class="caption"><strong>System overview.</strong> Solid arrows: how a report is labelled; dashed:
+            training only.</div>
         </div>
-        <ul>
-          <li><strong>A.</strong> DeBERTa-v3-large [2], fine-tuned with one head per label
-            (logit-adjusted cross-entropy [3] or class-balanced focal loss [4, 5]), and a TF-IDF + linear SVM.</li>
-          <li><strong>B.</strong> Qwen2.5-7B-Instruct [6] writes 6,053 synthetic notices for tail
-            classes (fewer than 10 dev examples; 62 of 64 hazards, 921 of 941 products); a second SVM is trained on
-            dev plus these.</li>
-          <li><strong>C.</strong> For about half of the reports (those the SVM is least sure of), the
-            same LLM, QLoRA-fine-tuned [8] on folds 0&ndash;3, reads the report, 3 retrieved examples and the
-            SVM&rsquo;s shortlist (up to 5 hazards from a conformal set [7], top-10 products), then predicts both
-            labels.</li>
-          <li><strong>D.</strong> Per-label weighted soft voting with hierarchy-aware decoding; below 0.5
-            (hazard) or 0.8 (product) ensemble confidence, the LLM prediction replaces the ensemble&rsquo;s if it is
-            a label seen in dev.</li>
+        <ul class="mt-2">
+          <li><strong>Classifiers:</strong> DeBERTa-v3-large [2] with logit-adjusted [3] or class-balanced focal
+            loss [4, 5], and TF-IDF + linear SVMs; 5-fold cross-validation on dev.</li>
+          <li><strong>Synthetic notices</strong> from Qwen2.5-7B [6] cover 62 of 64 rare hazards and 921 of 941 rare
+            products; none trains the model that predicts its source.</li>
+          <li><strong>Re-ranker:</strong> QLoRA [8] on folds 0&ndash;3; hazard shortlist from a conformal set [7];
+            used below 0.5 (hazard) or 0.8 (product) vote confidence.</li>
         </ul>
         <div class="callout mt-3"><strong>No pure pretrained classifier:</strong> every classifier is trained or
-          fine-tuned on our data; the off-the-shelf LLM is used only for data augmentation.</div>
+          fine-tuned on our data; the LLM used as is only writes training data.</div>
       </section>
 
       <section class="card" data-measure-role="card">

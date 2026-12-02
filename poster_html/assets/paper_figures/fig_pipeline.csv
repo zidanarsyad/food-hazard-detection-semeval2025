@@ -1,0 +1,14 @@
+element,kind,text
+report,box,Recall | notice
+classifiers,box,
+classifiers,box,"Four classifiers, trained on dev"
+"DeBERTa, logit-adjusted",classifier,
+"DeBERTa, focal loss",classifier,
+TF-IDF SVM + augmentation,classifier,
+TF-IDF SVM,classifier,
+vote,box,Weighted vote | per-label weights | tuned out of fold; | hierarchy-aware | category decoding
+augmentation,box,"Qwen2.5-7B, used as is | writes 6,053 synthetic | notices for rare classes | (< 10 dev examples)"
+re-ranker,box,"Qwen2.5-7B, QLoRA-fine-tuned | reads the report, the SVM’s | shortlist and 3 similar dev | reports; writes hazard, product"
+final,box,Final labels | the vote; the LLM’s | hazard and product | where the vote is unsure
+training data,arrow label,
+for the ≈ 50% of reports the SVM is least sure of,arrow label,

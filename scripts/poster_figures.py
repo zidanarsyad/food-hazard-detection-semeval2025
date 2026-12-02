@@ -1,4 +1,5 @@
-"""Poster versions of the result figures and the long-tail figure, for the A1 poster in poster_html/.
+"""Poster versions of the result figures and the long-tail figure, and the system diagram, for the A1 poster in
+poster_html/.
 
     python -I scripts/poster_figures.py     # writes poster_html/assets/paper_figures/<name>.png and <name>.csv
 
@@ -231,6 +232,108 @@ def fig_stage_c(ea):
                               "accuracy_before", "accuracy_after"], rows)
 
 
+def fig_pipeline():
+    """System overview for the Methodology section: how one report is labelled (solid arrows) and where the
+    synthetic notices enter training (dashed). It draws the final system of paper/main.tex, Section 4, in the
+    poster's colours: teal for the classifiers and the ensemble, saffron for the LLM (Qwen2.5-7B-Instruct), deep teal
+    for the output. The numbers come from experiments/LOG.md (B1-qwen7b-aug, C1-qwen7b-qlora) and
+    results/final_config.json. Coordinates are in 0.1 in, so text prints at the point sizes given."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: PLC0415
+    teal, teal_deep, teal_light = "#1F7479", "#0E4A4E", "#E7F1F1"  # poster tokens: accent, accent-deep, accent-light
+    gold, gold_soft, grey = "#C8870F", "#FBF0D9", PUBLISHED_GRAY  # poster tokens: gold, gold-soft
+    title_fs, text_fs, note_fs = 15.5, 14, 13.5
+    width, height = 100.0, 32.4
+    fig = plt.figure(figsize=(width / 10, height / 10))
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set_xlim(0, width)
+    ax.set_ylim(0, height)
+    ax.axis("off")
+    rows = []
+
+    def lines_at(lines, cx, cy, ink, n_bold=1):
+        """Centre a block of lines on (cx, cy): the first n_bold in bold, the rest regular. Baselines are placed
+        from font metrics in units (ascent 0.72 em, descent 0.23 em, 1.17 em line pitch)."""
+        sizes = [title_fs if i < n_bold else text_fs for i in range(len(lines))]
+        pitch = [0.0] + [1.17 * sizes[i] / 7.2 for i in range(1, len(lines))]
+        total = 0.72 * sizes[0] / 7.2 + sum(pitch) + 0.23 * sizes[-1] / 7.2
+        base = cy + total / 2 - 0.72 * sizes[0] / 7.2
+        for i, (line, fs) in enumerate(zip(lines, sizes)):
+            base -= pitch[i]
+            ax.text(cx, base, line, ha="center", va="baseline", fontsize=fs, color=ink, zorder=6,
+                    fontweight="bold" if i < n_bold else "normal")
+
+    def box(name, x0, y0, x1, y1, face, edge, lines, ink=RF.INK, n_bold=1, dashed=False):
+        ax.add_patch(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0,rounding_size=1.1",
+                                    facecolor=face, edgecolor=edge, linewidth=1.8, zorder=2,
+                                    linestyle=(0, (4, 2.2)) if dashed else "-"))
+        if lines:
+            lines_at(lines, (x0 + x1) / 2, (y0 + y1) / 2, ink, n_bold)
+        rows.append((name, "box", " | ".join(lines)))
+
+    def pill(x0, y0, x1, y1, label):
+        ax.add_patch(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0,rounding_size=0.8",
+                                    facecolor="#FFFFFF", edgecolor=teal, linewidth=1.3, zorder=3))
+        ax.text((x0 + x1) / 2, (y0 + y1) / 2, label, ha="center", va="center", fontsize=text_fs, color=RF.INK,
+                zorder=6)
+        rows.append((label, "classifier", ""))
+
+    def arrow(p, q, color=RF.INK2, dashed=False):
+        """Shaft from p to q with a solid head at q; a dashed shaft stops at the head, so the head stays solid."""
+        head = 1.25  # head length in units
+        (x0, y0), (x1, y1) = p, q
+        d = np.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / d, (y1 - y0) / d
+        base = (x1 - ux * head, y1 - uy * head)
+        ax.plot([x0, base[0]], [y0, base[1]], color=color, linewidth=2.2, solid_capstyle="butt",
+                dash_capstyle="butt", linestyle=(0, (3.2, 2.0)) if dashed else "-", zorder=5)
+        ax.add_patch(FancyArrowPatch((base[0] - ux * 0.3, base[1] - uy * 0.3), q, arrowstyle="-|>,head_length=0.7,"
+                                     "head_width=0.4", mutation_scale=18, color=color, linewidth=0.1,
+                                     shrinkA=0, shrinkB=0, zorder=5))
+
+    def note(x, y, lines, ha="left"):
+        pitch = 1.17 * note_fs / 7.2
+        for i, line in enumerate(lines):
+            ax.text(x, y + (len(lines) - 1) * pitch / 2 - i * pitch, line, ha=ha, va="center_baseline",
+                    fontsize=note_fs, style="italic", color=RF.INK2, zorder=6)
+        rows.append((" ".join(lines), "arrow label", ""))
+
+    # top lane: report -> four classifiers -> weighted vote
+    top0, top1, mid = 17.9, 32.1, 25.0
+    box("report", 0.3, 20.5, 9.4, 29.5, "#FFFFFF", grey, ["Recall", "notice"], n_bold=2)
+    box("classifiers", 13.0, top0, 69.0, top1, teal_light, teal, [])
+    ax.text(41.0, top1 - 1.25 - 0.72 * title_fs / 7.2, "Four classifiers, trained on dev", ha="center",
+            va="baseline", fontsize=title_fs, fontweight="bold", color=RF.INK, zorder=6)
+    rows.append(("classifiers", "box", "Four classifiers, trained on dev"))
+    col1, col2, row1, row2 = (14.4, 41.4), (42.6, 67.6), (24.35, 27.95), (19.6, 23.2)
+    pill(*col1[:1], row1[0], col1[1], row1[1], NAMES["A1"])
+    pill(col2[0], row1[0], col2[1], row1[1], NAMES["A2"])
+    pill(col1[0], row2[0], col1[1], row2[1], NAMES["E0aug"])
+    pill(col2[0], row2[0], col2[1], row2[1], NAMES["E0"])
+    box("vote", 73.0, top0, 99.7, top1, teal_light, teal,
+        ["Weighted vote", "per-label weights", "tuned out of fold;", "hierarchy-aware", "category decoding"])
+    arrow((9.4, mid), (13.0, mid))
+    arrow((69.0, mid), (73.0, mid))
+
+    # bottom lane: synthetic notices (training only), the re-ranker, the final labels
+    bot0, bot1 = 0.3, 12.3
+    box("augmentation", 0.3, bot0, 30.6, bot1, gold_soft, gold,
+        ["Qwen2.5-7B, used as is", "writes 6,053 synthetic", "notices for rare classes", "(< 10 dev examples)"],
+        dashed=True)
+    box("re-ranker", 34.6, bot0, 69.0, bot1, gold_soft, gold,
+        ["Qwen2.5-7B, QLoRA-fine-tuned", "reads the report, the SVM’s", "shortlist and 3 similar dev",
+         "reports; writes hazard, product"])
+    box("final", 73.0, bot0, 99.7, bot1, teal_deep, teal_deep,
+        ["Final labels", "the vote; the LLM’s", "hazard and product", "where the vote is unsure"], ink="#FFFFFF")
+    arrow((86.35, top0), (86.35, bot1))                          # vote -> final labels
+    arrow((sum(col2) / 2, row2[0]), (sum(col2) / 2, bot1))     # TF-IDF SVM -> re-ranker
+    arrow((69.0, (bot0 + bot1) / 2), (73.0, (bot0 + bot1) / 2))  # re-ranker -> final labels
+    arrow((24.0, bot1), (24.0, row2[0]), color=gold, dashed=True)  # synthetic notices -> SVM + augmentation
+    gap = (bot1 + top0) / 2
+    note(25.4, gap, ["training data"])
+    note(sum(col2) / 2 + 1.4, gap, ["for the ≈ 50% of reports", "the SVM is least sure of"])
+    save(fig, "fig_pipeline", ["element", "kind", "text"], rows)
+
+
 # provenance for poster_html/FIGURE_MANIFEST.json (the poster's asset gate): what each figure redraws, from what
 PROVENANCE = {
     "fig_longtail": ("proposal/figures/fig_longtail.png (scripts/make_figures.py)",
@@ -245,6 +348,12 @@ PROVENANCE = {
     "fig_stage_c": ("paper/figures/fig_stage_c.pdf (scripts/result_figures.py)",
                     ["results/error_analysis/D2-final.json"],
                     "What the Stage C re-ranker fixed and broke on dev fold 4"),
+    "fig_pipeline": ("the system of paper/main.tex, Section 4 (Stages A-D); the proposal drew the planned version in "
+                     "proposal/figures/fig_architecture.png",
+                     ["experiments/LOG.md rows B1-qwen7b-aug, C1-qwen7b-qlora and D2-final",
+                      "results/final_config.json", "results/C1-qwen7b-qlora/stage_c_summary.json"],
+                     "System overview: how one report is labelled (solid arrows) and where the synthetic notices "
+                     "enter training (dashed)"),
 }
 
 
@@ -287,6 +396,7 @@ def main():
     fig_test_results(scores)
     fig_frequency_groups(ea)
     fig_stage_c(ea)
+    fig_pipeline()
     write_manifest()
 
 
