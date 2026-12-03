@@ -30,6 +30,7 @@ import result_figures as RF  # noqa: E402  (palette, rounded bars, axis style, p
 OUT = os.path.join(ROOT, "poster_html", "assets", "paper_figures")
 WIDTH = 10.0  # inches: the inner width of a card in a poster column (257 mm)
 FS = {"base": 16, "title": 18, "label": 15, "small": 14}  # points at print size
+DPI = 400  # PNG resolution: at least 300 ppi at print size, also after scripts/poster_print.py adds the tape margin
 
 # The UGM brand sans (as on the poster) when installed, else the paper figures' font. A list of families (not the
 # generic "sans-serif") lets matplotlib take the glyphs Gama-Sans lacks (en dash, arrows) from the next font.
@@ -66,7 +67,7 @@ def new_figure(height, ncols=1, **kw):
 
 def save(fig, name, header, rows):
     os.makedirs(OUT, exist_ok=True)
-    fig.savefig(os.path.join(OUT, f"{name}.png"), dpi=300, bbox_inches="tight", pad_inches=0.08)
+    fig.savefig(os.path.join(OUT, f"{name}.png"), dpi=DPI, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
     with open(os.path.join(OUT, f"{name}.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -371,7 +372,7 @@ def write_manifest():
         with Image.open(path) as im:
             size = list(im.size)
         figures.append({"asset_id": name, "file": f"assets/paper_figures/{name}.png", "from_paper": True,
-                        "page": None, "bbox": None, "dpi": 300, "sha256": digest, "natural_px": size,
+                        "page": None, "bbox": None, "dpi": DPI, "sha256": digest, "natural_px": size,
                         "caption_hint": hint, "generator": "scripts/poster_figures.py",
                         "paper_counterpart": counterpart, "data": data, "plotted_numbers": f"{name}.csv"})
     manifest = {"schema_version": 1,

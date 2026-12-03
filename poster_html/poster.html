@@ -727,6 +727,9 @@
   .authors-line .aff { color: var(--accent-soft); }
   .qr-block { gap: calc(3 * var(--u)); }
   .qr-block img {
+    /* two codes side by side (task website, our code): 45u keeps the e-mail line on one line */
+    width: calc(45 * var(--u));
+    height: calc(45 * var(--u));
     border: none;
     border-radius: calc(2 * var(--u));
     padding: calc(3 * var(--u));
@@ -862,7 +865,11 @@
     <div class="right-block">
       <div class="qr-block">
         <img src="assets/qr/qr_task_page.png" alt="QR code linking to the SemEval-2025 Task 9 website">
-        <div class="qr-label">Scan for the task website</div>
+        <div class="qr-label">Task website</div>
+      </div>
+      <div class="qr-block">
+        <img src="assets/qr/qr_repo.png" alt="QR code linking to our code repository on GitHub">
+        <div class="qr-label">Our code</div>
       </div>
     </div>
   </header>
@@ -1029,7 +1036,7 @@
   <div class="footer" data-measure-role="footer">
     <div><strong class="method-name">Advanced Deep Learning final project</strong>, Universitas Gadjah Mada,
       4 December 2026</div>
-    <div>Open-weight models only; free Kaggle T4 GPUs</div>
+    <div>Code: <span class="repo">github.com/zidanarsyad/food-hazard-detection-semeval2025</span></div>
   </div>
 
 </div>
