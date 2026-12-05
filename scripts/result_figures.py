@@ -91,7 +91,8 @@ def save(fig, name, header, rows):
     print("wrote", os.path.relpath(os.path.join(OUT, name), ROOT) + ".{pdf,png,csv}")
 
 
-def fig_test_results(scores):
+def fig_test_results(scores, pub_label="published (Randl et al., 2025)"):
+    """pub_label: legend entry of the published scores (report/ cites the overview by number, so it passes its own)."""
     r = scores["D2-final"]
     vs = r["vs_baselines"]
     ours = [("Ours: D2-final (4 members + Stage C)", r["ST1"]["score"], r["ST2"]["score"], r["ST1"]["ci95"], r["ST2"]["ci95"]),
@@ -129,15 +130,16 @@ def fig_test_results(scores):
             lbl.set_fontweight("semibold")
             lbl.set_color(INK)
     handles = [Rectangle((0, 0), 1, 1, color=SLOTS[0]), Rectangle((0, 0), 1, 1, color=SLOTS[1])]
-    fig.legend(handles, ["our systems (single test evaluation)", "published (Randl et al., 2025)"],
+    fig.legend(handles, ["our systems (single test evaluation)", pub_label],
                loc="upper center", ncol=2, bbox_to_anchor=(0.55, 1.04), handlelength=1.0, fontsize=7.5)
     fig.text(0.99, -0.02, "Whiskers: 95% bootstrap CI of the final system (1,000 resamples).", ha="right",
              fontsize=6.5, color=MUTED)
     save(fig, "fig_test_results", ["system", "ST1", "ST2", "source"], rows)
 
 
-def fig_frequency_groups(ea):
-    order = [("D2-final", "D2-final (ensemble)"), ("E0aug", "E0 + Stage B data"), ("E0", "E0 TF-IDF + SVM"),
+def fig_frequency_groups(ea, d2_name="D2-final (ensemble)"):
+    """d2_name: legend entry of the ensemble; its dev numbers are out-of-fold, without Stage C (report/ passes that)."""
+    order = [("D2-final", d2_name), ("E0aug", "E0 + Stage B data"), ("E0", "E0 TF-IDF + SVM"),
              ("A1", "A1 DeBERTa, logit-adj."), ("A2", "A2 DeBERTa, focal")]
     groups = ("tail", "medium", "head")
     mfg = ea["members_frequency_groups"]
