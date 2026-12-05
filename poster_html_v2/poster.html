@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Team Confucius, SemEval-2025 Task 9 poster (redesign draft)</title>
+<!--
+  Redesign of poster_html/poster.html (the original stays there), A1 portrait 594 x 841 mm.
+  Text, figure labels, the Method flow and the ablation table follow the original poster; only layout and colours
+  change (palette from the IMT Atlantique logo, #03B8DE). Numbers: original poster, experiments/LOG.md, and the CSVs
+  in poster_html/assets/paper_figures.
+  Charts: python -I poster_html_v2/make_charts.py     (data: assets/paper_figures/*.csv, copied from poster_html/)
+  PDF:    python -I poster_html_v2/render.py, then python -I poster_html_v2/poster_print.py (tape margin, RGB and CMYK)
+-->
+<style>
+  @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Italic.ttf"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Medium.ttf"); font-weight: 500; }
+  @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Inter Display"; src: url("assets/fonts/InterDisplay-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "Inter Display"; src: url("assets/fonts/InterDisplay-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Inter Display"; src: url("assets/fonts/InterDisplay-ExtraBold.ttf"); font-weight: 800; }
+
+  :root {
+    --brand: #03B8DE;       /* IMT Atlantique logo blue */
+    --brand-dark: #0A7FA8;  /* same hue, dark enough for text */
+    --brand-soft: #E6F7FC;
+    --navy: #0B4F6C;
+    --ink: #14213D;
+    --muted: #5F6B7A;
+    --line: #DCE5EB;
+    --tint: #F2F6F8;
+    --white: #FFFFFF;
+
+    --body: 6.5mm;   /* about 20 pt */
+    --small: 5.5mm;  /* about 16 pt */
+    --micro: 4.6mm;  /* about 13 pt, references */
+  }
+
+  @page { size: 594mm 841mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #3a3a3a; }
+  @media print { html, body { background: none; } }
+  body { font-family: "Inter", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .poster { width: 594mm; height: 841mm; margin: 0 auto; overflow: hidden; background: var(--white);
+            display: flex; flex-direction: column; }
+
+  /* ---------------- header ---------------- */
+  header { margin: 0 22mm; padding: 12mm 0 7mm; border-bottom: 2mm solid var(--brand);
+           display: grid; grid-template-columns: 1fr auto; gap: 14mm; align-items: center; }
+  .kicker { font-weight: 600; font-size: 6.2mm; letter-spacing: 0.8mm; text-transform: uppercase; color: var(--brand-dark); }
+  h1 { font-family: "Inter Display", sans-serif; font-weight: 800; font-size: 23mm; line-height: 1.0; letter-spacing: -0.5mm;
+       color: var(--navy); margin: 4mm 0 5mm; }
+  .authors { font-size: 8.2mm; font-weight: 600; }
+  .authors sup { font-size: 0.6em; color: var(--brand-dark); }
+  .aff { font-size: 6.2mm; color: var(--muted); margin-top: 2mm; }
+  .emails { font-size: 5.2mm; color: var(--muted); margin-top: 1.5mm; }
+  .side { display: grid; grid-template-columns: repeat(2, 38mm); grid-template-rows: 38mm 38mm auto; gap: 4mm 6mm; align-items: center; }
+  .side .cell { width: 38mm; height: 38mm; display: flex; align-items: center; justify-content: center; }
+  .side .cell img { max-width: 100%; max-height: 100%; display: block; }
+  .side .cell.qr img { width: 100%; height: 100%; image-rendering: pixelated; }
+  .side .cap2 { margin-top: -2.5mm; font-size: 4.6mm; font-weight: 600; color: var(--navy); text-align: center; }
+
+  /* ---------------- body ---------------- */
+  .body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14mm; padding: 9mm 22mm 0; }
+  .col { display: flex; flex-direction: column; justify-content: space-between; gap: 4mm; min-height: 0; }
+
+  /* section headings: solid band, logo-blue edge */
+  h2 { font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 10.5mm; line-height: 1; color: var(--white);
+       background: var(--navy); padding: 3.2mm 6mm 3.4mm; border-left: 4mm solid var(--brand); margin-bottom: 4mm; }
+  h3 { font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 7.6mm; color: var(--navy);
+       margin: 4mm 0 2mm; padding-bottom: 1.2mm; border-bottom: 0.6mm solid var(--brand); }
+
+  p, li { font-size: var(--body); line-height: 1.32; }
+  p + p { margin-top: 2mm; }
+  b, strong { font-weight: 700; }
+  ul.b { list-style: none; margin-top: 2.5mm; }
+  ul.b li { padding-left: 6mm; position: relative; margin-bottom: 1.6mm; }
+  ul.b li::before { content: ""; position: absolute; left: 0.5mm; top: 2.6mm; width: 2.4mm; height: 2.4mm; background: var(--brand); }
+  .cap { font-size: var(--small); color: var(--muted); line-height: 1.3; margin-top: 1.5mm; }
+  .cap b { color: var(--navy); }
+  .chart { width: 100%; display: block; }
+
+  /* background: example notice */
+  .example { display: grid; grid-template-columns: 1.12fr 1fr; gap: 5mm; margin-top: 3mm; }
+  .notice { background: var(--tint); padding: 4.5mm 5.5mm; border-left: 1.2mm solid var(--brand); font-size: 6.1mm; line-height: 1.35; }
+  .notice .tag { font-size: 4.6mm; font-weight: 700; letter-spacing: 0.4mm; text-transform: uppercase; color: var(--muted); margin-bottom: 1.8mm; }
+  .notice .t { font-weight: 700; font-size: 6.2mm; margin-bottom: 1.8mm; }
+  .notice mark { background: #BDEBF7; color: inherit; padding: 0 0.6mm; }
+  .labels { display: flex; flex-direction: column; gap: 2.4mm; justify-content: center; }
+  .lvl { font-size: 4.7mm; font-weight: 700; letter-spacing: 0.4mm; text-transform: uppercase; color: var(--muted); }
+  .chip { padding: 2.2mm 4mm; font-size: 6.0mm; font-weight: 600; line-height: 1.2; }
+  .chip span { display: block; font-size: 4.5mm; font-weight: 600; opacity: 0.8; }
+  .chip.c1 { border: 0.4mm solid #9FBACB; }
+  .chip.c2 { background: var(--brand-soft); border: 0.6mm solid var(--brand); color: var(--navy); }
+
+  /* data facts */
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-bottom: 2mm; }
+  .fact { border-top: 0.8mm solid var(--brand); padding-top: 2mm; font-size: 5.5mm; line-height: 1.28; }
+  .fact b { display: block; font-family: "Inter Display", sans-serif; font-size: 10.5mm; font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 1.2mm; }
+
+  /* method flow (original layout) */
+  .flow { width: 100%; display: block; }
+  .callout { margin-top: 3.5mm; background: var(--brand-soft); border-left: 1.5mm solid var(--brand); padding: 3.5mm 5mm;
+             font-size: var(--body); line-height: 1.32; }
+
+  /* result numbers */
+  .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 3mm; }
+  .key { background: var(--brand-soft); border-left: 1.5mm solid var(--brand); padding: 2.5mm 5mm; display: flex; gap: 5mm; align-items: center; }
+  .key .num { font-family: "Inter Display", sans-serif; font-weight: 700; font-size: 14mm; line-height: 1; color: var(--brand-dark); letter-spacing: -0.4mm; }
+  .key .lab { font-size: 5.3mm; line-height: 1.25; }
+  .key .lab b { color: var(--navy); }
+
+  /* ablation table (original) */
+  table.abl { width: 100%; border-collapse: collapse; font-size: 6.0mm; margin-top: 2mm; }
+  table.abl th { background: var(--navy); color: var(--white); font-weight: 600; padding: 2.2mm 3mm; text-align: right; }
+  table.abl th:first-child, table.abl td:first-child { text-align: left; }
+  table.abl td { padding: 2.1mm 3mm; text-align: right; border-bottom: 0.4mm solid var(--line); font-variant-numeric: tabular-nums; }
+  table.abl td.d { background: var(--tint); }
+  table.abl tr.ours td { background: var(--brand-soft); font-weight: 700; color: var(--navy); }
+  table.abl tr.ours td.best { color: var(--brand-dark); }
+
+  /* discussion and conclusion */
+  .concl { margin-top: 3mm; background: var(--navy); color: var(--white); padding: 4mm 5.5mm; font-size: var(--body); line-height: 1.32;
+           border-left: 4mm solid var(--brand); }
+  .concl b { color: #8FE3F5; }
+
+  /* full-width discussion band */
+  .band { margin: 6mm 22mm 0; }
+  .band-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10mm; align-items: center; }
+  .band-grid .concl { margin-top: 0; }
+
+  /* footer: references as one paragraph */
+  footer { margin: 4mm 22mm 0; padding: 0 0 6mm; }
+  footer h2 { font-size: 8.5mm; padding: 2.4mm 5mm 2.6mm; margin-bottom: 2.5mm; }
+  p.refs { font-size: var(--micro); line-height: 1.4; text-align: justify; }
+  p.refs b { color: var(--navy); }
+  .course { font-size: 4.8mm; color: var(--muted); text-align: right; margin-top: 1.5mm; }
+  .course b { color: var(--navy); }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <header>
+    <div>
+      <div class="kicker">Team Confucius at SemEval-2025 Task 9 &middot; food hazard detection in recall notices</div>
+      <h1>Hierarchy-Aware Long-Tail Ensembles with Conformal LLM Re-ranking</h1>
+      <div class="authors">Muhammad Zidan Arsyad<sup>1</sup>, Farichaturrifqi Aryanitasari<sup>1</sup>,
+        Aulia Gita Pratiwi<sup>1</sup>, Edgar Puyou-Bracq<sup>1,2</sup></div>
+      <div class="aff"><sup>1</sup>Universitas Gadjah Mada &nbsp; <sup>2</sup>IMT Atlantique</div>
+      <div class="emails">muhammadzidanarsyad@mail.ugm.ac.id &middot; farichaturrifqiaryanitasari@mail.ugm.ac.id &middot;
+        auliagitapratiwi@mail.ugm.ac.id &middot; edgar.puyou-bracq@imt-atlantique.net</div>
+    </div>
+    <div class="side">
+      <div class="cell"><img src="assets/logos/ugm.png" alt="Universitas Gadjah Mada logo"></div>
+      <div class="cell"><img src="assets/logos/imt_atlantique.png" alt="IMT Atlantique logo"></div>
+      <div class="cell qr"><img src="assets/qr/qr_task_page.png" alt="QR code: task website"></div>
+      <div class="cell qr"><img src="assets/qr/qr_repo.png" alt="QR code: our code"></div>
+      <div class="cap2">Task website</div><div class="cap2">Our code</div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- ================= LEFT ================= -->
+    <div class="col">
+
+      <section>
+        <h2>Background</h2>
+        <p>Agencies such as the FDA publish food-recall notices online [1]. In SemEval-2025 Task 9, each notice
+          (title and text) is classified at two levels:</p>
+        <ul class="b">
+          <li><b>ST1 (coarse):</b> hazard category (10 classes) and product category (22).</li>
+          <li><b>ST2 (fine-grained):</b> hazard (128 classes) and product (1,068 in dev).</li>
+          <li><b>Metric:</b> macro-F1 on hazards, plus macro-F1 on products over reports with a correct hazard, averaged.</li>
+        </ul>
+        <div class="example">
+          <div class="notice">
+            <div class="tag">Example dev notice</div>
+            <div class="t">Ice Cream Specialties Issues Allergy Alert On Undeclared Peanut Allergen In Dairy Rich Chocolate Ice Cream</div>
+            &hellip; is recalling Dairy Rich Chocolate <mark>Ice Cream</mark> because it may contain peanut butter,
+            which contains a <mark>peanut allergen</mark>. &hellip;
+          </div>
+          <div class="labels">
+            <div class="lvl">ST1 &middot; coarse</div>
+            <div class="chip c1"><span>hazard category</span>allergens</div>
+            <div class="chip c1"><span>product category</span>ices and desserts</div>
+            <div class="lvl" style="margin-top:1mm">ST2 &middot; fine-grained</div>
+            <div class="chip c2"><span>hazard</span>peanuts and products thereof</div>
+            <div class="chip c2"><span>product</span>ice cream</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Data</h2>
+        <div class="facts">
+          <div class="fact"><b>5,647</b>dev reports (train + valid)</div>
+          <div class="fact"><b>997</b>test reports, scored once</div>
+          <div class="fact"><b>941</b>of 1,068 products have &lt; 10 examples</div>
+          <div class="fact"><b>74</b>test product classes never seen in dev</div>
+        </div>
+        <img class="chart" src="assets/charts/longtail.svg" alt="Examples per class in the development set for the four labels, log scale, with a dashed line at 10">
+        <p class="cap"><b>Long-tailed labels.</b> Examples per class in the development set (train + valid, 5,647 reports;
+          log scale): 941 of the 1,068 products have fewer than 10 (dashed line).</p>
+      </section>
+
+      <section>
+        <h2>Method</h2>
+        <!-- Original system overview (fig_pipeline), redrawn with the poster palette; boxes, text and arrows unchanged. -->
+        <svg class="flow" viewBox="0 0 1000 418" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#0B4F6C"/></marker>
+            <marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#0A7FA8"/></marker>
+          </defs>
+          <!-- recall notice -->
+          <rect x="4" y="44" width="106" height="92" rx="8" fill="#FFFFFF" stroke="#0B4F6C" stroke-width="2.5"/>
+          <text x="57" y="84" text-anchor="middle" font-size="21" font-weight="700" fill="#14213D">Recall</text>
+          <text x="57" y="110" text-anchor="middle" font-size="21" font-weight="700" fill="#14213D">notice</text>
+          <line x1="110" y1="90" x2="146" y2="90" stroke="#0B4F6C" stroke-width="3" marker-end="url(#ah)"/>
+          <!-- four classifiers -->
+          <rect x="150" y="4" width="560" height="172" rx="8" fill="#F2F6F8" stroke="#9FBACB" stroke-width="2"/>
+          <text x="430" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#14213D">Four classifiers, trained on dev</text>
+          <rect x="166" y="56" width="262" height="48" rx="6" fill="#FFFFFF" stroke="#9FBACB" stroke-width="2"/>
+          <text x="297" y="87" text-anchor="middle" font-size="19" fill="#14213D">DeBERTa, logit-adjusted</text>
+          <rect x="432" y="56" width="262" height="48" rx="6" fill="#FFFFFF" stroke="#9FBACB" stroke-width="2"/>
+          <text x="563" y="87" text-anchor="middle" font-size="19" fill="#14213D">DeBERTa, focal loss</text>
+          <rect x="166" y="114" width="262" height="48" rx="6" fill="#FFFFFF" stroke="#0B4F6C" stroke-width="2"/>
+          <text x="297" y="145" text-anchor="middle" font-size="19" fill="#14213D">TF-IDF SVM + augmentation</text>
+          <rect x="432" y="114" width="262" height="48" rx="6" fill="#FFFFFF" stroke="#9FBACB" stroke-width="2"/>
+          <text x="563" y="145" text-anchor="middle" font-size="19" fill="#14213D">TF-IDF SVM</text>
+          <line x1="710" y1="90" x2="746" y2="90" stroke="#0B4F6C" stroke-width="3" marker-end="url(#ah)"/>
+          <!-- weighted vote -->
+          <rect x="750" y="4" width="246" height="172" rx="8" fill="#E6F7FC" stroke="#03B8DE" stroke-width="2.5"/>
+          <text x="873" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#0B4F6C">Weighted vote</text>
+          <text x="873" y="72" text-anchor="middle" font-size="18" fill="#14213D">per-label weights</text>
+          <text x="873" y="97" text-anchor="middle" font-size="18" fill="#14213D">tuned out of fold;</text>
+          <text x="873" y="122" text-anchor="middle" font-size="18" fill="#14213D">hierarchy-aware</text>
+          <text x="873" y="147" text-anchor="middle" font-size="18" fill="#14213D">category decoding</text>
+          <line x1="873" y1="176" x2="873" y2="236" stroke="#0B4F6C" stroke-width="3" marker-end="url(#ah)"/>
+          <!-- training data (dashed) -->
+          <line x1="297" y1="250" x2="297" y2="168" stroke="#0A7FA8" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ahd)"/>
+          <text x="310" y="212" font-size="17" font-style="italic" fill="#5F6B7A">training data</text>
+          <!-- SVM to re-ranker -->
+          <line x1="563" y1="162" x2="563" y2="250" stroke="#0B4F6C" stroke-width="3" marker-end="url(#ah)"/>
+          <text x="576" y="200" font-size="17" font-style="italic" fill="#5F6B7A">for the &#8776; 50% of reports</text>
+          <text x="576" y="222" font-size="17" font-style="italic" fill="#5F6B7A">the SVM is least sure of</text>
+          <!-- Qwen used as is -->
+          <rect x="60" y="254" width="330" height="158" rx="8" fill="#FFFFFF" stroke="#0A7FA8" stroke-width="2.5" stroke-dasharray="9 6"/>
+          <text x="225" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#14213D">Qwen2.5-7B, used as is</text>
+          <text x="225" y="322" text-anchor="middle" font-size="18" fill="#14213D">writes 6,053 synthetic</text>
+          <text x="225" y="348" text-anchor="middle" font-size="18" fill="#14213D">notices for rare classes</text>
+          <text x="225" y="374" text-anchor="middle" font-size="18" fill="#14213D">(&lt; 10 dev examples)</text>
+          <!-- Qwen QLoRA -->
+          <rect x="410" y="254" width="300" height="158" rx="8" fill="#E6F7FC" stroke="#03B8DE" stroke-width="2.5"/>
+          <text x="560" y="290" text-anchor="middle" font-size="20" font-weight="700" fill="#0B4F6C">Qwen2.5-7B, QLoRA-fine-tuned</text>
+          <text x="560" y="322" text-anchor="middle" font-size="18" fill="#14213D">reads the report, the SVM&#8217;s</text>
+          <text x="560" y="348" text-anchor="middle" font-size="18" fill="#14213D">shortlist and 3 similar dev</text>
+          <text x="560" y="374" text-anchor="middle" font-size="18" fill="#14213D">reports; writes hazard, product</text>
+          <line x1="710" y1="333" x2="746" y2="333" stroke="#0B4F6C" stroke-width="3" marker-end="url(#ah)"/>
+          <!-- final labels -->
+          <rect x="750" y="240" width="246" height="172" rx="8" fill="#0B4F6C"/>
+          <text x="873" y="280" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">Final labels</text>
+          <text x="873" y="312" text-anchor="middle" font-size="18" fill="#FFFFFF">the vote; the LLM&#8217;s</text>
+          <text x="873" y="338" text-anchor="middle" font-size="18" fill="#FFFFFF">hazard and product</text>
+          <text x="873" y="364" text-anchor="middle" font-size="18" fill="#FFFFFF">where the vote is unsure</text>
+        </svg>
+        <p class="cap"><b>System overview.</b> Solid arrows: how a report is labelled; dashed: training only.</p>
+        <ul class="b">
+          <li><b>Classifiers:</b> DeBERTa-v3-large [2] with logit-adjusted [3] or class-balanced focal loss [4, 5], and
+            TF-IDF + linear SVMs; 5-fold cross-validation on dev.</li>
+          <li><b>Synthetic notices</b> from Qwen2.5-7B [6] cover 62 of 64 rare hazards and 921 of 941 rare products;
+            none trains the model that predicts its source.</li>
+          <li><b>Re-ranker:</b> QLoRA [8] on folds 0&ndash;3; hazard shortlist from a conformal set [7]; used below 0.5
+            (hazard) or 0.8 (product) vote confidence.</li>
+        </ul>
+        <div class="callout"><b>No pure pretrained classifier:</b> every classifier is trained or fine-tuned on our data;
+          the LLM used as is only writes training data.</div>
+      </section>
+
+
+    </div>
+
+    <!-- ================= RIGHT ================= -->
+    <div class="col">
+
+      <section>
+        <h2>Results</h2>
+        <div class="keys">
+          <div class="key"><div class="num">0.782</div>
+            <div class="lab"><b>ST1</b>, categories<br>95% CI 0.727&ndash;0.852<br><b>+0.115</b> over BERT</div></div>
+          <div class="key"><div class="num">0.505</div>
+            <div class="lab"><b>ST2</b>, exact labels<br>95% CI 0.482&ndash;0.535<br><b>+0.322</b> over TF-IDF + LR</div></div>
+        </div>
+        <img class="chart" src="assets/charts/test_results.svg" alt="Test-set scores of our system, its members, the official baselines and the best submissions">
+        <p class="cap"><b>Test-set results</b> (997 reports). Our system was tuned on the development set only and evaluated
+          once, after freezing; the official baselines use the title only [1]. Colored bars: our systems; gray: published.
+          Error bar: 95% bootstrap CI.</p>
+        <p style="margin-top:2mm">Our system outperforms both baselines and each of its four members (significant in 6 of 8
+          comparisons, p &lt; 0.05) and would rank <b>11th of 28 on ST1</b> and <b>5th of 27 on ST2</b> among the systems
+          ranked in the task paper [1].</p>
+
+        <h3>Ablation study</h3>
+        <p class="cap" style="margin-top:0">Incremental ablation on the test set: from the equal-weight ensemble, each row adds one
+          component; &Delta; = its gain (unrounded scores). * p &lt; 0.05, paired randomization test (10,000 permutations);
+          tuning: p = 0.32 on ST1, untested on ST2.</p>
+        <table class="abl">
+          <thead><tr><th>System</th><th>ST1</th><th>ST2</th><th>&Delta; ST1</th><th>&Delta; ST2</th></tr></thead>
+          <tbody>
+            <tr><td>Best single model (SVM + augmentation)</td><td>0.755</td><td>0.486</td><td class="d"></td><td class="d"></td></tr>
+            <tr><td>Ensemble, equal weights</td><td>0.761</td><td>0.474</td><td class="d"></td><td class="d"></td></tr>
+            <tr><td>+ tuned weights and decoding</td><td>0.782</td><td>0.483</td><td class="d">+0.022</td><td class="d">+0.009</td></tr>
+            <tr class="ours"><td>+ LLM re-ranking (full system)</td><td class="best">0.782</td><td class="best">0.505</td><td>0.000</td><td>+0.022*</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:2mm">LLM re-ranking lifts the tuned ensemble above its best member on ST2.</p>
+      </section>
+
+      <section>
+        <h2>Analysis</h2>
+        <img class="chart" src="assets/charts/freq_groups.svg" alt="Development-set macro-F1 by class frequency for our ensemble before re-ranking and its four members">
+        <p class="cap"><b>Macro-F1 by class frequency</b> on the development set (out-of-fold): tail = 1&ndash;9 examples,
+          medium = 10&ndash;49, head = 50+. Ours: the tuned ensemble before re-ranking, tuned on these predictions.</p>
+        <p style="margin-top:2mm">Data augmentation lifts the tail (SVM: tail hazards 0.406 &rarr; 0.460, tail products 0.135 &rarr;
+          0.181). Over the best member of each group, the ensemble gains 0.016&ndash;0.025 on medium and head classes, at
+          most &plusmn;0.006 on the tail.</p>
+        <img class="chart" src="assets/charts/stage_c.svg" alt="Development fold-4 reports whose hazard or product the re-ranker fixed or broke" style="margin-top:3mm">
+        <p class="cap"><b>LLM re-ranking on dev fold 4</b> (1,129 reports, 564 routed to the LLM; LLM trained on folds 0&ndash;3,
+          merge thresholds tuned on this fold).</p>
+        <p style="margin-top:2mm">Re-ranking fixes 103 product labels and breaks 25; its ST2 gain is +0.053 on fold 4 but +0.022 on
+          the test set.</p>
+      </section>
+
+
+    </div>
+  </div>
+
+  <section class="band">
+    <h2>Discussion and Conclusion</h2>
+    <div class="band-grid">
+        <ul class="b" style="margin-top:0">
+          <li><b>Error analysis:</b> the top dev confusion is fraud &rarr; allergens (80 of 412 fraud reports, 19%), e.g. a
+            &ldquo;mislabelled&rdquo; cake predicted as &ldquo;walnut&rdquo;.</li>
+          <li><b>Tail products remain hard:</b> macro-F1 0.176 on the 941 tail product classes (dev, before re-ranking).</li>
+          <li><b>Unseen classes:</b> 74 test product classes (7.6% of test reports) never occur in dev and cannot be
+            predicted; the LLM may not add new labels.</li>
+        </ul>
+        <div class="concl"><b>Conclusion:</b> our ensemble (TF-IDF SVMs, fine-tuned DeBERTa, LLM-written tail data, a
+          fine-tuned LLM re-ranker) beats the best official baseline by +0.115 (ST1) and +0.322 (ST2) on test.</div>
+    </div>
+  </section>
+
+  <footer>
+    <h2>References</h2>
+    <p class="refs"><b>[1]</b> K. Randl, J. Pavlopoulos, A. Henriksson, T. Lindgren, and J. Bakagianni, &ldquo;SemEval-2025 Task 9: The food hazard detection challenge,&rdquo; in <i>Proc. 19th Int. Workshop Semantic Evaluation (SemEval-2025)</i>, Vienna, Austria, 2025, pp. 2523&ndash;2534.
+      <b>[2]</b> P. He, J. Gao, and W. Chen, &ldquo;DeBERTaV3: Improving DeBERTa using ELECTRA-style pre-training with gradient-disentangled embedding sharing,&rdquo; in <i>Proc. ICLR</i>, 2023.
+      <b>[3]</b> A. K. Menon, S. Jayasumana, A. S. Rawat, H. Jain, A. Veit, and S. Kumar, &ldquo;Long-tail learning via logit adjustment,&rdquo; in <i>Proc. ICLR</i>, 2021.
+      <b>[4]</b> T.-Y. Lin, P. Goyal, R. Girshick, K. He, and P. Doll&aacute;r, &ldquo;Focal loss for dense object detection,&rdquo; in <i>Proc. IEEE ICCV</i>, 2017, pp. 2980&ndash;2988.
+      <b>[5]</b> Y. Cui, M. Jia, T.-Y. Lin, Y. Song, and S. Belongie, &ldquo;Class-balanced loss based on effective number of samples,&rdquo; in <i>Proc. IEEE/CVF CVPR</i>, 2019, pp. 9268&ndash;9277.
+      <b>[6]</b> A. Yang <i>et al.</i> (Qwen Team), &ldquo;Qwen2.5 technical report,&rdquo; arXiv:2412.15115, 2024.
+      <b>[7]</b> A. N. Angelopoulos and S. Bates, &ldquo;Conformal prediction: A gentle introduction,&rdquo; <i>Found. Trends Mach. Learn.</i>, vol. 16, no. 4, pp. 494&ndash;591, 2023.
+      <b>[8]</b> T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, &ldquo;QLoRA: Efficient finetuning of quantized LLMs,&rdquo; in <i>Proc. NeurIPS</i>, 2023.
+      <b>[9]</b> K. Randl, J. Pavlopoulos, A. Henriksson, and T. Lindgren, &ldquo;CICLe: Conformal in-context learning for largescale multi-class food risk classification,&rdquo; in <i>Findings ACL 2024</i>, Bangkok, Thailand, 2024, pp. 7695&ndash;7715.</p>
+    <div class="course"><b>Advanced Deep Learning</b> final project &middot; Universitas Gadjah Mada &middot; 4 December 2026 &middot;
+      Code: github.com/zidanarsyad/food-hazard-detection-semeval2025</div>
+  </footer>
+
+</div>
+</body>
+</html>
